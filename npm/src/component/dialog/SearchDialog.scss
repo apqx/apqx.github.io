@@ -3,7 +3,7 @@
 // @use "../animation/HeightAnimationContainer";
 @use "../../style/global" as base;
 @use "./BaseDialog.scss" as baseDialog;
-@use "./TagDialog" as tagDialog;
+@use "../text.scss" as text;
 @use "sass:map";
 
 .search-dialog_label {
@@ -16,10 +16,8 @@
 }
 
 .search-result-item-type {
-    @include tagDialog.block();
+    @include text.spanBlock();
     margin-right: 0.2rem;
-    padding-top: 0.12rem;
-    padding-bottom: 0.12rem;
 
     color: var(--md-sys-color-on-primary-container);
     background: var(--md-sys-color-primary-container);

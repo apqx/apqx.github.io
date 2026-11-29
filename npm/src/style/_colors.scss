@@ -48,8 +48,8 @@ $md-surface-container-high: (
 );
 
 $text-content: (
-        light: color.adjust(map.get($surface, "light"), $lightness: -86%),
-        dark: color.adjust(map.get($surface, "dark"), $lightness: +86%),
+        light: color.adjust(map.get($surface, "light"), $lightness: -90%),
+        dark: color.adjust(map.get($surface, "dark"), $lightness: +85%),
 );
 
 $text-content-vivid: (
@@ -58,13 +58,13 @@ $text-content-vivid: (
 );
 
 $text-content-secondary: (
-        light: color.adjust(map.get($text-content, "light"), $lightness: +12%),
-        dark: color.adjust(map.get($text-content, "dark"), $lightness: -12%),
+        light: color.adjust(map.get($text-content, "light"), $lightness: +15%),
+        dark: color.adjust(map.get($text-content, "dark"), $lightness: -15%),
 );
 
 $text-title: (
-        light: color.adjust(map.get($text-content, "light"), $lightness: -10%),
-        dark: color.adjust(map.get($text-content, "dark"), $lightness: +10%),
+        light: color.adjust(map.get($text-content, "light"), $lightness: -8%),
+        dark: color.adjust(map.get($text-content, "dark"), $lightness: +8%),
 );
 
 $text-subtitle: (

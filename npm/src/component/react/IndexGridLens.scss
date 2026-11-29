@@ -1,4 +1,5 @@
 @use "../../style/global" as base;
+@use "../text.scss" as text;
 
 .lens-index-list-wrapper {
     // 紧缩间隙，中屏、小屏使卡片与边界的距离与卡片间的距离相等
@@ -9,13 +10,13 @@
     --index-cover-border-width: 0rem;
 
     --lens-item-label-margin: 0.6rem;
-    --lens-item-label-font-size: 0.7rem;
-    --lens-item-label-border-radius: 0.1rem;
-    --lens-item-label-side-border-radius: 0.45rem;
-    --lens-item-label-padding-vertical: 0.14rem;
-    --lens-item-label-padding-horizontal: 0.3rem;
-    --lens-item-label-side-padding-horizontal: 0.48rem;
-    --lens-item-label-gap: 0.12rem;
+    --span-block-height: 1.4rem;
+    --span-block-font-size: 0.7rem;
+    --span-block-radius: 0.1rem;
+    --span-block-radius-side: 0.5rem;
+    --span-block-padding-horizontal: 0.3rem;
+    --span-block-padding-horizontal-side: 0.5rem;
+    --span-block-divider-width: 0.12rem;
 
     --lens-item-label-icon-size: 1.5rem;
     --lens-label-item-icon-font-size: 0.85rem;
@@ -71,10 +72,9 @@
     .lens-index-text-container {
         position: absolute;
         left: var(--lens-item-label-margin);
-        right: var(--lens-item-label-margin);
         bottom: var(--lens-item-label-margin);
-        display: inline-flex;
-        overflow-x: scroll;
+        @include text.spanBlockContainer();
+        max-width: calc(100% - (var(--lens-item-label-margin) * 2));
         opacity: 0;
 
         .image-loaded & {
@@ -84,73 +84,52 @@
         }
 
         .lens-index-date {
-            font-size: var(--lens-item-label-font-size);
-            line-height: 1rem;
+            @include text.spanBlock();
             color: rgb(230, 230, 230);
             white-space: nowrap;
             @include flow-text-bg();
-            border-radius: var(--lens-item-label-border-radius);
-            margin-left: 0.1rem;
-            padding: var(--lens-item-label-padding-vertical) var(--lens-item-label-padding-horizontal);
-            margin-left: var(--lens-item-label-gap);
-
-            &:first-child {
-                margin-left: 0;
-                padding-left: var(--lens-item-label-side-padding-horizontal);
-                border-top-left-radius: var(--lens-item-label-side-border-radius);
-                border-bottom-left-radius: var(--lens-item-label-side-border-radius);
-            }
-
-            &:last-child {
-                padding-right: var(--lens-item-label-side-padding-horizontal);
-                border-top-right-radius: var(--lens-item-label-side-border-radius);
-                border-bottom-right-radius: var(--lens-item-label-side-border-radius);
-            }
         }
     }
 }
 
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
-    body {
-        .lens-index-list-wrapper {
-            --lens-item-label-margin: 0.4rem;
-            --lens-item-label-font-size: 0.65rem;
-            --lens-item-label-padding-vertical: 0.08rem;
-            --lens-item-label-padding-horizontal: 0.28rem;
+    .lens-index-list-wrapper {
+        --lens-item-label-margin: 0.4rem;
+        --lens-item-label-font-size: 0.65rem;
+        --lens-item-label-padding-vertical: 0rem;
+        --lens-item-label-padding-horizontal: 0.28rem;
 
-            --lens-item-label-icon-size: 1.4rem;
-            --lens-label-item-icon-font-size: 0.8rem;
-        }
+        --span-block-height: 1.35rem;
+        --span-block-font-size: 0.6rem;
+
+        --lens-item-label-icon-size: 1.4rem;
+        --lens-label-item-icon-font-size: 0.8rem;
     }
 }
 
 
 // 手机小屏
 @media (max-width: base.$screen-small-max-width) {
-    body {
-        .lens-index-list-wrapper {
-            .grid-index-ul {
-                margin: 0 0.1rem;
-            }
-
-            --lens-index-card-gap: 0.16rem;
-            --lens-index-card-radius: 0.12rem;
-            --index-card-to-container-border-horizontal: var(--lens-index-card-gap);
-
-
-            --lens-item-label-margin: 0.3rem;
-            --lens-item-label-font-size: 0.55rem;
-            --lens-item-label-border-radius: 0.08rem;
-            --lens-item-label-side-border-radius: 0.3rem;
-            --lens-item-label-padding-vertical: 0.03rem;
-            --lens-item-label-padding-horizontal: 0.24rem;
-            --lens-item-label-side-padding-horizontal: 0.35rem;
-            --lens-item-label-gap: 0.08rem;
-
-            --lens-item-label-icon-size: 1.2rem;
-            --lens-label-item-icon-font-size: 0.7rem;
+    .lens-index-list-wrapper {
+        .grid-index-ul {
+            margin: 0 0.1rem;
         }
 
+        --lens-index-card-gap: 0.16rem;
+        --lens-index-card-radius: 0.12rem;
+        --index-card-to-container-border-horizontal: var(--lens-index-card-gap);
+
+        --lens-item-label-margin: 0.3rem;
+        --span-block-height: 1.3rem;
+        --span-block-font-size: 0.6rem;
+        --span-block-radius: 0.08rem;
+        --span-block-radius-side: 0.45rem;
+        --span-block-padding-horizontal: 0.24rem;
+        --span-block-padding-horizontal-side: 0.45rem;
+        --span-block-divider-width: 0.08rem;
+
+        --lens-item-label-icon-size: 1.2rem;
+        --lens-label-item-icon-font-size: 0.8rem;
     }
 }

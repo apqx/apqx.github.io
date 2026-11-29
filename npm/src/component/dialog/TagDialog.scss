@@ -1,49 +1,9 @@
 // @use "../react/LoadingHint";
 // @use "../animation/HeightAnimationContainer";
+@use "../text.scss" as text;
 
 // 使用此 class 的标签，可以通过 id chip_tag_随笔 弹出对应 dialog_随笔 的 dialog
 .tag-dialog-trigger {}
-
-$blockRadius: 0.2rem;
-$blockRadiusSide: calc(var(--mdm-typography-body1-font-size) - 0.42rem);
-$blockPaddingHorizontal: 0.45rem;
-$blockPaddingHorizontalSide: 0.55rem;
-
-@mixin block {
-    font-size: var(--mdm-typography-body3-font-size);
-    padding: 0 $blockPaddingHorizontal;
-    border-radius: $blockRadius;
-    margin-right: calc(var(--list-divider-height) - 0.05rem);
-    line-height: 1;
-    height: 1.4rem;
-    // 新特性兼容性不足，暂不采用
-    // text-box-trim: trim-both;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    >span {
-        transform: translateY(0.03em);
-
-        .font-noto-serif-sc & {
-            transform: translateY(0.01em);
-        }
-    }
-
-    &:first-child {
-        padding-left: $blockPaddingHorizontalSide;
-        border-top-left-radius: $blockRadiusSide;
-        border-bottom-left-radius: $blockRadiusSide;
-    }
-
-    &:last-child {
-        padding-right: $blockPaddingHorizontalSide;
-        border-top-right-radius: $blockRadiusSide;
-        border-bottom-right-radius: $blockRadiusSide;
-        margin-right: 0;
-    }
-}
 
 .mdm-list-item.tag-list-item {
     padding-right: 0.8rem;
@@ -65,40 +25,22 @@ $blockPaddingHorizontalSide: 0.55rem;
         }
 
         .tag-list-item__block-container {
-            width: 100%;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-
-            // 禁止换行
-            white-space: nowrap;
-
-            overflow-x: auto;
-            // 消除 Firefox 的 scrollBar
-            scrollbar-width: none;
-
-            // 移动端 Chrome 的 scrollBar 一直显示，需要消除，其它浏览器 scrollBar 都会自动隐藏
-            // 在保留滚动效果的同时，消除 Safari，Chrome 的 scrollBar
-            &::-webkit-scrollbar {
-                // 消除 scrollBar
-                display: none;
-            }
-
+            @include text.spanBlockContainer();
 
             .tag-list-item__post-type {
-                @include block();
+                @include text.spanBlock();
                 color: var(--md-sys-color-on-primary-container);
                 background: var(--md-sys-color-primary-container);
             }
 
             .tag-list-item__post-block1 {
-                @include block();
+                @include text.spanBlock();
                 color: var(--md-sys-color-on-tertiary-container);
                 background: var(--md-sys-color-tertiary-container);
             }
 
             .tag-list-item__post-block2 {
-                @include block();
+                @include text.spanBlock();
                 color: var(--md-sys-color-on-secondary-container);
                 background: var(--md-sys-color-secondary-container);
             }

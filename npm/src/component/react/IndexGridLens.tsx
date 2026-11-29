@@ -346,7 +346,9 @@ function IndexItem(props: IndexItemProps) {
                     }
                     <div className="lens-index-text-container">
                         <span className="lens-index-date">
-                            {date.year}{date.month}｜{actorStr}
+                            <span>
+                                {date.year}{date.month}｜{actorStr}
+                            </span>
                         </span>
                         {/* <span className="lens-index-date">{actorStr}</span> */}
                         {/* {

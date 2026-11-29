@@ -111,8 +111,8 @@
             /* 索引署名 */
             .index-author {
                 color: var(--md-sys-color-compatible-on-surface-light);
-                font-size: calc(var(--mdm-typography-body1-font-size) - 0.2rem);
-                line-height: 1.5rem;
+                font-size: var(--mdm-typography-body3-font-size);
+                line-height: 1.9;
                 text-align: right;
                 margin: 0;
                 display: block
@@ -121,8 +121,8 @@
             /* 索引日期 */
             .index-date {
                 color: var(--md-sys-color-compatible-on-surface-light);
-                font-size: calc(var(--mdm-typography-body1-font-size) - 0.2rem);
-                line-height: 1.5rem;
+                font-size: var(--mdm-typography-body3-font-size);
+                line-height: 1.9;
                 text-align: right;
                 margin: 0;
                 display: block;

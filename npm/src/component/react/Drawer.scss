@@ -81,7 +81,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             .mdm-drawer__header-text-container {
                 line-height: normal;
                 flex: 1;
-                margin-top: 0.4rem;
+                margin-top: 0.3rem;
 
                 .mdm-drawer__title {
                     font-weight: calc(var(--font-weight-normal) + #{$header-font-weight-enhance-gap});
@@ -101,12 +101,13 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                     display: flex;
                     align-items: center;
                     font-size: 0.75rem;
-                    margin: -0.06rem 0 0 0.08rem;
+                    margin: -0.15rem 0 0 0.08rem;
                     padding: 0;
 
                     .font-noto-serif-sc & {
                         font-size: 0.78rem;
                         margin-left: 0.12rem;
+                        margin-top: -0.25rem;
                     }
                 }
             }
@@ -117,7 +118,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                     font-weight: base.$font-weight-normal-icons-noto-sans + $header-icon-weight-enhance-gap;
 
                     .font-noto-serif-sc & {
-                        // font-weight: base.$font-weight-normal-icons-noto-serif + 20;
+                        font-weight: base.$font-weight-normal-icons-noto-serif + $header-icon-weight-enhance-gap;
                     }
                 }
 
@@ -285,7 +286,12 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 
             .mdm-drawer__subtitle {
                 margin-top: -0.18rem;
+
+                .font-noto-serif-sc & {
+                    margin-top: -0.3rem;
+                }
             }
+
         }
     }
 }
@@ -294,7 +300,11 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     .mdm-drawer {
         .mdm-drawer__wrapper .mdm-drawer__header .mdm-drawer__header-text-container {
             .mdm-drawer__subtitle {
-                margin-top: -0.08rem;
+                margin-top: -0.18rem;
+
+                .font-noto-serif-sc & {
+                    margin-top: -0.3rem;
+                }
             }
         }
     }

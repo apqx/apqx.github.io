@@ -11,40 +11,40 @@
 
     // 小
     --mdm-typography-body2-font-size: calc(var(--mdm-typography-body1-font-size) - 0.1rem);
-    --mdm-typography-body2-line-height: calc(var(--mdm-typography-body1-line-height) - 0.3rem);
+    --mdm-typography-body2-line-height: 1.6;
     --mdm-typography-body2-font-weight: var(--font-weight-normal);
     // 更小
     --mdm-typography-body3-font-size: calc(var(--mdm-typography-body1-font-size) - 0.2rem);
-    --mdm-typography-body3-line-height: calc(var(--mdm-typography-body1-line-height) - 0.4rem);
+    --mdm-typography-body3-line-height: 1.6;
     --mdm-typography-body3-font-weight: var(--font-weight-normal);
 
     --mdm-typography-body4-font-size: calc(var(--mdm-typography-body1-font-size) - 0.3rem);
-    --mdm-typography-body4-line-height: calc(var(--mdm-typography-body1-line-height) - 0.5rem);
+    --mdm-typography-body4-line-height: 1.6;
     --mdm-typography-body4-font-weight: var(--font-weight-normal);
 
     // Header
     --mdm-typography-headline1-font-size: calc(var(--mdm-typography-body1-font-size) + 0.6rem);
-    --mdm-typography-headline1-line-height: calc(var(--mdm-typography-body1-font-size) + 1.4rem);
+    --mdm-typography-headline1-line-height: 1.6;
     --mdm-typography-headline1-font-weight: calc(var(--mdm-typography-body1-font-weight) + 30);
 
     --mdm-typography-headline2-font-size: calc(var(--mdm-typography-body1-font-size) + 0.5rem);
-    --mdm-typography-headline2-line-height: calc(var(--mdm-typography-body1-font-size) + 1.2rem);
+    --mdm-typography-headline2-line-height: 1.6;
     --mdm-typography-headline2-font-weight: calc(var(--mdm-typography-body1-font-weight) + 20);
 
     --mdm-typography-headline3-font-size: calc(var(--mdm-typography-body1-font-size) + 0.3rem);
-    --mdm-typography-headline3-line-height: calc(var(--mdm-typography-body1-font-size) + 1rem);
+    --mdm-typography-headline3-line-height: 1.6;
     --mdm-typography-headline3-font-weight: calc(var(--mdm-typography-body1-font-weight) + 10);
 
     --mdm-typography-headline4-font-size: calc(var(--mdm-typography-body1-font-size) + 0.25rem);
-    --mdm-typography-headline4-line-height: calc(var(--mdm-typography-body1-font-size) + 0.8rem);
+    --mdm-typography-headline4-line-height: 1.6;
     --mdm-typography-headline4-font-weight: var(--mdm-typography-body1-font-weight) + 10;
 
     --mdm-typography-headline5-font-size: calc(var(--mdm-typography-body1-font-size) + 0.25rem);
-    --mdm-typography-headline5-line-height: calc(var(--mdm-typography-body1-font-size) + 0.8rem);
+    --mdm-typography-headline5-line-height: 1.6;
     --mdm-typography-headline5-font-weight: var(--mdm-typography-body1-font-weight) + 10;
 
     --mdm-typography-headline6-font-size: calc(var(--mdm-typography-body1-font-size) + 0.25rem);
-    --mdm-typography-headline6-line-height: calc(var(--mdm-typography-body1-font-size) + 0.8rem);
+    --mdm-typography-headline6-line-height: 1.6;
     --mdm-typography-headline6-font-weight: var(--mdm-typography-body1-font-weight) + 10;
 }
 
@@ -257,6 +257,7 @@ blockquote {
 
     p {
         font-size: calc(var(--mdm-typography-body1-font-size) - 0.05rem);
+        line-height: 1.65;
         color: var(--md-sys-color-on-surface-variant);
         margin: 0;
     }

@@ -142,10 +142,12 @@ function ResultItem(props: ResultItemProps) {
                     <div className="mdm-list-item__primary-text">{props.title}</div>
                     <div className="mdm-list-item__secondary-text">
                         <span className="search-result-item-type">
-                            {date.year}<span className="year">年</span>
-                            {date.month}<span className="month">月</span>
-                            {date.day}<span className="day">日</span>
-                            ｜{props.type}</span>
+                            <span>
+                                {date.year}<span className="year">年</span>
+                                {date.month}<span className="month">月</span>
+                                {date.day}<span className="day">日</span>
+                                ｜{props.type}</span>
+                        </span>
                         <span className="search-result-item-snippet"
                             dangerouslySetInnerHTML={createHtmlContent(props.description)} />
                     </div>

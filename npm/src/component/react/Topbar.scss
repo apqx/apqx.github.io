@@ -102,20 +102,20 @@
             margin-left: 0.3rem;
             font-size: var(--mdm-typography-headline6-font-size);
             // 与思源黑体搭配的西文字体比较细，这里加粗一点，保持视觉平衡
-            font-weight: calc(var(--font-weight-normal) + 40);
+            font-weight: calc(var(--font-weight-normal) + 50);
 
             .font-noto-serif-sc & {
                 // 与思源宋体搭配的西文字体粗细适中，且宋体本身已经加粗，所以这里少加一些
-                font-weight: calc(var(--font-weight-normal) + 40);
+                font-weight: calc(var(--font-weight-normal) + 50);
             }
 
             // 首页标题使用了颜文字，是特殊情况，单独设置字重配合图标字重，保持视觉平衡
             &.mdm-topbar__title-home {
                 letter-spacing: 0.08rem;
-                font-weight: calc(var(--font-weight-normal) + 10);
+                font-weight: calc(var(--font-weight-normal) + 50);
 
                 .font-noto-serif-sc & {
-                    font-weight: calc(var(--font-weight-normal) - 110);
+                    font-weight: calc(var(--font-weight-normal) - 70);
                 }
             }
         }
@@ -128,7 +128,7 @@
             font-weight: base.$font-weight-normal-icons-noto-sans + 40;
 
             .font-noto-serif-sc & {
-                font-weight: base.$font-weight-normal-icons-noto-serif + 30;
+                font-weight: base.$font-weight-normal-icons-noto-serif + 40;
             }
         }
     }

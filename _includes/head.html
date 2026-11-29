@@ -50,12 +50,3 @@
 <script async type="module" crossorigin src="{{ resUrlPrefix }}blog-scaffold-{{ version }}.js"></script>
 <link rel="stylesheet" href="{{ resUrlPrefix }}assets/blog-scaffold-{{ version }}.css" />
 <link rel="stylesheet" href="{{ resUrlPrefix }}assets/blog-font-{{ version }}.css" />
-{% if page.preloadImageWebp != null -%}
-{% assign imgs = page.preloadImageWebp | split: " " -%}
-{% for img in imgs -%}
-<link rel="preload" href="{{ img }}" as="image" type="image/webp" />
-{% endfor -%}
-{% endif -%}
-{% if page.indexCover != null -%}
-<link rel="preload" href="{{ page.indexCover }}" as="image" type="{{ page.indexCoverType }}" />
-{% endif -%}

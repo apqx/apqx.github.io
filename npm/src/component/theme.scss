@@ -176,7 +176,7 @@ $ripple-light-gap: 75%;
 
 	&.dark {
 		--md-sys-color-compatible-on-surface-vivid: color-mix(in srgb, var(--md-sys-color-error), black 10%);
-		--md-sys-color-compatible-on-surface-underline: color-mix(in srgb, var(--md-sys-color-secondary-container), white 5%);
+		--md-sys-color-compatible-on-surface-underline: color-mix(in srgb, var(--md-sys-color-secondary-container), black 10%);
 
 		// 亮度 surface-container-lowest < surface < surface-container-low < surface-container < surface-container-high
 
@@ -224,7 +224,7 @@ body {
 
 	--list-divider-height: 0.18rem;
 
-	--topbar-height: 3.7rem;
+	--topbar-height: 3.6rem;
 	--topbar-padding-horizontal: 0.8rem;
 
 	--text-block-padding-vertical: 1.2rem;
@@ -233,7 +233,7 @@ body {
 	// main container 为中央主体容器，设置最大宽度，水平居中，此为其顶部距 topbar 和底部距 footer 的距离
 	// main container 内部，上下边距由 container 控制，必须为统一的距离
 	// 左右边距则由内部元素自行根据情况控制，比如 content card 在小屏中占满宽度
-	--main-container-padding-vertical: 0.6rem;
+	--main-container-padding-vertical: 0.4rem;
 	// --main-container-padding-vertical: 0.2rem;
 	// center card 为主体容器中的卡片整体，即文章卡片和列表卡片，居中显示，此为其左右 border 与容器边界的距离
 	// 默认使中心卡片距四周边距相等，向上是与 topbar 的距离，向下是与 footer 的距离
@@ -358,7 +358,7 @@ body {
 		--main-container-padding-vertical: 0.2rem;
 		--center-card-to-container-border-horizontal: 0.5rem;
 
-		--topbar-height: 3.7rem;
+		--topbar-height: 3.6rem;
 		--topbar-padding-horizontal: 0.2rem;
 
 		// textfield 圆角

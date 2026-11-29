@@ -28,7 +28,7 @@
 
     padding-bottom: 0.1rem;
 
-    &.pre p{
+    &.pre p {
         --mdm-typography-body1-font-size: 1.3rem;
     }
 }
@@ -136,4 +136,73 @@
 
 .day {
     margin: 0 0 0 0.12rem;
+}
+
+body {
+    --span-block-font-size: var(--mdm-typography-body3-font-size);
+    --span-block-height: 1.4rem;
+    --span-block-radius: 0.2rem;
+    --span-block-radius-side:calc(var(--mdm-typography-body1-font-size) - 0.42rem);
+    --span-block-padding-horizontal: 0.45rem;
+    --span-block-padding-horizontal-side: 0.55rem;
+    --span-block-divider-width: calc(var(--list-divider-height) - 0.05rem);
+}
+
+@mixin spanBlockContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    // 禁止换行
+    white-space: nowrap;
+
+    overflow-x: auto;
+    // 消除 Firefox 的 scrollBar
+    scrollbar-width: none;
+
+    // 移动端 Chrome 的 scrollBar 一直显示，需要消除，其它浏览器 scrollBar 都会自动隐藏
+    // 在保留滚动效果的同时，消除 Safari，Chrome 的 scrollBar
+    &::-webkit-scrollbar {
+        // 消除 scrollBar
+        display: none;
+    }
+}
+
+@mixin spanBlock {
+    font-size: var(--span-block-font-size);
+    padding: 0 var(--span-block-padding-horizontal);
+    border-radius: var(--span-block-radius);
+    margin-right: var(--span-block-divider-width);
+    line-height: 1;
+    height: var(--span-block-height);
+    // 新特性兼容性不足，暂不采用
+    // text-box-trim: trim-both;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+
+    >span {
+        transform: translateY(0.03em);
+
+        .font-noto-serif-sc & {
+            transform: translateY(0.01em);
+        }
+    }
+
+    &:first-child {
+        padding-left: var(--span-block-padding-horizontal-side);
+        border-top-left-radius: var(--span-block-radius-side);
+        border-bottom-left-radius: var(--span-block-radius-side);
+    }
+
+    &:last-child {
+        padding-right: var(--span-block-padding-horizontal-side);
+        border-top-right-radius: var(--span-block-radius-side);
+        border-bottom-right-radius: var(--span-block-radius-side);
+        margin-right: 0;
+    }
 }

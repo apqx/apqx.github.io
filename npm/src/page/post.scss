@@ -3,8 +3,8 @@
 
 /* 文章题目 */
 .post-title {
-    font-size: calc(var(--mdm-typography-body1-font-size) + 0.6rem);
-    line-height: 2.5rem;
+    font-size: var(--mdm-typography-headline1-font-size);
+    line-height: var(--mdm-typography-headline1-line-height);
     margin: 1rem 2rem;
     text-align: center;
     // 引用 theme中定义的属性，这个属性可以被 修改，以实现不同的theme主题
@@ -13,8 +13,8 @@
 /* 文章署名 */
 .post-author {
     color: var(--md-sys-color-compatible-on-surface-light);
-    line-height: 1.75rem;
-    font-size: calc(var(--mdm-typography-body1-font-size) - 0.1rem);
+    font-size: var(--mdm-typography-body2-font-size);
+    line-height: 1.8;
     text-align: center;
     margin-top: 0.8rem;
 }
@@ -22,11 +22,10 @@
 /* 文章日期 */
 .post-date {
     color: var(--md-sys-color-compatible-on-surface-light);
-    line-height: 1.75rem;
-    font-size: calc(var(--mdm-typography-body1-font-size) - 0.1rem);
+    font-size: var(--mdm-typography-body2-font-size);
+    line-height: 1.8;
     text-align: center;
     display: block;
-    // margin-top: 0.5rem;
 }
 
 .mdm-chip-container.post-tag-container {
