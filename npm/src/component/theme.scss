@@ -71,6 +71,7 @@
 	--md-custom-color-overall-background: var(--md-sys-color-surface);
 	--md-custom-color-component-surface: var(--md-sys-color-surface-container-lowest);
 	--mdm-chip-color-fill: var(--md-sys-color-surface);
+	--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 	--mdm-list-color-fill: color-mix(in srgb, var(--md-sys-color-surface), white 10%);
 	--mdm-surface-block-color-fill: color-mix(in srgb, var(--md-sys-color-surface), white 30%);
 	--mdm-code-in-p-color-fill: var(--md-sys-color-surface);
@@ -135,6 +136,7 @@
 	--md-custom-color-overall-background: var(--md-sys-color-surface);
 	--md-custom-color-component-surface: var(--md-sys-color-surface-container-low);
 	--mdm-chip-color-fill: var(--md-sys-color-surface);
+	--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 	--mdm-list-color-fill: var(--md-sys-color-surface);
 	--mdm-surface-block-color-fill: var(--md-sys-color-surface);
 	--mdm-code-in-p-color-fill: var(--md-sys-color-surface-container);
@@ -160,6 +162,7 @@ $ripple-light-gap: 75%;
 	--md-custom-color-component-surface: var(--md-sys-color-surface-container-lowest);
 	// chip 背景色，距 component-surface -2 级
 	--mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 30%);
+	--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 	// list 背景色，距 component-surface -2 级
 	--mdm-list-color-fill: var(--md-sys-color-surface-container-low);
 	// pre code 背景色，距 component-surface -1 级
@@ -167,12 +170,13 @@ $ripple-light-gap: 75%;
 	// p code 背景色，距 component-surface -1 级
 	--mdm-code-in-p-color-fill: var(--md-sys-color-surface);
 
-	// --md-custom-color-overall-background: var(--md-sys-color-surface-container);
-	// --md-custom-color-component-surface: var(--md-sys-color-surface);
-	// --mdm-chip-color-fill: var(--md-sys-color-surface-container-low);
-	// --mdm-list-color-fill: var(--md-sys-color-surface-container-low);
-	// --mdm-surface-block-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 10%);
-	// --mdm-code-in-p-color-fill: var(--md-sys-color-surface-container-low);
+	--md-custom-color-overall-background: var(--md-sys-color-surface-container);
+	--md-custom-color-component-surface: var(--md-sys-color-surface);
+	--mdm-chip-color-fill: var(--md-sys-color-surface-container-low);
+	--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
+	--mdm-list-color-fill: var(--md-sys-color-surface-container-low);
+	--mdm-surface-block-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 10%);
+	--mdm-code-in-p-color-fill: var(--md-sys-color-surface-container-low);
 
 	&.dark {
 		--md-sys-color-compatible-on-surface-vivid: color-mix(in srgb, var(--md-sys-color-error), black 10%);
@@ -186,6 +190,7 @@ $ripple-light-gap: 75%;
 		--mdm-list-color-fill: var(--md-sys-color-surface);
 		// 距 component-surface -1 级
 		--mdm-chip-color-fill: var(--md-sys-color-surface);
+		--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 		--mdm-surface-block-color-fill: var(--md-sys-color-surface);
 		// 距 component-surface +2 级
 		--mdm-code-in-p-color-fill: var(--md-sys-color-surface-container-high);
@@ -233,8 +238,7 @@ body {
 	// main container 为中央主体容器，设置最大宽度，水平居中，此为其顶部距 topbar 和底部距 footer 的距离
 	// main container 内部，上下边距由 container 控制，必须为统一的距离
 	// 左右边距则由内部元素自行根据情况控制，比如 content card 在小屏中占满宽度
-	--main-container-padding-vertical: 0.4rem;
-	// --main-container-padding-vertical: 0.2rem;
+	--main-container-padding-vertical: 0.2rem;
 	// center card 为主体容器中的卡片整体，即文章卡片和列表卡片，居中显示，此为其左右 border 与容器边界的距离
 	// 默认使中心卡片距四周边距相等，向上是与 topbar 的距离，向下是与 footer 的距离
 	// 这里以 index card 为基准，content card 在小屏中需单独处理
@@ -315,9 +319,11 @@ body {
 	// M3 light 主题，以背景色作背景
 	.expressive & {
 		// background-color: var(--md-custom-color-overall-background);
-		--md-custom-color-component-surface: var(--md-sys-color-surface);
-		--mdm-chip-color-fill: var(--md-sys-color-surface-container-low);
-		--mdm-list-color-fill: var(--md-sys-color-surface-container-low);
+		--md-custom-color-component-surface: var(--md-sys-color-surface-container);
+		// --mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-surface), var(--md-custom-color-component-surface) 20%);
+		--mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-custom-color-component-surface) 20%);
+		--mdm-chip-color-ink: var(--md-sys-color-on-secondary-container);
+		--mdm-list-color-fill: color-mix(in srgb, var(--md-sys-color-surface), var(--md-custom-color-component-surface) 20%);
 	}
 
 	// M3 dark 主题，以前景色作背景
@@ -325,6 +331,7 @@ body {
 		// background-color: var(--md-sys-color-surface-container-low);
 		--md-custom-color-component-surface: var(--md-sys-color-surface-container-low);
 		--mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-high), var(--md-custom-color-component-surface) 40%);
+		--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 		--mdm-list-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-high), var(--md-custom-color-component-surface) 40%);
 	}
 }
@@ -339,8 +346,6 @@ body {
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
 	body {
-		--main-container-padding-vertical: 0.4rem;
-
 		// 平板中屏时，削减 --main-container-padding-vertical 导致 card 与边框水平间隔变小，这里重新增大
 		// 原本此变量取值于 --main-container-padding-vertical
 		--center-card-to-container-border-horizontal: calc(var(--main-container-padding-vertical) + 0.6rem);
@@ -355,8 +360,8 @@ body {
 @media (max-width: base.$screen-small-max-width) {
 	body {
 		--image-height-animation-duration: 0.6s;
-		--main-container-padding-vertical: 0.2rem;
-		--center-card-to-container-border-horizontal: 0.5rem;
+		--main-container-padding-vertical: 0.1rem;
+		--center-card-to-container-border-horizontal: 0.45rem;
 
 		--topbar-height: 3.6rem;
 		--topbar-padding-horizontal: 0.2rem;

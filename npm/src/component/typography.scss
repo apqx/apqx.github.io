@@ -351,5 +351,7 @@ code:not(pre code) {
 button {
     outline: none;
     border: none;
+    // 去除移动版 Chrome 点击时默认的蓝色背景
+    -webkit-tap-highlight-color: transparent;
     background-color: transparent;
 }

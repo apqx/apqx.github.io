@@ -27,27 +27,24 @@ li {
         height: fit-content;
         text-decoration: none;
         border-radius: $listItemRadius;
+        background-color: var(--mdm-list-color-fill);
         color: var(--md-sys-color-on-surface);
 
         padding: 0.6rem 1.1rem;
         display: block;
 
-        @include ripple.ripple(var(--md-sys-color-on-surface), 0.02, 0.02, 0.02);
+        @include ripple.ripple(var(--md-sys-color-on-surface), 0, 0, 0.02);
 
         .mdm-list-no-hover & {
-            @include ripple.ripple(var(--md-sys-color-on-surface), 0, 0, 0.04);
+            @include ripple.ripple(var(--md-sys-color-on-surface), 0, 0, 0.02);
         }
 
         .expressive & {
-            @include ripple.ripple(var(--md-sys-color-on-surface), 0.02, 0.02, 0.03);
+            @include ripple.ripple(var(--md-sys-color-on-surface), 0, 0, 0.02);
         }
 
         .expressive .mdm-list-no-hover & {
-            @include ripple.ripple(var(--md-sys-color-on-surface), 0, 0, 0.04);
-        }
-
-        &.mdm-list-item-darken {
-            background-color: var(--mdm-list-color-fill);
+            @include ripple.ripple(var(--md-sys-color-on-surface), 0, 0, 0.02);
         }
 
         // .mdm-list--one-line 必须是 li 的父元素

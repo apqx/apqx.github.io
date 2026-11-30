@@ -1,6 +1,8 @@
 @use "../../style/global" as base;
 @use "../text.scss" as text;
 
+$inkColor: rgb(240, 240, 240);
+
 .lens-index-list-wrapper {
     // 紧缩间隙，中屏、小屏使卡片与边界的距离与卡片间的距离相等
     --grid-index-card-gap: var(--lens-index-card-gap);
@@ -58,7 +60,7 @@
 
         i {
             font-size: var(--lens-label-item-icon-font-size);
-            color: rgb(230, 230, 230);
+            color: $inkColor;
         }
 
         opacity: 0;
@@ -85,7 +87,7 @@
 
         .lens-index-date {
             @include text.spanBlock();
-            color: rgb(230, 230, 230);
+            color: $inkColor;
             white-space: nowrap;
             @include flow-text-bg();
         }
@@ -121,8 +123,8 @@
         --index-card-to-container-border-horizontal: var(--lens-index-card-gap);
 
         --lens-item-label-margin: 0.3rem;
-        --span-block-height: 1.3rem;
-        --span-block-font-size: 0.6rem;
+        --span-block-height: 1.2rem;
+        --span-block-font-size: 0.55rem;
         --span-block-radius: 0.08rem;
         --span-block-radius-side: 0.45rem;
         --span-block-padding-horizontal: 0.24rem;

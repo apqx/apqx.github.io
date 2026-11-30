@@ -78,7 +78,7 @@ function checkMetaThemeColor(dark: boolean, show: boolean) {
             if (document.querySelector(".colorful") != null) {
                 setMetaThemeColor(dark ? dynamicTheme?.dark.get("--md-sys-color-primary") : dynamicTheme?.light.get("--md-sys-color-primary"))
             } else {
-                setMetaThemeColor(dark ? dynamicTheme?.dark.get("--md-sys-color-surface") : dynamicTheme?.light.get("--md-sys-color-surface"))
+                setMetaThemeColor(dark ? dynamicTheme?.dark.get("--md-sys-color-surface") : dynamicTheme?.light.get("--md-sys-color-surface-container"))
             }
         } else {
             setMetaThemeColor(dark ? styles.defaultDarkThemeMetaColor : styles.defaultLightThemeMetaColor)

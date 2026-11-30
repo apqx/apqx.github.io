@@ -15,16 +15,18 @@ body {
     --index-card-radius: 0.4rem;
     // 列表顶部卡片圆角，与文章 content-card 圆角一致
     --index-card-top-radius: var(--mdc-shape-medium);
-    --index-cover-border-width: 0rem;
-    --index-cover-border-radius: 0rem;
-    
+    // --index-cover-border-width: 0.5rem;
+    // --index-cover-border-radius: var(--index-card-radius);
+    --index-cover-border-width: 0;
+    --index-cover-border-radius: 0;
+
     --index-card-padding-vertical: 1.25rem;
     --index-card-padding-horizontal: 2.5rem;
-    
+
     --grid-index-cover-border-width: 0rem;
     --grid-index-cover-border-radius: 0rem;
     // 网格列表卡片之间的距离
-    --grid-index-card-gap: 0.8rem;
+    --grid-index-card-gap: 0.7rem;
     --grid-index-card-text-padding-vertical: 1.4rem;
     --grid-index-card-text-padding-horizontal: 1.8rem;
 
@@ -38,7 +40,7 @@ body {
         --index-card-padding-vertical: 1.2rem;
         --index-card-padding-horizontal: 2rem;
 
-        --grid-index-card-gap: 0.8rem;
+        --grid-index-card-gap: 0.7rem;
         --grid-index-card-text-padding-vertical: 1.2rem;
         --grid-index-card-text-padding-horizontal: 1.5rem;
     }
@@ -48,16 +50,18 @@ body {
 @media (max-width: base.$screen-small-max-width) {
 
     body {
-        --index-card-gap: 0.3rem;
+        --index-card-gap: 0.25rem;
         --index-card-radius: 0.35rem;
         --index-card-padding-vertical: 1rem;
         --index-card-padding-horizontal: 1.3rem;
-        --index-cover-border-width: 0rem;
-        --index-cover-border-radius: 0rem;
-        
+        // --index-cover-border-width: 0.4rem;
+        // --index-cover-border-radius: var(--index-card-radius);
+        --index-cover-border-width: 0;
+        --index-cover-border-radius: 0;
+
         --grid-index-cover-border-width: 0rem;
         --grid-index-cover-border-radius: 0rem;
-        --grid-index-card-gap: 0.6rem;
+        --grid-index-card-gap: 0.5rem;
         --grid-index-card-text-padding-vertical: 1.15rem;
         --grid-index-card-text-padding-horizontal: 1.4rem;
     }

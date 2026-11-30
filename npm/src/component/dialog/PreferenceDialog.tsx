@@ -104,7 +104,7 @@ export function SettingsToggle(props: SettingsToggleProps) {
 
     return (
         <li ref={containerRef}>
-            <div className="mdm-list-item mdm-list-item-darken preference-item-toggle">
+            <div className="mdm-list-item preference-item-toggle">
                 <div className="mdm-list-item__text">
                     <div className="mdm-list-item__primary-text"
                         dangerouslySetInnerHTML={createHtmlContent(props.titleHtml)} />

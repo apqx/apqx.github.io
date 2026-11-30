@@ -165,8 +165,9 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         height: 2.5rem;
         padding: 0.25rem var(--list-item-padding-horizontal);
         border-radius: 1.3rem;
+        background-color: transparent;
         // hover focus press
-        @include ripple.ripple(var(--md-sys-color-on-surface), 0.04, 0.04, 0.04);
+        @include ripple.ripple(var(--md-sys-color-on-surface), 0.04, 0.04, 0.03);
 
         .expressive & {
             @include ripple.ripple(var(--md-sys-color-primary), 0.05, 0.05, 0.05);

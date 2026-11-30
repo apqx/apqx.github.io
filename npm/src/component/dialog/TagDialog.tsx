@@ -163,7 +163,7 @@ function PostItem(props: PostItemProps) {
     return (
         <li ref={containerRef}>
             {/* 禁止列表自动获取焦点，可能导致 dialog 关闭时意外滚动到焦点位置 */}
-            <a className="mdm-list-item mdm-list-item-darken tag-list-item" href={props.data.url} tabIndex={-1}>
+            <a className="mdm-list-item tag-list-item" href={props.data.url} tabIndex={-1}>
                 <div className="mdm-list-item__text">
                     <div className="mdm-list-item__primary-text">{props.data.title}</div>
                     <div className="mdm-list-item__secondary-text">

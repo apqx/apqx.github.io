@@ -137,7 +137,7 @@ function ResultItem(props: ResultItemProps) {
 
     return (
         <li ref={containerRef}>
-            <a className="mdm-list-item mdm-list-item-darken" href={props.path} tabIndex={-1}>
+            <a className="mdm-list-item" href={props.path} tabIndex={-1}>
                 <div className="mdm-list-item__text">
                     <div className="mdm-list-item__primary-text">{props.title}</div>
                     <div className="mdm-list-item__secondary-text">

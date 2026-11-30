@@ -85,7 +85,7 @@ export function initFooter() {
                     link: "https://jekyllrb.com", newPage: true
                 },
                 {
-                    title: "Vit", description: "https://vite.dev",
+                    title: "Vite", description: "https://vite.dev",
                     link: "https://vite.dev", newPage: true
                 },
                 {
