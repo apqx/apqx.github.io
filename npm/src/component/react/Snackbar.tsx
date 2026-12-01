@@ -1,9 +1,11 @@
 import "./Snackbar.scss";
 import { useEffect, useRef } from "react";
-import { MDCSnackbar } from '@material/snackbar';
 import { createRoot } from "react-dom/client";
 import type { Root } from "react-dom/client";
 import { consoleError } from "../../util/log";
+import type { IAnimationController } from "../animation/IAnimationController";
+import { FadeAnimationController } from "../animation/FadeAnimationController";
+import { DelayToTimeGap } from "../base/DelayToTimeGap";
 
 export enum Length {
     SHORT = 4000, DEFAULT = 5000
@@ -16,33 +18,33 @@ interface props {
 
 export function Snackbar(props: props) {
     const containerRef = useRef<HTMLDivElement>(null)
-    const snackbar = useRef<MDCSnackbar>(null)
+    const animationControllerRef = useRef<IAnimationController | null>(null)
+    const delayTaskRef = useRef<DelayToTimeGap | null>(null)
 
     useEffect(() => {
-        const rootE = containerRef.current as Element
-        snackbar.current = new MDCSnackbar(rootE)
-        // 自动关闭时间，-1 表示不自动关闭
-        // snackbar.current!!.timeoutMs = -1
+        const rootE = containerRef.current as HTMLElement
+        animationControllerRef.current = new FadeAnimationController(rootE)
+        delayTaskRef.current = new DelayToTimeGap(props.length)
         return () => {
-            snackbar.current?.destroy()
+            animationControllerRef.current?.destroy()
+            delayTaskRef.current?.cancelPendingAction()
         }
-    }, [])
-
-    useEffect(() => {
-        // 组件内部实现的最小长度是 4000，否则异常
-        snackbar.current!!.timeoutMs = props.length
-        // snackbar.current!!.timeoutMs = -1
     }, [props.length])
 
     useEffect(() => {
-        snackbar.current?.open()
+        animationControllerRef.current?.toggleOpen(true)
+        delayTaskRef.current?.delay(() => {
+            animationControllerRef.current?.toggleOpen(false)
+        })
     })
 
     return (
-        <aside ref={containerRef} className="mdc-snackbar">
-            <div className="mdc-snackbar__surface" role="status" aria-relevant="additions">
-                <div className="mdc-snackbar__label" aria-atomic="false">
-                    <span>{props.text}</span>
+        <aside ref={containerRef} className="mdm-snackbar fade">
+            <div className="mdm-snackbar-container-for-flex">
+                <div className="mdm-snackbar__surface">
+                    <div className="mdm-snackbar__label">
+                        <span>{props.text}</span>
+                    </div>
                 </div>
             </div>
         </aside>
@@ -52,7 +54,7 @@ export function Snackbar(props: props) {
 
 let root: Root | null = null
 
-export function showSnackbar(_text: string, _length: Length = Length.DEFAULT) {
+export function showSnackbar(_text: string, _length: Length = Length.SHORT) {
     // 如果此时html还未加载完成，确实可能出现为null的情况
     if (document.readyState === "loading") return
     if (root == null) {

@@ -128,7 +128,7 @@ $anim-in-out: cubic-bezier(0.4, 0.0, 0.2, 1);
 // -preserve-display-none 可以避免动画结束时 opening 和 closing 被移除导致元素 display: none
 // fade-card 是动画参数变体
 .fade {
-    --anim-duration-open: var(--common-animation-duration);;
+    --anim-duration-open: var(--common-animation-duration);
     --anim-duration-close: var(--common-animation-duration);
     --anim-timing-function-open: linear;
     --anim-timing-function-close: linear;

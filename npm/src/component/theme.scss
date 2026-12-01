@@ -247,6 +247,8 @@ body {
 	--main-container-padding-bottom-additional: 0rem;
 
 	--common-animation-duration: 0.35s;
+	--common-animation-duration-short: 0.2s;
+	--common-animation-duration-very-short: 0.1s;
 	--dialog-animation-duration: var(--common-animation-duration);
 	--image-height-animation-duration: 0.8s;
 	--index-card-animation-duration: 0.5s;
@@ -255,6 +257,7 @@ body {
 	--fab-size: 3.5rem;
 	--fab-marin-to-edge: calc(var(--center-card-to-container-border-horizontal) + 0.2rem);
 
+	--z-index-toast: 20;
 	--z-index-dialog: 15;
 	--z-index-drawer: 10;
 	--z-index-topbar: 5;

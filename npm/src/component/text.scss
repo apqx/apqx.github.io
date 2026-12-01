@@ -139,13 +139,18 @@
 }
 
 body {
+    // 以 TabDialog 中的标签为基准
+    --span-block-background: var(--md-sys-color-primary-container);
+    --span-block-ink: var(--md-sys-color-on-primary-container);
     --span-block-font-size: var(--mdm-typography-body3-font-size);
     --span-block-height: 1.4rem;
     --span-block-radius: 0.2rem;
-    --span-block-radius-side:calc(var(--mdm-typography-body1-font-size) - 0.42rem);
+    --span-block-radius-side: calc(var(--mdm-typography-body1-font-size) - 0.42rem);
     --span-block-padding-horizontal: 0.45rem;
     --span-block-padding-horizontal-side: 0.55rem;
     --span-block-divider-width: calc(var(--list-divider-height) - 0.05rem);
+    --span-block-inner-translateY: 0.03em;
+    --span-block-inner-translateY-noto-serif-sc: 0.01em;
 }
 
 @mixin spanBlockContainer {
@@ -168,6 +173,7 @@ body {
     }
 }
 
+// 一种文字垂直居中的通用写法，注意根据实际情况覆盖 --span-block 变量
 @mixin spanBlock {
     font-size: var(--span-block-font-size);
     padding: 0 var(--span-block-padding-horizontal);
@@ -182,15 +188,11 @@ body {
     align-items: center;
     justify-content: center;
 
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
+    background: var(--span-block-background);
+    color: var(--span-block-ink);
 
     >span {
-        transform: translateY(0.03em);
-
-        .font-noto-serif-sc & {
-            transform: translateY(0.01em);
-        }
+        @include spanBlockInnerSpan();
     }
 
     &:first-child {
@@ -204,5 +206,32 @@ body {
         border-top-right-radius: var(--span-block-radius-side);
         border-bottom-right-radius: var(--span-block-radius-side);
         margin-right: 0;
+    }
+}
+
+@mixin spanBlockInnerSpan {
+    transform: translateY(var(--span-block-inner-translateY));
+
+        .font-noto-serif-sc & {
+            transform: translateY(var(--span-block-inner-translateY-noto-serif-sc));
+        }
+
+        /* 仅在 Safari（含桌面端与 iOS 端）中生效 */
+        @supports (hanging-punctuation: first) {
+            & {
+                transform: translateY(0);
+            }
+
+            .font-noto-serif-sc & {
+                transform: translateY(0);
+            }
+        }
+}
+
+.mdm-span-block {
+    @include spanBlock();
+
+    .mdm-span-block-span {
+        @include spanBlockInnerSpan();
     }
 }

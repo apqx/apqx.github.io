@@ -38,9 +38,20 @@
         // 新特性兼容性不足，应确保关闭时仍能保持相对和谐的显示
         // text-box-trim: trim-both;
         transform: translateY(0.06em);
-        
+
         .font-noto-serif-sc & {
             transform: translateY(0.02em);
+        }
+
+        /* 仅在 Safari（含桌面端与 iOS 端）中生效 */
+        @supports (hanging-punctuation: first) {
+            & {
+                transform: translateY(0);
+            }
+
+            .font-noto-serif-sc & {
+                transform: translateY(0);
+            }
         }
     }
 

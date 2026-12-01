@@ -12,6 +12,9 @@ $inkColor: rgb(240, 240, 240);
     --index-cover-border-width: 0rem;
 
     --lens-item-label-margin: 0.6rem;
+
+    --span-block-background: transparent;
+    --span-block-ink: #{$inkColor};
     --span-block-height: 1.4rem;
     --span-block-font-size: 0.7rem;
     --span-block-radius: 0.1rem;
@@ -25,10 +28,11 @@ $inkColor: rgb(240, 240, 240);
 }
 
 
-@mixin flow-text-bg {
+@mixin flow-text {
     background-color: rgb(0 0 0 / 15%);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
+    color: $inkColor;
 }
 
 .lens-header {
@@ -50,7 +54,7 @@ $inkColor: rgb(240, 240, 240);
         position: absolute;
         left: var(--lens-item-label-margin);
         top: var(--lens-item-label-margin);
-        @include flow-text-bg();
+        @include flow-text();
         width: var(--lens-item-label-icon-size);
         height: var(--lens-item-label-icon-size);
         border-radius: 50%;
@@ -60,7 +64,6 @@ $inkColor: rgb(240, 240, 240);
 
         i {
             font-size: var(--lens-label-item-icon-font-size);
-            color: $inkColor;
         }
 
         opacity: 0;
@@ -87,9 +90,8 @@ $inkColor: rgb(240, 240, 240);
 
         .lens-index-date {
             @include text.spanBlock();
-            color: $inkColor;
+            @include flow-text();
             white-space: nowrap;
-            @include flow-text-bg();
         }
     }
 }

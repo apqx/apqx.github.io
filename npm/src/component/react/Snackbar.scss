@@ -1,40 +1,62 @@
 @use "../../style/global" as base;
-@use "@material/snackbar";
 @use "../typography.scss" as typography;
+@use "../text.scss" as text;
 @use "sass:map";
 
 $minHeight: 2.8rem;
 
-.mdc-snackbar {
-    @include snackbar.elevation(0);
+.mdm-snackbar {
+    z-index: var(--z-index-toast);
     position: fixed;
     bottom: var(--safe-area-inset-bottom);
-    margin-left: calc(var(--safe-area-inset-left) + 1rem);
-    margin-right: calc(var(--safe-area-inset-right) + 1rem);
-    margin-bottom: calc(var(--fab-marin-to-edge) + (var(--fab-size) - #{$minHeight}) / 2);
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: calc(var(--safe-area-inset-left) + 1rem);
+    padding-right: calc(var(--safe-area-inset-right) + 1rem);
+    padding-bottom: calc(var(--fab-marin-to-edge) + (var(--fab-size) - #{$minHeight}) / 2);
 
-    .mdc-snackbar__surface {
-        // 位置与 fab 中心对齐
-        min-width: 0;
-        min-height: $minHeight;
-        border-radius: 0.6rem;
+    &.fade {
+        --anim-duration-open: var(--common-animation-duration-short);
+        --anim-duration-close: var(--common-animation-duration-short);
+    }
+
+    .mdm-snackbar-container-for-flex {
+        width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        padding: 0rem 1rem;
 
-        background-color: color-mix(in srgb, var(--md-sys-color-inverse-surface) 75%, transparent);
-        -webkit-backdrop-filter: blur(map.get(base.$snackbar-bg, "backdrop-filter"));
-        backdrop-filter: blur(map.get(base.$snackbar-bg, "backdrop-filter"));
 
-        .mdc-snackbar__label {
-            @include typography.baseBodyText();
-            line-height: normal;
-            font-size: var(--mdm-typography-body2-font-size);
-            color: var(--md-sys-color-inverse-on-surface);
-            flex-grow: unset;
-            padding: 0;
+        .mdm-snackbar__surface {
+            width: fit-content;
+            // 位置与 fab 中心对齐
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            padding: 0rem 1rem;
+
+            background-color: color-mix(in srgb, var(--md-sys-color-inverse-surface) 75%, transparent);
+            -webkit-backdrop-filter: blur(map.get(base.$snackbar-bg, "backdrop-filter"));
+            backdrop-filter: blur(map.get(base.$snackbar-bg, "backdrop-filter"));
+
+            .mdm-snackbar__label {
+                @include text.spanBlock();
+                min-height: $minHeight;
+                flex-grow: unset;
+
+                --span-block-background: transparent;
+                --span-block-ink: var(--md-sys-color-inverse-on-surface);
+                --span-block-font-size: var(--mdm-typography-body1-font-size);
+                --span-block-height: 1.4rem;
+                --span-block-radius: 0;
+                --span-block-radius-side: 0;
+                --span-block-padding-horizontal: 0;
+                --span-block-padding-horizontal-side: 0;
+                --span-block-divider-width: 0;
+            }
         }
     }
+
 }
