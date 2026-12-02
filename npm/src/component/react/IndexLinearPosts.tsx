@@ -76,9 +76,10 @@ export function IndexLinearPosts(props: BasePaginateViewProps) {
     }, [coverState.cover, postState.posts, paginateViewModel, coverLoadViewModel])
 
     const hideLoading = useMemo(() => {
-        // 首页加载不显示 loading
-        return !haveSearchedOrInteractedRef.current && postState.posts.length == 0 && postState.loading
-    }, [postState.loading, postState.posts.length])
+        // 首页加载不显示 loading，未交互并且 list 和 cover 任一首页数据为空时
+        return !haveSearchedOrInteractedRef.current &&
+            ((postState.posts.length == 0 && postState.loading) || (coverState.cover == null && coverState.loading))
+    }, [postState.loading, postState.posts.length, coverState.loading, coverState.cover])
 
     const loadingHint = useMemo(() => {
         let loadHint = postState.loadingHint
