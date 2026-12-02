@@ -212,9 +212,11 @@ body {
 
 	--safe-area-inset-top: env(safe-area-inset-top, 0px);
 	--safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+	--safe-area-inset-left: env(safe-area-inset-left, 0px);
+	--safe-area-inset-right: env(safe-area-inset-right, 0px);
 	// Android 设备中横屏左右安全区宽度不一致，取较大的值，保证对称性
-	--safe-area-inset-left: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-	--safe-area-inset-right: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+	// --safe-area-inset-left: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+	// --safe-area-inset-right: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 
 	// textfield 圆角
 	--mdc-shape-small: 1.5rem;
@@ -323,9 +325,10 @@ body {
 	.expressive & {
 		// background-color: var(--md-custom-color-overall-background);
 		--md-custom-color-component-surface: var(--md-sys-color-surface-container);
-		// --mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-surface), var(--md-custom-color-component-surface) 20%);
-		--mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-custom-color-component-surface) 20%);
-		--mdm-chip-color-ink: var(--md-sys-color-on-secondary-container);
+		--mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-surface), var(--md-custom-color-component-surface) 20%);
+		--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
+		// --mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-secondary-container), var(--md-custom-color-component-surface) 20%);
+		// --mdm-chip-color-ink: var(--md-sys-color-on-secondary-container);
 		--mdm-list-color-fill: color-mix(in srgb, var(--md-sys-color-surface), var(--md-custom-color-component-surface) 20%);
 	}
 

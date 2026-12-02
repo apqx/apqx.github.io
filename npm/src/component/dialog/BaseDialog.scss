@@ -132,7 +132,7 @@ $dialog-min-gap-to-vp: 1.5rem;
 
                     background-color: transparent;
                     color: var(--md-sys-color-on-surface-variant);
-                    @include ripple.ripple(var(--md-sys-color-on-surface), 0, 0, 0.035);
+                    // @include ripple.rippleBackground(var(--md-sys-color-on-surface), 0, 0, 0.035);
                 }
             }
         }

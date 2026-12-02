@@ -15,7 +15,6 @@
     --drawer-content-padding-left: 0.2rem;
     --drawer-content-padding-right: 0.4rem;
     --list-item-padding-horizontal: 0.8rem;
-
 }
 
 $header-font-weight-enhance-gap: 40;
@@ -167,10 +166,14 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         border-radius: 1.3rem;
         background-color: transparent;
         // hover focus press
-        @include ripple.ripple(var(--md-sys-color-on-surface), 0.04, 0.04, 0.03);
+        @include ripple.rippleBackground(var(--md-sys-color-on-surface), 0.04, 0.04, 0.03);
 
         .expressive & {
-            @include ripple.ripple(var(--md-sys-color-primary), 0.05, 0.05, 0.05);
+            @include ripple.rippleBackground(var(--md-sys-color-primary-container), 0.6, 0.6, 1);
+        }
+
+        .dark.expressive & {
+            @include ripple.rippleBackground(var(--md-sys-color-primary-container), 0.4, 0.4, 0.8);
         }
 
         &.mdm-drawer-list-item-selected {
@@ -373,6 +376,12 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     .mdm-drawer {
         --drawer-padding-horizontal: 0.6rem;
         --list-item-padding-horizontal: 0.9rem;
+
+        .mdm-drawer__wrapper .mdm-drawer__header {
+            .mdm-drawer__header-text-container {
+                margin-top: 0.15rem;
+            }
+        }
     }
 
     .mdm-list.mdm-drawer-list {
