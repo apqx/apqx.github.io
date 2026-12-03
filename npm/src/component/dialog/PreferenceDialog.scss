@@ -4,6 +4,7 @@
 
 #preference-dialog__toggle-container {
     margin-top: 0.5rem;
+    margin-bottom: 0;
 }
 
 .mdm-list-item.preference-item-toggle {
@@ -12,7 +13,6 @@
     align-items: center;
     margin: 0;
     padding-top: 0.8rem;
-    padding-bottom: 0.8rem;
     // ripple 动画会改变尺寸导致溢出，几秒钟后又自动恢复
     // overflow-x: scroll;
 

@@ -3,39 +3,48 @@
 $avatarWidth: 7rem;
 
 .about-me-dialog-container {
+    picture {
+        margin: 1.2rem auto 0 auto;
 
-    .circle-avatar {
-        display: inline-block;
-        width: $avatarWidth;
-        height: $avatarWidth;
-        margin-top: 2rem;
-        border-radius: 50%;
-        background-color: var(--mdm-list-color-fill);
+        .circle-avatar {
+            width: $avatarWidth;
+            height: $avatarWidth;
+            border-radius: 50%;
+            background-color: var(--mdm-list-color-fill);
 
-        .expressive & {
-            background-color: var(--md-sys-color-secondary-container);
+            .expressive & {
+                background-color: var(--md-sys-color-secondary-container);
+            }
         }
     }
 
+
     .about-me-name {
         line-height: 2.5rem;
-        font-size: calc(var(--mdm-typography-body1-font-size) + 0.8rem);
+        font-size: calc(var(--mdm-typography-body1-font-size) + 0.6rem);
         text-align: center;
-        margin-top: .4rem;
+        margin-top: .8rem;
         margin-bottom: 1.0rem;
         display: block;
     }
 
+    .mdm-chip-container.about-me-tag-wrapper {
+        justify-content: center;
+        margin: 1.2rem 0;
+    }
+
     .about-me-description {
-        margin: 1.6rem 1rem;
+        margin: 1.2rem 1rem;
         text-align: justify;
     }
 
-    .about-me-tag-wrapper {
-        justify-content: center;
+
+    .mdm-list {
+        margin-bottom: 0;
+
+        .mdm-list-item {
+            color: var(--md-sys-color-on-surface-variant);
+        }
     }
 
-    .mdm-list-item {
-        color: var(--md-sys-color-on-surface-variant);
-    }
 }

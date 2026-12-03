@@ -3,6 +3,7 @@
 @use "../animation/BaseAnimation.scss" as anim;
 
 .mdm-dialog {
+    --dialog-content-padding-vertical: 1.1rem;
     --dialog-content-padding-horizontal: 1.5rem;
 }
 
@@ -102,11 +103,15 @@ $dialog-min-gap-to-vp: 1.5rem;
                 overflow-y: scroll;
 
                 .smooth-collapse-wrapper {
-                    padding: 1.1rem var(--dialog-content-padding-horizontal) 1rem var(--dialog-content-padding-horizontal);
+                    padding: var(--dialog-content-padding-vertical) var(--dialog-content-padding-horizontal);
 
                     &>:first-child {
                         margin-top: 0;
                     }
+
+                    // &>:last-child {
+                    //     margin-bottom: 0;
+                    // }
                 }
             }
 
@@ -160,7 +165,7 @@ $dialog-min-gap-to-vp: 1.5rem;
     color: var(--md-sys-color-on-surface);
     font-weight: var(--font-weight-light);
     font-size: var(--mdm-typography-body2-font-size);
-    line-height: var(--mdm-typography-body2-line-height);
+    line-height: 1.4;
     text-align: justify;
 
     strong,
@@ -192,7 +197,7 @@ $dialog-min-gap-to-vp: 1.5rem;
 // 小屏
 @media (max-width: base.$screen-small-max-width) {
     .mdm-dialog {
-        --dialog-content-padding-horizontal: 1.3rem;
+        --dialog-content-padding-horizontal: 1.2rem;
 
         .smooth-collapse-wrapper {
             padding-top: 1rem;

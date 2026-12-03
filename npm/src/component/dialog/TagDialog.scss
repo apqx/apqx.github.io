@@ -5,47 +5,70 @@
 // 使用此 class 的标签，可以通过 id chip_tag_随笔 弹出对应 dialog_随笔 的 dialog
 .tag-dialog-trigger {}
 
-.mdm-list-item.tag-list-item {
-    padding-right: 0.8rem;
+.tag-dialog-title {
+    font-weight: var(--mdm-typography-headline1-font-weight);
+    margin-left: 1rem;
+    margin-bottom: 0.5rem;
+}
 
-    .mdm-list-item__secondary-text {
-        position: relative;
-        margin-bottom: 0.2rem;
+.tag-dialog-results.mdm-list {
+    margin-top: 0;
+    margin-bottom: 0;
 
-        // 尾部渐变遮罩
-        &::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 1.5rem;
-            height: 100%;
-            pointer-events: none;
-            background: linear-gradient(to right, transparent, var(--mdm-list-color-fill));
-        }
+    .mdm-list-item.tag-list-item {
+        padding-right: 0.8rem;
 
-        .tag-list-item__block-container {
-            @include text.spanBlockContainer();
+        .mdm-list-item__secondary-text {
+            position: relative;
 
-            .tag-list-item__post-type {
-                @include text.spanBlock();
-                color: var(--md-sys-color-on-primary-container);
-                background: var(--md-sys-color-primary-container);
+            // 尾部渐变遮罩
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 1.5rem;
+                height: 100%;
+                pointer-events: none;
+                background: linear-gradient(to right, transparent, var(--mdm-list-color-fill));
             }
 
-            .tag-list-item__post-block1 {
-                @include text.spanBlock();
-                color: var(--md-sys-color-on-tertiary-container);
-                background: var(--md-sys-color-tertiary-container);
+            .tag-list-item__block-container {
+                @include text.spanBlockContainer();
+
+                .tag-list-item__post-type {
+                    @include text.spanBlock();
+
+                    &>span {
+                        @include text.spanBlockInnerSpan()
+                    }
+
+                    color: var(--md-sys-color-on-primary-container);
+                    background: var(--md-sys-color-primary-container);
+                }
+
+                .tag-list-item__post-block1 {
+                    @include text.spanBlock();
+
+                    &>span {
+                        @include text.spanBlockInnerSpan()
+                    }
+
+                    color: var(--md-sys-color-on-tertiary-container);
+                    background: var(--md-sys-color-tertiary-container);
+                }
+
+                .tag-list-item__post-block2 {
+                    @include text.spanBlock();
+
+                    &>span {
+                        @include text.spanBlockInnerSpan()
+                    }
+
+                    color: var(--md-sys-color-on-secondary-container);
+                    background: var(--md-sys-color-secondary-container);
+                }
             }
-
-            .tag-list-item__post-block2 {
-                @include text.spanBlock();
-                color: var(--md-sys-color-on-secondary-container);
-                background: var(--md-sys-color-secondary-container);
-            }
-
-
         }
     }
 }

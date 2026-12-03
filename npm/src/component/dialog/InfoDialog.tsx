@@ -38,28 +38,28 @@ function InfoDialog(props: BaseDialogOpenProps) {
     return (
         <BaseDialog dialogControllerRef={props.dialogControllerRef} fixedWidth={false}>
             <div className="info-dialog-content">
-                <p><strong className="no-shadow">Information</strong></p>
+                <h2 className="as-p-head">Information</h2>
                 <p>
-                    chromium: {chromeVersion ?? "unknown"}<br />
-                    window: {window.innerWidth} x {window.innerHeight}<br />
-                    insets top: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-top')}<br />
-                    insets bottom: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-bottom')}<br />
-                    insets left: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-left')}<br />
-                    insets right: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-right')}
+                    Chromium: {chromeVersion ?? "unknown"}<br />
+                    Window: {window.innerWidth} x {window.innerHeight}<br />
+                    Insets top: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-top')}<br />
+                    Insets bottom: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-bottom')}<br />
+                    Insets left: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-left')}<br />
+                    Insets right: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-right')}
                 </p>
-                <p><strong className="no-shadow">Actions</strong></p>
+                <h2 className="as-p-head">Actions</h2>
                 <div className="mdm-chip-container">
                     <Tag text="Clear cookies" onClick={clearLocalStorage} />
                     <Tag text="Refresh page" onClick={refreshPage} />
                     <Tag text="Set colorful" onClick={() => { setColorful(true) }} />
                     <Tag text="Clear colorful" onClick={() => { setColorful(false) }} />
                 </div>
-                <p><strong className="no-shadow">Sites</strong></p>
+                <h2 className="as-p-head">Sites</h2>
                 <List oneLine={false} items={[
                     {
                         title: "Main on aliyun hongkong", description: "https://mudan.me",
                         link: "https://mudan.me", newPage: false
-                    }, 
+                    },
                     {
                         title: "Mirror on cloudflare", description: "https://mirror.mudan.me",
                         link: "https://mirror.mudan.me", newPage: false
@@ -69,7 +69,7 @@ function InfoDialog(props: BaseDialogOpenProps) {
                         link: "https://alpha.mudan.me", newPage: false
                     },
                 ]} />
-                <p><strong className="no-shadow">Links</strong></p>
+                <h2 className="as-p-head">Links</h2>
                 <List oneLine={false} items={[
                     {
                         title: "Share", description: document.location.origin + "/share",

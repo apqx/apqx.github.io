@@ -104,7 +104,7 @@ function SearchResult(props: SearchResultProps) {
     const containerRef = useRef<HTMLUListElement>(null)
 
     return (
-        <ul ref={containerRef} className="mdm-list">
+        <ul ref={containerRef} className="search-dialog-results mdm-list">
             {props.list.map((item, _index) =>
                 <ResultItem key={item.path}
                     title={item.title}

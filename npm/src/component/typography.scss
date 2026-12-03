@@ -8,6 +8,7 @@
     --mdm-typography-body1-line-height: #{base.$text-line-height-base};
     // Chrome 设置 letter-spacing 为非 normal 会导致 OpenType 字体的连字功能失效
     --mdm-typography-body1-font-weight: var(--font-weight-normal);
+    --mdm-typography-body1-p-margin-vertical: 0.9rem;
 
     // 小
     --mdm-typography-body2-font-size: calc(var(--mdm-typography-body1-font-size) - 0.1rem);
@@ -25,27 +26,27 @@
     // Header
     --mdm-typography-headline1-font-size: calc(var(--mdm-typography-body1-font-size) + 0.6rem);
     --mdm-typography-headline1-line-height: 1.6;
-    --mdm-typography-headline1-font-weight: calc(var(--mdm-typography-body1-font-weight) + 30);
+    --mdm-typography-headline1-font-weight: calc(var(--mdm-typography-body1-font-weight) + 40);
 
     --mdm-typography-headline2-font-size: calc(var(--mdm-typography-body1-font-size) + 0.5rem);
     --mdm-typography-headline2-line-height: 1.6;
-    --mdm-typography-headline2-font-weight: calc(var(--mdm-typography-body1-font-weight) + 20);
+    --mdm-typography-headline2-font-weight: calc(var(--mdm-typography-body1-font-weight) + 40);
 
     --mdm-typography-headline3-font-size: calc(var(--mdm-typography-body1-font-size) + 0.3rem);
     --mdm-typography-headline3-line-height: 1.6;
-    --mdm-typography-headline3-font-weight: calc(var(--mdm-typography-body1-font-weight) + 10);
+    --mdm-typography-headline3-font-weight: calc(var(--mdm-typography-body1-font-weight) + 40);
 
     --mdm-typography-headline4-font-size: calc(var(--mdm-typography-body1-font-size) + 0.25rem);
     --mdm-typography-headline4-line-height: 1.6;
-    --mdm-typography-headline4-font-weight: var(--mdm-typography-body1-font-weight) + 10;
+    --mdm-typography-headline4-font-weight: var(--mdm-typography-body1-font-weight) + 30;
 
     --mdm-typography-headline5-font-size: calc(var(--mdm-typography-body1-font-size) + 0.25rem);
     --mdm-typography-headline5-line-height: 1.6;
-    --mdm-typography-headline5-font-weight: var(--mdm-typography-body1-font-weight) + 10;
+    --mdm-typography-headline5-font-weight: var(--mdm-typography-body1-font-weight) + 30;
 
     --mdm-typography-headline6-font-size: calc(var(--mdm-typography-body1-font-size) + 0.25rem);
     --mdm-typography-headline6-line-height: 1.6;
-    --mdm-typography-headline6-font-weight: var(--mdm-typography-body1-font-weight) + 10;
+    --mdm-typography-headline6-font-weight: var(--mdm-typography-body1-font-weight) + 20;
 }
 
 body {
@@ -95,11 +96,18 @@ h2 {
     line-height: var(--mdm-typography-headline2-line-height);
     color: var(--md-sys-color-compatible-on-surface-heavy);
 
-    &::before {
+    &:not(.normal, .as-p-head)::before {
         content: "# ";
         // 相对尺寸
         font-size: 0.9em;
         color: var(--md-sys-color-on-surface-variant);
+    }
+
+    &.as-p-head {
+        font-size: var(--mdm-typography-body1-font-size);
+        font-weight: var(--font-weight-medium);
+        line-height: var(--mdm-typography-body1-line-height);
+        margin: var(--mdm-typography-body1-p-margin-vertical) 0;
     }
 }
 
@@ -109,7 +117,7 @@ h3 {
     line-height: var(--mdm-typography-headline3-line-height);
     color: var(--md-sys-color-compatible-on-surface-heavy);
 
-    &::before {
+    &:not(.normal, .as-p-head)::before {
         content: "## ";
         // 相对尺寸
         font-size: 0.9em;
@@ -142,7 +150,8 @@ p {
     @include baseBodyText();
     // 段落间距
     line-height: var(--mdm-typography-body1-line-height);
-    margin: calc(var(--mdm-typography-body1-font-size) - 0.5rem) 0;
+    // 注意外边距折叠，此应为段落间实际间距
+    margin: var(--mdm-typography-body1-p-margin-vertical) 0;
     text-align: inherit;
     line-break: normal;
 
@@ -349,9 +358,37 @@ code:not(pre code) {
 
 // 基础样式，在动态加载 Button 之前应用，避免闪烁
 button {
+    @include baseBodyText();
     outline: none;
     border: none;
     // 去除移动版 Chrome 点击时默认的蓝色背景
     -webkit-tap-highlight-color: transparent;
     background-color: transparent;
+}
+
+
+img.clickable:hover {
+    cursor: pointer;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+    // 默认是 inline，不具备外边距折叠
+    display: block;
+    // border-radius: 0.3rem;
+}
+
+// img 都是被包裹在 <p> 里所有无需设置 margin
+video {
+    margin: 0.5rem 0;
+}
+
+picture {
+    display: block;
+    width: fit-content;
+    height: fit-content;
+
+    img {}
 }

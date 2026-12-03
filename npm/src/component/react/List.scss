@@ -30,7 +30,7 @@ li {
         background-color: var(--mdm-list-color-fill);
         color: var(--md-sys-color-on-surface);
 
-        padding: 0.6rem 1.1rem;
+        padding: 0.65rem 1.1rem 0.95rem 1.1rem;
         display: block;
 
         @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.02);
@@ -71,7 +71,7 @@ li {
             .mdm-list-item__secondary-text {
                 color: var(--md-sys-color-on-surface-variant);
                 font-size: var(--mdm-typography-body2-font-size);
-                line-height: var(--mdm-typography-body2-line-height);
+                line-height: 1.4;
                 font-weight: var(--font-weight-light);
                 text-align: justify;
 

@@ -105,9 +105,9 @@ function IndexItem(props: IndexItemProps) {
     return (
         <li ref={containerRef} className="share-li">
             {props.titleNoDate ?
-                <p><strong className="no-shadow">{props.title}</strong></p>
+                <h2 className="as-p-head">{props.title}</h2>
                 :
-                <p><strong className="no-shadow">{props.date} {props.title}</strong></p>
+                <h2 className="as-p-head">{props.date} {props.title}</h2>
             }
             <p className="no-justify em-color">
                 {props.actor != "" && <>{props.actor}<br /></>}

@@ -1,5 +1,6 @@
 @use "../../style/global" as base;
 @use "./../ripple.scss" as ripple;
+@use "./../text.scss" as text;
 @use "sass:map";
 @use "sass:color";
 
@@ -11,19 +12,16 @@
 }
 
 .mdm-button {
+    --span-block-inner-translateY: 0.06em;
+    --span-block-inner-translateY-noto-serif-sc: 0.02em;
+    @include text.spanBlock();
+
     min-width: 3.6rem;
     height: 2.5rem;
-    display: inline-flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    position: relative;
 
-    font-family: var(--mdm-typography-font-family);
     font-size: var(--mdm-typography-body3-font-size);
     font-weight: var(--mdm-typography-body3-font-weight);
-    // line-height 决定 span content 高度，但文字在其中并不是垂直居中，在特定行高下达到视觉平衡
-    line-height: 1;
+
     letter-spacing: normal;
     background-color: var(--md-sys-color-surface-container-low);
     color: var(--md-sys-color-on-surface);
@@ -34,25 +32,7 @@
     cursor: pointer;
 
     .mdm-button__label {
-        // 剪除文本边缘与 content 边缘间的空白
-        // 新特性兼容性不足，应确保关闭时仍能保持相对和谐的显示
-        // text-box-trim: trim-both;
-        transform: translateY(0.06em);
-
-        .font-noto-serif-sc & {
-            transform: translateY(0.02em);
-        }
-
-        /* 仅在 Safari（含桌面端与 iOS 端）中生效 */
-        @supports (hanging-punctuation: first) {
-            & {
-                transform: translateY(0);
-            }
-
-            .font-noto-serif-sc & {
-                transform: translateY(0);
-            }
-        }
+        @include text.spanBlockInnerSpan();
     }
 
     &:not(:disabled, .mdm-chip) {
@@ -150,10 +130,12 @@ $btnTagPaddingHorizontal: 0.8rem;
     // }
 
     &:not(.mdm-chip-checkable) {
-        @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.04);
+        // @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.04);
+        @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.8);
 
         .dark & {
-            @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.06);
+            // @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.06);
+            @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.6);
         }
 
         .expressive & {
@@ -165,15 +147,15 @@ $btnTagPaddingHorizontal: 0.8rem;
         }
     }
 
-    transition: border-radius 0.2s ease,
-    background-color 0.2s ease,
-    color 0.2s ease;
+    transition: border-radius var(--common-animation-duration) ease,
+    background-color var(--common-animation-duration) ease,
+    color var(--common-animation-duration) ease;
 
     // @include text.notoSerifText();
 
     &.mdm-chip-checked {
-        color: var(--md-sys-color-on-tertiary-container);
         background-color: var(--md-sys-color-tertiary-container);
+        color: var(--md-sys-color-on-tertiary-container);
         border-radius: $btnTagSideRadius;
     }
 }

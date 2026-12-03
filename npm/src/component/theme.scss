@@ -316,14 +316,18 @@ body {
 	background-color: var(--md-custom-color-component-surface);
 	color: var(--md-sys-color-on-surface);
 
+	--md-custom-color-component-surface: var(--md-sys-color-surface);
+	--mdm-chip-color-fill: var(--md-sys-color-surface-container-lowest);
+	--mdm-list-color-fill: var(--md-sys-color-surface-container-lowest);
+
 	.dark & {
+		--md-custom-color-component-surface: var(--md-sys-color-surface-container-low);
 		--mdm-chip-color-fill: var(--md-sys-color-surface-container);
 		--mdm-list-color-fill: var(--md-sys-color-surface-container);
 	}
 
 	// M3 light 主题，以背景色作背景
 	.expressive & {
-		// background-color: var(--md-custom-color-overall-background);
 		--md-custom-color-component-surface: var(--md-sys-color-surface-container);
 		--mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-surface), var(--md-custom-color-component-surface) 20%);
 		--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
@@ -334,7 +338,6 @@ body {
 
 	// M3 dark 主题，以前景色作背景
 	.expressive.dark & {
-		// background-color: var(--md-sys-color-surface-container-low);
 		--md-custom-color-component-surface: var(--md-sys-color-surface-container-low);
 		--mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-high), var(--md-custom-color-component-surface) 40%);
 		--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
@@ -343,8 +346,8 @@ body {
 }
 
 .mdm-card {
-	// 消除外边距折叠
-	display: flex;
+	// 保留外边距折叠，是否消除由具体元素决定
+	display: block;
 	flex-direction: column;
 	border-radius: var(--mdc-shape-medium);
 }

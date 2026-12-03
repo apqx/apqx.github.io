@@ -1,12 +1,13 @@
 .share-ul {
     padding: 0;
-}
-
-.share-li {
-    list-style-type: none;
-
-    p a {
-        color: inherit !important;
-        font-weight: var(--font-weight-normal) !important;
+    margin-bottom: 0;
+    
+    .share-li {
+        list-style-type: none;
+    
+        p a {
+            color: inherit !important;
+            font-weight: var(--font-weight-normal) !important;
+        }
     }
 }

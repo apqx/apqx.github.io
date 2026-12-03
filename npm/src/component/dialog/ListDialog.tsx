@@ -16,7 +16,7 @@ function ListDialog(props: ListDialogProps) {
             {/* <p>参考 Material Design 设计风格，并依据个人倾向取舍。</p> */}
             <p className="list-dialog-title">{props.title}</p>
             <p className="list-dialog-description">{props.description}</p>
-            <List oneLine={false} items={props.list} />
+            <List oneLine={false} items={props.list} classes={["list-dialog-list"]} />
         </BaseDialog>
     )
 }

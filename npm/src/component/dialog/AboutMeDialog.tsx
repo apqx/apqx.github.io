@@ -20,11 +20,11 @@ function AboutMeDialog(props: BaseDialogOpenProps) {
 
     return (
         <BaseDialog dialogControllerRef={props.dialogControllerRef}>
-            <div className="about-me-dialog-container center-inline-items">
+            <div className="about-me-dialog-container">
                 <picture>
                     <source srcSet="https://apqx.oss-cn-hangzhou.aliyuncs.com/blog/site/me_emoji.webp"
                         type="image/webp" />
-                    <img className="circle-avatar inline-for-center" alt="avatar" ref={avatarRef}
+                    <img className="circle-avatar" alt="avatar" ref={avatarRef}
                         src="https://apqx.oss-cn-hangzhou.aliyuncs.com/blog/site/me_emoji.png" />
                 </picture>
                 <p className="about-me-name">立泉</p>

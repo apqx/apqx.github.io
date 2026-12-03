@@ -90,6 +90,11 @@ $inkColor: rgb(240, 240, 240);
 
         .lens-index-date {
             @include text.spanBlock();
+
+            >span {
+                @include text.spanBlockInnerSpan()
+            }
+
             @include flow-text();
             white-space: nowrap;
         }

@@ -138,30 +138,7 @@
     margin: 0 0 0 0.12rem;
 }
 
-body {
-    // 以 TabDialog 中的标签为基准
-    --span-block-background: var(--md-sys-color-primary-container);
-    --span-block-ink: var(--md-sys-color-on-primary-container);
-    --span-block-font-size: var(--mdm-typography-body3-font-size);
-    --span-block-height: 1.4rem;
-    --span-block-radius: 0.2rem;
-    --span-block-radius-side: calc(var(--mdm-typography-body1-font-size) - 0.42rem);
-    --span-block-padding-horizontal: 0.45rem;
-    --span-block-padding-horizontal-side: 0.55rem;
-    --span-block-divider-width: calc(var(--list-divider-height) - 0.05rem);
-    --span-block-inner-translateY: 0.03em;
-    --span-block-inner-translateY-noto-serif-sc: 0.01em;
-}
-
-@mixin spanBlockContainer {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    // 禁止换行
-    white-space: nowrap;
-
-    overflow-x: auto;
+@mixin hideScrollbar() {
     // 消除 Firefox 的 scrollBar
     scrollbar-width: none;
 
@@ -173,12 +150,57 @@ body {
     }
 }
 
+body {
+    // 以 TabDialog 中的标签为基准
+    --span-block-background: var(--md-sys-color-primary-container);
+    --span-block-ink: var(--md-sys-color-on-primary-container);
+    --span-block-font-size: var(--mdm-typography-body3-font-size);
+    --span-block-height: 1.4rem;
+    --span-block-radius: 0.2rem;
+    --span-block-padding-horizontal: 0.45rem;
+    --span-block-inner-translateY: 0.03em;
+    --span-block-inner-translateY-noto-serif-sc: 0.01em;
+    // container 使用的边缘变量
+    --span-block-radius-side: calc(var(--mdm-typography-body1-font-size) - 0.42rem);
+    --span-block-padding-horizontal-side: 0.55rem;
+    --span-block-divider-width: calc(var(--list-divider-height) - 0.05rem);
+}
+
+@mixin spanBlockContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    // 禁止换行
+    white-space: nowrap;
+
+    overflow-x: auto;
+    @include hideScrollbar();
+
+    >span {
+        margin-right: var(--span-block-divider-width);
+
+        &:first-child {
+            padding-left: var(--span-block-padding-horizontal-side);
+            border-top-left-radius: var(--span-block-radius-side);
+            border-bottom-left-radius: var(--span-block-radius-side);
+        }
+
+        &:last-child {
+            padding-right: var(--span-block-padding-horizontal-side);
+            border-top-right-radius: var(--span-block-radius-side);
+            border-bottom-right-radius: var(--span-block-radius-side);
+            margin-right: 0;
+        }
+
+    }
+}
+
 // 一种文字垂直居中的通用写法，注意根据实际情况覆盖 --span-block 变量
 @mixin spanBlock {
     font-size: var(--span-block-font-size);
     padding: 0 var(--span-block-padding-horizontal);
     border-radius: var(--span-block-radius);
-    margin-right: var(--span-block-divider-width);
     line-height: 1;
     height: var(--span-block-height);
     // 新特性兼容性不足，暂不采用
@@ -190,42 +212,25 @@ body {
 
     background: var(--span-block-background);
     color: var(--span-block-ink);
-
-    >span {
-        @include spanBlockInnerSpan();
-    }
-
-    &:first-child {
-        padding-left: var(--span-block-padding-horizontal-side);
-        border-top-left-radius: var(--span-block-radius-side);
-        border-bottom-left-radius: var(--span-block-radius-side);
-    }
-
-    &:last-child {
-        padding-right: var(--span-block-padding-horizontal-side);
-        border-top-right-radius: var(--span-block-radius-side);
-        border-bottom-right-radius: var(--span-block-radius-side);
-        margin-right: 0;
-    }
 }
 
 @mixin spanBlockInnerSpan {
     transform: translateY(var(--span-block-inner-translateY));
 
+    .font-noto-serif-sc & {
+        transform: translateY(var(--span-block-inner-translateY-noto-serif-sc));
+    }
+
+    /* 仅在 Safari（含桌面端与 iOS 端）中生效 */
+    @supports (hanging-punctuation: first) {
+        & {
+            transform: translateY(0);
+        }
+
         .font-noto-serif-sc & {
-            transform: translateY(var(--span-block-inner-translateY-noto-serif-sc));
+            transform: translateY(0);
         }
-
-        /* 仅在 Safari（含桌面端与 iOS 端）中生效 */
-        @supports (hanging-punctuation: first) {
-            & {
-                transform: translateY(0);
-            }
-
-            .font-noto-serif-sc & {
-                transform: translateY(0);
-            }
-        }
+    }
 }
 
 .mdm-span-block {

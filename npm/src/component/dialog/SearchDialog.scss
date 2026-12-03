@@ -15,28 +15,54 @@
     @include baseDialog.baseDialogHint();
 }
 
-.search-result-item-type {
-    @include text.spanBlock();
-    margin-right: 0.2rem;
-
-    color: var(--md-sys-color-on-primary-container);
-    background: var(--md-sys-color-primary-container);
-}
-
 .font-noto-serif-sc {
     .search-result-item-type {
         padding: 0.15rem 0.5rem;
     }
 }
 
-.search-result-item-snippet {
-    text-align: justify;
-    line-break: anywhere;
-    line-height: 1rem;
+.search-dialog-results.mdm-list {
+    li {
 
-    mark {
-        background-color: transparent;
-        color: var(--md-sys-color-compatible-on-surface-vivid);
-        font-weight: calc(var(--font-weight-normal) + 50);
+        a.mdm-list-item,
+        .mdm-list-item {
+            // 因为修改了 line-height，这里调整垂直 padding，使上下空白视觉和谐
+            padding-top: 0.7rem;
+            padding-bottom: 0.7rem;
+
+            .mdm-list-item__text {
+
+                .mdm-list-item__secondary-text {
+                    // 修改 line-height
+                    line-height: var(--mdm-typography-body2-line-height);
+
+                    .search-result-item-type {
+                        @include text.spanBlock();
+                        padding-left: var(--span-block-padding-horizontal-side);
+                        border-top-left-radius: var(--span-block-radius-side);
+                        border-bottom-left-radius: var(--span-block-radius-side);
+                        margin-right: 0.2rem;
+
+                        >span {
+                            @include text.spanBlockInnerSpan();
+                        }
+
+                        color: var(--md-sys-color-on-primary-container);
+                        background: var(--md-sys-color-primary-container);
+                    }
+
+                    .search-result-item-snippet {
+                        text-align: justify;
+                        line-break: anywhere;
+
+                        mark {
+                            background-color: transparent;
+                            color: var(--md-sys-color-compatible-on-surface-vivid);
+                            font-weight: calc(var(--font-weight-normal) + 50);
+                        }
+                    }
+                }
+            }
+        }
     }
 }

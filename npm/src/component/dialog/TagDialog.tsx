@@ -67,7 +67,7 @@ function TagDialog(props: TagDialogProps) {
     return (
         <BaseDialog dialogControllerRef={props.dialogControllerRef} fixedWidth={true} onDialogOpen={onDialogOpen}
             onDialogClose={onDialogClose} >
-            <p>标记 {props.nickname ?? props.tag} 的 {state.totalPostsSize} 篇博文</p>
+            <p className="tag-dialog-title">标记 {props.nickname ?? props.tag} 的 {state.totalPostsSize} 篇博文</p>
             {state.posts != null && state.posts.length != 0 &&
                 <PostResult list={state.posts} />
             }
@@ -93,7 +93,7 @@ function PostResult(props: PostResultProps) {
     }, [props.list])
 
     return (
-        <ul ref={containerRef} className="mdm-list">
+        <ul ref={containerRef} className="tag-dialog-results mdm-list">
             {items.map((item, _index) =>
                 <PostItem
                     key={item.title + item.date}
