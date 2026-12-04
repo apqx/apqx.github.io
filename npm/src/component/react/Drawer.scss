@@ -36,7 +36,13 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 .mdm-drawer {
     width: var(--drawer-width-actual);
     z-index: var(--z-index-drawer);
-    background-color: var(--md-custom-color-component-surface);
+    // background-color: var(--md-custom-color-component-surface);
+
+    background-color: var(--md-custom-color-overall-background);
+
+    .mdm-drawer-split & {
+        background-color: var(--md-custom-color-component-surface);
+    }
 
     .expressive & {
         background-color: var(--md-custom-color-overall-background);

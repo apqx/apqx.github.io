@@ -29,11 +29,9 @@ function NewCommonAlertDialog(props: CommonAlertDialogProps) {
 
     return (
         <BaseDialog dialogControllerRef={props.dialogControllerRef} actions={actionBtns}>
-            <div>
-                <p className="common-alert-dialog_title">{props.title}</p>
-                <p className="common-alert-dialog_content"
-                    dangerouslySetInnerHTML={createHtmlContent(props.contentHTML)} />
-            </div>
+            <p className="common-alert-dialog_title">{props.title}</p>
+            <p className="common-alert-dialog_content"
+                dangerouslySetInnerHTML={createHtmlContent(props.contentHTML)} />
         </BaseDialog>
     )
 }

@@ -2,6 +2,7 @@
 @use "sass:map";
 @use "sass:color";
 @use "./typography.scss" as typography;
+@use "./text.scss" as text;
 
 .table-wrapper {
     // 表格宽度超出时截断，主要使滚动条不覆盖到 border 之上
@@ -14,6 +15,7 @@
     .table-inner-overflow {
         width: 100%;
         overflow: scroll;
+        @include text.hideScrollbar();
 
         table {
             // 有 wrapper 时不显示边框，由 wrapper 显示

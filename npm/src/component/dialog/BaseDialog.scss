@@ -109,9 +109,9 @@ $dialog-min-gap-to-vp: 1.5rem;
                         margin-top: 0;
                     }
 
-                    // &>:last-child {
-                    //     margin-bottom: 0;
-                    // }
+                    &>:last-child {
+                        margin-bottom: 0;
+                    }
                 }
             }
 
@@ -156,12 +156,16 @@ $dialog-min-gap-to-vp: 1.5rem;
 
 @mixin baseDialogTitle {
     text-align: center;
-    font-size: var(--mdm-typography-headline1-font-size);
-    line-height: 3rem;
+    font-size: var(--mdm-typography-headline2-font-size);
+    font-weight: var(--mdm-typography-headline2-font-weight);
+    line-height: var(--mdm-typography-headline2-line-height);
+    color: var(--md-sys-color-compatible-on-surface-heavy);
+    margin: 1rem;
+    margin-top: 0.4rem !important;
 }
 
 @mixin baseDialogHint {
-    margin: 0.6rem 1rem 1rem 1rem;
+    margin: 0.6rem 1rem 0.8rem 1rem;
     color: var(--md-sys-color-on-surface);
     font-weight: var(--font-weight-light);
     font-size: var(--mdm-typography-body2-font-size);
@@ -198,10 +202,6 @@ $dialog-min-gap-to-vp: 1.5rem;
 @media (max-width: base.$screen-small-max-width) {
     .mdm-dialog {
         --dialog-content-padding-horizontal: 1.2rem;
-
-        .smooth-collapse-wrapper {
-            padding-top: 1rem;
-        }
     }
 
     .common-lottie-container {

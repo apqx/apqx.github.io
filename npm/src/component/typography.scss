@@ -1,4 +1,5 @@
 @use "../style/global" as base;
+@use "./text.scss" as text;
 
 @mixin mdmTypography {
     --mdm-typography-font-family: #{base.$text-font-noto-sans};
@@ -286,11 +287,16 @@ code {
 
 pre {
     margin: 0.7rem 0;
+    width: 100%;
+    box-sizing: border-box;
     overflow-x: auto;
+
+    @include text.hideScrollbar();
 
     &:has(code) {
         position: relative;
         border-radius: var(--post-inner-shape-round);
+        background: var(--mdm-surface-block-color-fill);
 
         // 代码块两侧渐变遮罩，提示可横向滚动
         // &::before {
@@ -299,7 +305,7 @@ pre {
         //     display: block;
         //     top: 0;
         //     left: 0;
-        //     width: var(--text-block-padding-horizontal);
+        //     width: var(--surface-block-padding-horizontal);
         //     height: 100%;
         //     background: linear-gradient(to right, var(--mdm-surface-block-color-fill), transparent);
         // }
@@ -310,29 +316,45 @@ pre {
         //     display: block;
         //     top: 0;
         //     right: 0;
-        //     width: calc(var(--text-block-padding-horizontal) * 1.5);
+        //     width: calc(var(--surface-block-padding-horizontal) * 1.5);
         //     height: 100%;
         //     background: linear-gradient(to left, var(--mdm-surface-block-color-fill), transparent);
         // }
     }
+
+    // 代码块
+    code {
+        display: block;
+        width: fit-content;
+
+        font-size: var(--mdm-typography-body2-font-size);
+        line-height: calc(var(--mdm-typography-body1-line-height) - 0.2rem);
+        // 独立代码块字重为 normal
+        font-weight: #{base.$font-weight-normal-default};
+
+        padding: var(--surface-block-padding-vertical) var(--surface-block-padding-horizontal);
+        // color: var(--md-sys-color-on-surface-variant);
+
+        .font-noto-serif-sc & {
+            font-weight: #{base.$font-weight-normal-default - 30};
+        }
+    }
+
 }
 
-// 代码块
-pre code,
-pre code.hljs {
-    display: block;
-    overflow-x: auto;
-    font-size: var(--mdm-typography-body2-font-size);
-    line-height: calc(var(--mdm-typography-body1-line-height) - 0.2rem);
-    // 独立代码块字重为 normal
-    font-weight: #{base.$font-weight-normal-default};
 
-    padding: var(--text-block-padding-vertical) var(--text-block-padding-horizontal);
+.surface-block {
+    // 颜色减淡，字体减小
+    --mdm-typography-body1-font-size: calc(#{base.$text-size-base} - 0.05rem);
+
+    border-radius: var(--post-inner-shape-round);
+    padding: var(--surface-block-padding-vertical) var(--surface-block-padding-horizontal);
     background: var(--mdm-surface-block-color-fill);
-    // color: var(--md-sys-color-on-surface-variant);
+    color: var(--md-sys-color-on-surface);
 
-    .font-noto-serif-sc & {
-        font-weight: #{base.$font-weight-normal-default - 30};
+    .expressive & {
+        background-color: var(--md-sys-color-tertiary-container);
+        color: var(--md-sys-color-on-tertiary-container);
     }
 }
 

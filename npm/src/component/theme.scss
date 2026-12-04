@@ -175,7 +175,7 @@ $ripple-light-gap: 75%;
 	--mdm-chip-color-fill: var(--md-sys-color-surface-container-low);
 	--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 	--mdm-list-color-fill: var(--md-sys-color-surface-container-low);
-	--mdm-surface-block-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 10%);
+	--mdm-surface-block-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 5%);
 	--mdm-code-in-p-color-fill: var(--md-sys-color-surface-container-low);
 
 	&.dark {
@@ -229,13 +229,13 @@ body {
 	--table-list-border-radius: 1.5rem;
 	--table-list-border-radius__fit-ripple: calc(var(--table-list-border-radius) - 1px);
 
-	--list-divider-height: 0.18rem;
+	--list-divider-height: 0.17rem;
 
 	--topbar-height: 3.6rem;
 	--topbar-padding-horizontal: 0.8rem;
 
-	--text-block-padding-vertical: 1.2rem;
-	--text-block-padding-horizontal: 1.42rem;
+	--surface-block-padding-vertical: var(--mdm-typography-body1-p-margin-vertical);
+	--surface-block-padding-horizontal: calc(var(--surface-block-padding-vertical) + 0.3rem);
 
 	// main container 为中央主体容器，设置最大宽度，水平居中，此为其顶部距 topbar 和底部距 footer 的距离
 	// main container 内部，上下边距由 container 控制，必须为统一的距离
