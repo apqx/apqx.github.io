@@ -295,7 +295,7 @@ pre {
 
     &:has(code) {
         position: relative;
-        border-radius: var(--post-inner-shape-round);
+        border-radius: var(--mdm-shape-small);
         background: var(--mdm-surface-block-color-fill);
 
         // 代码块两侧渐变遮罩，提示可横向滚动
@@ -347,7 +347,7 @@ pre {
     // 颜色减淡，字体减小
     --mdm-typography-body1-font-size: calc(#{base.$text-size-base} - 0.05rem);
 
-    border-radius: var(--post-inner-shape-round);
+    border-radius: var(--mdm-shape-small);
     padding: var(--surface-block-padding-vertical) var(--surface-block-padding-horizontal);
     background: var(--mdm-surface-block-color-fill);
     color: var(--md-sys-color-on-surface);
@@ -399,7 +399,7 @@ video {
     height: auto;
     // 默认是 inline，不具备外边距折叠
     display: block;
-    // border-radius: 0.3rem;
+    border-radius: var(--mdm-shape-very-small);
 }
 
 // img 都是被包裹在 <p> 里所有无需设置 margin
@@ -413,4 +413,25 @@ picture {
     height: fit-content;
 
     img {}
+}
+
+.video-container {
+    position: relative;
+    // 这个百分比越小，视频越扁
+    // TODO: 调查原因，如何自动匹配视频原始尺寸
+    padding-bottom: 65%;
+    height: 0;
+    overflow: hidden;
+    margin: 0.5rem 0;
+    border-radius: var(--mdm-shape-very-small);
+
+    iframe,
+    object,
+    embed {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
 }

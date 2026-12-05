@@ -50,25 +50,6 @@
     max-height: 100%;
 }
 
-.video-container {
-    position: relative;
-    // 这个百分比越小，视频越扁
-    padding-bottom: 65%;
-    height: 0;
-    overflow: hidden;
-    margin: 0.5rem 0;
-}
-
-.video-container iframe,
-.video-container object,
-.video-container embed {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
     .post-title {

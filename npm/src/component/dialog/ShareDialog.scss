@@ -1,4 +1,5 @@
 @use "../../style/global" as base;
+@use "../text.scss" as text;
 
 .share-qrcode-picture {
     display: block;
@@ -34,7 +35,7 @@ $max-width: 20rem;
     margin-left: auto;
     margin-right: auto;
 
-    border-radius: var(--post-inner-shape-round);
+    border-radius: var(--mdm-shape-small);
     background: var(--mdm-list-color-fill);
 
     .share-url-span-wrapper {
@@ -42,22 +43,12 @@ $max-width: 20rem;
         overflow-x: scroll;
         display: flex;
         align-items: stretch;
-        // 消除 Firefox 的 scrollBar
-        scrollbar-width: none;
-        // flex-shrink: 1;
-        // width: $max-width;
-
-        // 移动端 Chrome 的 scrollBar 一直显示，需要消除，其它浏览器 scrollBar 都会自动隐藏
-        // 在保留滚动效果的同时，消除 Safari，Chrome 的 scrollBar
-        &::-webkit-scrollbar {
-            // 消除 scrollBar
-            display: none;
-        }
+        @include text.hideScrollbar();
 
         .share-url-span {
-            border-radius: var(--post-inner-shape-round);
+            border-radius: var(--mdm-shape-small);
             font-size: var(--mdm-typography-body2-font-size);
-            margin: 1rem 0;
+            margin: 0.9rem 0;
             padding: 0 3.5rem 0 1.3rem;
             white-space: nowrap;
         }
@@ -70,8 +61,8 @@ $max-width: 20rem;
         display: inline-flex;
         align-items: center;
         padding-right: 0.2rem;
-        border-top-right-radius: var(--post-inner-shape-round);
-        border-bottom-right-radius: var(--post-inner-shape-round);
+        border-top-right-radius: var(--mdm-shape-small);
+        border-bottom-right-radius: var(--mdm-shape-small);
         background: linear-gradient(to right, transparent, var(--mdm-list-color-fill) 30%);
 
         &::before {
@@ -81,8 +72,6 @@ $max-width: 20rem;
         }
 
         .mdm-icon-button.btn-copy-url {
-            border-top-right-radius: var(--post-inner-shape-round);
-            border-bottom-right-radius: var(--post-inner-shape-round);
 
             i {
                 font-size: calc(var(--mdm-typography-body1-font-size) + 0.3rem);

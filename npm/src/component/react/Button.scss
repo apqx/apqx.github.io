@@ -40,14 +40,14 @@
     }
 
     &:not(.btn-no-ripple, .mdm-chip) {
-        @include ripple.rippleBackground(var(--md-sys-color-on-surface), 0, 0, 0.04);
+        @include ripple.rippleBackground(var(--md-sys-color-on-surface), 0, 0, 0.03);
 
         .expressive & {
-            @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.8);
+            @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.6);
         }
 
         .dark.expressive & {
-            @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.6);
+            @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.3);
         }
     }
 
@@ -82,7 +82,6 @@
     background-color: transparent;
     color: var(--md-sys-color-on-surface);
 
-
     // 设置 ripple，bounded ripple 必须设置 overflow: hidden，此 mixin 已内置
     @include ripple.rippleBackground(var(--md-sys-color-on-surface), 0, 0, 0.04);
 
@@ -91,7 +90,7 @@
     }
 
     .dark.expressive & {
-        @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.6);
+        @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.5);
     }
 
     .mdm-button__icon {}

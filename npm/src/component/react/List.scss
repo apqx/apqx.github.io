@@ -1,6 +1,6 @@
 @use "../ripple.scss" as ripple;
 
-$listItemSideRadius: var(--table-list-border-radius);
+$listItemSideRadius: var(--mdm-shape-small);
 $listItemRadius: 0.2rem;
 
 ul.mdm-list,
@@ -33,10 +33,12 @@ li {
         padding: 0.65rem 1.1rem 0.95rem 1.1rem;
         display: block;
 
-        @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.02);
+        // @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.02);
+        @include ripple.rippleForeground(var(--md-sys-color-secondary-container), 0, 0, 0.15);
 
         .mdm-list-no-hover & {
-            @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.02);
+            // @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.02);
+            @include ripple.rippleForeground(var(--md-sys-color-secondary-container), 0, 0, 0.15);
         }
 
         .expressive & {

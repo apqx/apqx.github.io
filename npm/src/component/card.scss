@@ -15,9 +15,8 @@
 }
 
 @mixin cardRipple {
-    // @include ripple.rippleBackground(var(--md-sys-color-on-surface), 0, 0, 0.02);
-    @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.08);
-    // @include ripple.rippleBackground(var(--md-sys-color-primary), 0, 0, 0.1);
+    // @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.08);
+    @include ripple.rippleForeground(var(--md-sys-color-secondary-container), 0, 0, 0.15);
 
     .expressive & {
         @include ripple.rippleForeground(var(--md-sys-color-secondary-container), 0, 0, 0.2);

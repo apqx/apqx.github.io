@@ -14,8 +14,8 @@ $surface: (
 );
 
 $background: (
-        light: color.adjust(map.get($surface, "light"), $lightness: -3%),
-        dark: color.adjust(map.get($surface, "dark"), $lightness: -3%),
+        light: color.adjust(map.get($surface, "light"), $lightness: -3.5%),
+        dark: color.adjust(map.get($surface, "dark"), $lightness: -3.5%),
 );
 
 // 以 md-surface 为基准，以 3 为亮度梯度划分颜色
@@ -23,28 +23,28 @@ $background: (
 // dark 亮度 surface-container-lowest < surface < surface-container-low < surface-container < surface-container-high
 
 $md-surface: (
-        light: color.adjust(map.get($surface, "light"), $lightness: -3%),
-        dark: color.adjust(map.get($surface, "dark"), $lightness: -3%),
+        light: color.adjust(map.get($surface, "light"), $lightness: -3.5%),
+        dark: color.adjust(map.get($surface, "dark"), $lightness: -3.5%),
 );
 
 $md-surface-container-lowest: (
         light: map.get($surface, "light"),
-        dark: color.adjust(map.get($md-surface, "dark"), $lightness: -3%),
+        dark: color.adjust(map.get($md-surface, "dark"), $lightness: -3.5%),
 );
 
 $md-surface-container-low: (
-        light: color.adjust(map.get($md-surface, "light"), $lightness: -3%),
+        light: color.adjust(map.get($md-surface, "light"), $lightness: -3.5%),
         dark: map.get($surface, "dark")
 );
 
 $md-surface-container: (
-        light: color.adjust(map.get($md-surface-container-low, "light"), $lightness: -3%),
-        dark: color.adjust(map.get($md-surface-container-low, "dark"), $lightness: +3%),
+        light: color.adjust(map.get($md-surface-container-low, "light"), $lightness: -3.5%),
+        dark: color.adjust(map.get($md-surface-container-low, "dark"), $lightness: +3.5%),
 );
 
 $md-surface-container-high: (
-        light: color.adjust(map.get($md-surface-container, "light"), $lightness: -3%),
-        dark: color.adjust(map.get($md-surface-container, "dark"), $lightness: +3%),
+        light: color.adjust(map.get($md-surface-container, "light"), $lightness: -3.5%),
+        dark: color.adjust(map.get($md-surface-container, "dark"), $lightness: +3.5%),
 );
 
 $text-content: (
@@ -105,7 +105,7 @@ $card-elevation: (
 $scrim: (
         light: rgba(color.adjust(map.get($background, "light"), $lightness: -80%), 0.2),
         light-blur: rgba(color.adjust(map.get($background, "light"), $lightness: -80%), 0.03),
-        dark: rgba(color.adjust(map.get($background, "dark"), $lightness: -80%), 0.2),
+        dark: rgba(color.adjust(map.get($background, "dark"), $lightness: -80%), 0.4),
         dark-blur: rgba(color.adjust(map.get($background, "dark"), $lightness: -80%), 0.03),
         backdrop-blur: 4px,
 );

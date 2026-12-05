@@ -77,13 +77,13 @@ $dialog-min-gap-to-vp: 1.5rem;
             width: fit-content;
             max-width: $dialog-max-width;
             max-height: calc(100% - #{$dialog-min-gap-to-vp});
+            border-radius: var(--mdm-shape-medium);
             color: var(--md-sys-color-on-surface);
-            border-radius: var(--dialog-border-radius);
 
             // 亮色模式下无需 border
-            .dark & {
-                border: 1px solid var(--md-sys-color-compatible-divider);
-            }
+            // .dark & {
+            //     border: 1px solid var(--md-sys-color-compatible-divider);
+            // }
 
             &.mdm-dialog-fixed-width {
                 width: $dialog-max-width;

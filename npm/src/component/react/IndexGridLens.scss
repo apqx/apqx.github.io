@@ -7,7 +7,7 @@ $inkColor: rgb(240, 240, 240);
     // 紧缩间隙，中屏、小屏使卡片与边界的距离与卡片间的距离相等
     --grid-index-card-gap: var(--lens-index-card-gap);
     // 卡片圆角
-    --mdc-shape-medium: var(--lens-index-card-radius);
+    --mdm-shape-medium: var(--lens-index-card-radius);
     --index-card-top-radius: var(--lens-index-card-radius);
     --index-cover-border-width: 0rem;
 

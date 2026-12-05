@@ -10,7 +10,7 @@
     margin: calc(var(--mdm-typography-body1-font-size) - 0.5rem) 0;
     // wrapper 边框
     border: 1px solid var(--md-sys-color-compatible-border-variant);
-    border-radius: var(--post-inner-shape-round);
+    border-radius: var(--mdm-shape-small);
 
     .table-inner-overflow {
         width: 100%;
@@ -43,7 +43,7 @@ table {
     border-collapse: separate;
     // 确保没有 wrapper 也能显示边框
     border: 1px solid var(--md-sys-color-compatible-border-variant);
-    border-radius: var(--post-inner-shape-round);
+    border-radius: var(--mdm-shape-small);
     // 没有 wrapper 时宽度 100%，不支持滚动
     width: 100%;
     border-spacing: 0;

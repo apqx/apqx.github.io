@@ -5,11 +5,11 @@
 
     display: flex;
     align-items: center;
-    padding-right: calc(var(--mdc-shape-small) - 0.7rem);
+    padding-right: calc(var(--mdm-shape-small) - 0.7rem);
     margin-left: auto;
     margin-right: auto;
 
-    border-radius: var(--mdc-shape-small);
+    border-radius: var(--mdm-shape-small);
     // background-color: var(--mdm-list-color-fill);
 
     @include textfield.fill-color(var(--mdm-list-color-fill));
@@ -49,7 +49,7 @@
 
     button.text-field__icon {
         flex: none;
-        border-radius: var(--mdc-shape-small);
+        border-radius: var(--mdm-shape-small);
 
         i {
             color: var(--md-sys-color-compatible-on-surface-light);
