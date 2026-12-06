@@ -88,14 +88,14 @@ h1 {
     font-size: var(--mdm-typography-headline1-font-size);
     font-weight: var(--mdm-typography-headline1-font-weight);
     line-height: var(--mdm-typography-headline1-line-height);
-    color: var(--md-sys-color-compatible-on-surface-heavy);
+    color: var(--md-custom-color-on-surface-heavy);
 }
 
 h2 {
     font-size: var(--mdm-typography-headline2-font-size);
     font-weight: var(--mdm-typography-headline2-font-weight);
     line-height: var(--mdm-typography-headline2-line-height);
-    color: var(--md-sys-color-compatible-on-surface-heavy);
+    color: var(--md-custom-color-on-surface-heavy);
 
     &:not(.normal, .as-p-head)::before {
         content: "# ";
@@ -116,7 +116,7 @@ h3 {
     font-size: var(--mdm-typography-headline3-font-size);
     font-weight: var(--mdm-typography-headline3-font-weight);
     line-height: var(--mdm-typography-headline3-line-height);
-    color: var(--md-sys-color-compatible-on-surface-heavy);
+    color: var(--md-custom-color-on-surface-heavy);
 
     &:not(.normal, .as-p-head)::before {
         content: "## ";
@@ -130,21 +130,21 @@ h4 {
     font-size: var(--mdm-typography-headline4-font-size);
     font-weight: var(--mdm-typography-headline4-font-weight);
     line-height: var(--mdm-typography-headline4-line-height);
-    color: var(--md-sys-color-compatible-on-surface-heavy);
+    color: var(--md-custom-color-on-surface-heavy);
 }
 
 h5 {
     font-size: var(--mdm-typography-headline5-font-size);
     font-weight: var(--mdm-typography-headline5-font-weight);
     line-height: var(--mdm-typography-headline5-line-height);
-    color: var(--md-sys-color-compatible-on-surface-heavy);
+    color: var(--md-custom-color-on-surface-heavy);
 }
 
 h6 {
     font-size: var(--mdm-typography-headline6-font-size);
     font-weight: var(--mdm-typography-headline6-font-weight);
     line-height: var(--mdm-typography-headline6-line-height);
-    color: var(--md-sys-color-compatible-on-surface-heavy);
+    color: var(--md-custom-color-on-surface-heavy);
 }
 
 p {
@@ -178,8 +178,8 @@ b {
 
 // 加粗强调，一般用于句子
 strong {
-    color: var(--md-sys-color-compatible-on-surface-vary-heavy);
-    box-shadow: inset 0 -0.5rem 0 0 var(--md-sys-color-compatible-on-surface-underline);
+    color: var(--md-custom-color-on-surface-vary-heavy);
+    box-shadow: inset 0 -0.5rem 0 0 var(--md-custom-color-on-surface-underline);
 
     // color: var(--md-sys-color-primary);
     // box-shadow: none;

@@ -1,4 +1,9 @@
-import { argbFromHex, MaterialDynamicColors, type DynamicColor, Hct, SchemeTonalSpot, hexFromArgb } from "@material/material-color-utilities"
+import { argbFromHex, MaterialDynamicColors, type DynamicColor, Hct, SchemeTonalSpot, hexFromArgb, SchemeNeutral } from "@material/material-color-utilities"
+import { getLocalRepository } from "../repository/LocalDb"
+
+export enum MaterialExpressiveScheme {
+    TonalSpot = "tonalSpot", Neutral = "neutral"
+}
 
 export interface MaterialYouThemeColorTokens {
     // Primary
@@ -79,16 +84,28 @@ export function getMaterialColorTokens(full: boolean): MaterialYouThemeColorToke
             'on-primary': dynamicColors.onPrimary(),
             'primary-container': dynamicColors.primaryContainer(),
             'on-primary-container': dynamicColors.onPrimaryContainer(),
+            'primary-fixed': dynamicColors.primaryFixed(),
+            'primary-fixed-dim': dynamicColors.primaryFixedDim(),
+            'on-primary-fixed': dynamicColors.onPrimaryFixed(),
+            'on-primary-fixed-variant': dynamicColors.onPrimaryFixedVariant(),
 
             'secondary': dynamicColors.secondary(),
             'on-secondary': dynamicColors.onSecondary(),
             'secondary-container': dynamicColors.secondaryContainer(),
             'on-secondary-container': dynamicColors.onSecondaryContainer(),
+            'secondary-fixed': dynamicColors.secondaryFixed(),
+            'secondary-fixed-dim': dynamicColors.secondaryFixedDim(),
+            'on-secondary-fixed': dynamicColors.onSecondaryFixed(),
+            'on-secondary-fixed-variant': dynamicColors.onSecondaryFixedVariant(),
 
             'tertiary': dynamicColors.tertiary(),
             'on-tertiary': dynamicColors.onTertiary(),
             'tertiary-container': dynamicColors.tertiaryContainer(),
             'on-tertiary-container': dynamicColors.onTertiaryContainer(),
+            'tertiary-fixed': dynamicColors.tertiaryFixed(),
+            'tertiary-fixed-dim': dynamicColors.tertiaryFixedDim(),
+            'on-tertiary-fixed': dynamicColors.onTertiaryFixed(),
+            'on-tertiary-fixed-variant': dynamicColors.onTertiaryFixedVariant(),
 
             'error': dynamicColors.error(),
             'on-error': dynamicColors.onError(),
@@ -157,8 +174,9 @@ export function materialYouThemeFromSourceColor(sourceColorHex: string, full: bo
 }
 
 function calcMaterialColors(sourceColorHct: Hct, colorTokens: MaterialYouThemeColorTokens, isDark: boolean) {
-    // 创建现代动态方案，此处是最常用的 TonalSpot
-    const scheme = new SchemeTonalSpot(sourceColorHct, isDark, 0.0);
+    // 创建现代动态方案，常用 TonalSpot 和接近灰色、弱化色彩的 Neutral
+    const gray = getLocalRepository().getThemeExpressiveScheme() == MaterialExpressiveScheme.Neutral
+    const scheme = gray ? new SchemeNeutral(sourceColorHct, isDark, 0.0) : new SchemeTonalSpot(sourceColorHct, isDark, 0.0);
     const result: Map<string, string> = new Map()
 
     // 遍历计算 token 对应的颜色，并生成 CSS 变量

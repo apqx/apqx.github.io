@@ -30,15 +30,21 @@ li {
         background-color: var(--mdm-list-color-fill);
         color: var(--md-sys-color-on-surface);
 
+        transition: border-radius var(--common-animation-duration-short) ease;
+
         padding: 0.65rem 1.1rem 0.95rem 1.1rem;
         display: block;
 
-        // @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.02);
-        @include ripple.rippleForeground(var(--md-sys-color-secondary-container), 0, 0, 0.15);
+        &:active {
+            border-radius: $listItemSideRadius;
+        }
+
+        @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.01);
+        // @include ripple.rippleForeground(var(--md-custom-color-secondary-container), 0, 0, 0.1);
 
         .mdm-list-no-hover & {
-            // @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.02);
-            @include ripple.rippleForeground(var(--md-sys-color-secondary-container), 0, 0, 0.15);
+            @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.01);
+            // @include ripple.rippleForeground(var(--md-custom-color-secondary-container), 0, 0, 0.1);
         }
 
         .expressive & {

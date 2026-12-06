@@ -7,6 +7,7 @@ import { Tag } from "../react/Tag"
 import { List } from "../react/List"
 import { getLocalRepository } from "../../repository/LocalDb"
 import { getEventEmitter } from "../base/EventBus"
+import { MaterialExpressiveScheme } from "../../util/material"
 
 
 function InfoDialog(props: BaseDialogOpenProps) {
@@ -35,6 +36,10 @@ function InfoDialog(props: BaseDialogOpenProps) {
         })
     }, [])
 
+    const setExpressiveScheme = useCallback((scheme: MaterialExpressiveScheme) => {
+        getLocalRepository().saveThemeExpressiveScheme(scheme)
+    }, [])
+
     return (
         <BaseDialog dialogControllerRef={props.dialogControllerRef} fixedWidth={false}>
             <div className="info-dialog-content">
@@ -53,6 +58,8 @@ function InfoDialog(props: BaseDialogOpenProps) {
                     <Tag text="Refresh page" onClick={refreshPage} />
                     <Tag text="Set colorful" onClick={() => { setColorful(true) }} />
                     <Tag text="Clear colorful" onClick={() => { setColorful(false) }} />
+                    <Tag text="Set expressive tonalSpot" onClick={() => { setExpressiveScheme(MaterialExpressiveScheme.TonalSpot) }} />
+                    <Tag text="Set expressive neutral" onClick={() => { setExpressiveScheme(MaterialExpressiveScheme.Neutral) }} />
                 </div>
                 <h2 className="as-p-head">Sites</h2>
                 <List oneLine={false} items={[

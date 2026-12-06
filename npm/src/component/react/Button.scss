@@ -153,8 +153,9 @@ $btnTagPaddingHorizontal: 0.8rem;
     // @include text.notoSerifText();
 
     &.mdm-chip-checked {
-        background-color: var(--md-sys-color-tertiary-container);
-        color: var(--md-sys-color-on-tertiary-container);
+        background-color: var(--md-sys-color-secondary);
+        color: var(--md-sys-color-on-secondary);
+
         border-radius: $btnTagSideRadius;
     }
 }

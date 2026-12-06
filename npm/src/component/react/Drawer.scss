@@ -17,7 +17,7 @@ $drawerWidthSplit: 16rem;
     --drawer-padding-horizontal: 0.8rem;
     --drawer-content-padding-left: 0.2rem;
     --drawer-content-padding-right: 0.4rem;
-    --list-item-padding-horizontal: 0.8rem;
+    --list-item-padding-horizontal: 1rem;
 }
 
 $header-font-weight-enhance-gap: 40;
@@ -39,8 +39,8 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 .mdm-drawer {
     width: var(--drawer-width-actual);
     z-index: var(--z-index-drawer);
-    background-color: var(--md-custom-color-component-surface);
 
+    // background-color: var(--md-custom-color-component-surface);
     background-color: var(--md-custom-color-overall-background);
 
     .mdm-drawer-split & {
@@ -48,11 +48,19 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     }
 
     .expressive & {
+        // background-color: var(--md-custom-color-component-surface);
         background-color: var(--md-custom-color-overall-background);
     }
 
-    .expressive.mdm-drawer-split & {
+    .dark.expressive & {
+        // background-color: var(--md-custom-color-component-surface);
+        background-color: var(--md-custom-color-overall-background);
+    }
+
+    .mdm-drawer-split.expressive &,
+    .dark.mdm-drawer-split.expressive & {
         background-color: var(--md-custom-color-component-surface);
+        // background-color: var(--md-custom-color-overall-background);
     }
 
     // 高度铺满 document，scaffold-left 的高度已经与 document 一致
@@ -83,7 +91,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         .mdm-drawer__header {
             display: flex;
             align-items: center;
-            padding: 0 0 0 calc(var(--drawer-content-padding-left) + var(--list-item-padding-horizontal));
+            padding: 0 0 0 calc(var(--drawer-content-padding-left) + var(--list-item-padding-horizontal) * 4 / 5);
             height: var(--topbar-height);
 
             .mdm-drawer__header-text-container {
@@ -94,7 +102,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                 .mdm-drawer__title {
                     font-weight: calc(var(--font-weight-normal) + #{$header-font-weight-enhance-gap});
                     font-size: 1.1rem;
-                    color: var(--md-sys-color-compatible-on-surface-heavy);
+                    color: var(--md-custom-color-on-surface-heavy);
                     display: flex;
                     align-items: center;
 
@@ -105,7 +113,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 
                 .mdm-drawer__subtitle {
                     font-weight: var(--font-weight-normal);
-                    color: var(--md-sys-color-compatible-on-surface-light);
+                    color: var(--md-sys-color-on-surface-variant);
                     display: flex;
                     align-items: center;
                     font-size: 0.75rem;
@@ -170,43 +178,41 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     margin: calc(var(--main-container-padding-vertical) / 2.5) 0 0 0;
 
     .mdm-list-item.mdm-drawer-list-item {
-        height: 2.5rem;
+        height: 2.6rem;
         padding: 0.25rem var(--list-item-padding-horizontal);
         border-radius: 1.3rem;
         background-color: transparent;
+        color: var(--md-sys-color-on-surface);
         // hover focus press
         @include ripple.rippleBackground(var(--md-sys-color-on-surface), 0.03, 0.03, 0.03);
 
         .expressive & {
-            @include ripple.rippleBackground(var(--md-sys-color-primary-container), 0.6, 0.6, 1);
+            @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0.6, 0.6, 1);
         }
 
         .dark.expressive & {
-            @include ripple.rippleBackground(var(--md-sys-color-primary-container), 0.4, 0.4, 0.8);
+            @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0.4, 0.4, 0.8);
         }
 
         &.mdm-drawer-list-item-selected {
-            background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
-
+            background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 5%, transparent);
+            color: var(--md-sys-color-on-surface);
+            
             .dark & {
-                background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 5%, transparent);
+                background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
+                color: var(--md-sys-color-on-surface);
+            }
+
+            .expressive &,
+            .dark.expressive & {
+                background-color: var(--md-sys-color-secondary-container);
+                color: var(--md-sys-color-on-secondary-container);
             }
 
             // hover 时消除 ripple 重叠色
             &:hover::before,
             &:hover::after {
                 background-color: transparent !important;
-            }
-
-            .expressive & {
-                background-color: var(--md-sys-color-primary-container);
-                color: var(--md-sys-color-on-primary-container);
-            }
-
-            .dark.expressive & {
-                background-color: var(--md-sys-color-primary-container);
-                // background-color: color-mix(in srgb, var(--md-sys-color-primary-container) 80%, transparent);
-                color: var(--md-sys-color-on-primary-container);
             }
 
             // 选中字体加粗，注意黑体、宋体两种字体下图标与文字的字重匹配
@@ -237,7 +243,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             }
 
             .mdm-list-item__primary-text {
-                margin-left: 1.8rem;
+                margin-left: 1.6rem;
                 flex: 1;
                 font-size: calc(var(--mdm-typography-body1-font-size) - 0.08rem);
             }
@@ -399,7 +405,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 @media (max-width: base.$screen-small-max-width) {
     .mdm-drawer {
         --drawer-padding-horizontal: 0.6rem;
-        --list-item-padding-horizontal: 0.9rem;
+        --list-item-padding-horizontal: 1rem;
 
         .mdm-drawer__wrapper .mdm-drawer__header {
             .mdm-drawer__header-text-container {

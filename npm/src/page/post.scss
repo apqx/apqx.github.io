@@ -12,7 +12,7 @@
 
 /* 文章署名 */
 .post-author {
-    color: var(--md-sys-color-compatible-on-surface-light);
+    color: var(--md-custom-color-on-surface-light);
     font-size: var(--mdm-typography-body2-font-size);
     line-height: 1.8;
     text-align: center;
@@ -21,7 +21,7 @@
 
 /* 文章日期 */
 .post-date {
-    color: var(--md-sys-color-compatible-on-surface-light);
+    color: var(--md-custom-color-on-surface-light);
     font-size: var(--mdm-typography-body2-font-size);
     line-height: 1.8;
     text-align: center;
@@ -35,7 +35,7 @@
 
 .surface-block code,
 .opera-page code:not(.mdm-dialog code) {
-    color: var(---md-sys-color-compatible-on-surface-vivid);
+    color: var(---md-custom-color-on-surface-vivid);
     font-weight: var(--font-weight-normal);
     padding: 0;
     margin: 0 0.1rem;

@@ -10,7 +10,8 @@ $avatarWidth: 7rem;
             width: $avatarWidth;
             height: $avatarWidth;
             border-radius: 50%;
-            background-color: var(--mdm-list-color-fill);
+            // background-color: var(--mdm-list-color-fill);
+            background-color: var(--md-sys-color-secondary-container);
 
             .expressive & {
                 background-color: var(--md-sys-color-secondary-container);

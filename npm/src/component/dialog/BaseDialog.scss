@@ -82,7 +82,7 @@ $dialog-min-gap-to-vp: 1.5rem;
 
             // 亮色模式下无需 border
             // .dark & {
-            //     border: 1px solid var(--md-sys-color-compatible-divider);
+            //     border: 1px solid var(--md-custom-color-divider);
             // }
 
             &.mdm-dialog-fixed-width {
@@ -126,7 +126,7 @@ $dialog-min-gap-to-vp: 1.5rem;
                 // box-sizing: border-box;
                 border: none;
                 border-top: 1px solid;
-                border-color: var(--md-sys-color-compatible-divider) !important;
+                border-color: var(--md-custom-color-divider) !important;
 
                 button {
                     flex: 1;
@@ -159,7 +159,7 @@ $dialog-min-gap-to-vp: 1.5rem;
     font-size: var(--mdm-typography-headline2-font-size);
     font-weight: var(--mdm-typography-headline2-font-weight);
     line-height: var(--mdm-typography-headline2-line-height);
-    color: var(--md-sys-color-compatible-on-surface-heavy);
+    color: var(--md-custom-color-on-surface-heavy);
     margin: 1rem;
     margin-top: 0.4rem !important;
 }

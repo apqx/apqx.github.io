@@ -15,11 +15,11 @@
     @include textfield.fill-color(var(--mdm-list-color-fill));
     @include textfield.ink-color(var(--md-sys-color-on-surface));
     @include textfield.caret-color(var(--md-sys-color-on-surface));
-    @include textfield.placeholder-color(var(--md-sys-color-compatible-on-surface-light));
-    @include textfield.label-color(var(--md-sys-color-compatible-on-surface-light));
-    @include textfield.outline-color(var(--md-sys-color-compatible-border));
-    @include textfield.hover-outline-color(var(--md-sys-color-compatible-border));
-    @include textfield.focused-outline-color(var(--md-sys-color-compatible-border));
+    @include textfield.placeholder-color(var(--md-sys-color-on-surface-variant));
+    @include textfield.label-color(var(--md-sys-color-on-surface-variant));
+    @include textfield.outline-color(var(--md-custom-color-border));
+    @include textfield.hover-outline-color(var(--md-custom-color-border));
+    @include textfield.focused-outline-color(var(--md-custom-color-border));
 
     .mdc-floating-label,
     .mdc-text-field__input {
@@ -52,7 +52,7 @@
         border-radius: var(--mdm-shape-small);
 
         i {
-            color: var(--md-sys-color-compatible-on-surface-light);
+            color: var(--md-custom-color-on-surface-light);
         }
     }
 

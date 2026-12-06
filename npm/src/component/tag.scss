@@ -6,11 +6,11 @@
 
 @mixin tag-link-underline {
     text-decoration: none;
-    box-shadow: inset 0 -8px 0 0 var(--md-sys-color-compatible-on-surface-underline);
+    box-shadow: inset 0 -8px 0 0 var(--md-custom-color-on-surface-underline);
     transition: box-shadow 0.2s ease;
 
     &:hover {
-        box-shadow: inset 0 0 0 0 var(--md-sys-color-compatible-on-surface-underline);
+        box-shadow: inset 0 0 0 0 var(--md-custom-color-on-surface-underline);
     }
 }
 

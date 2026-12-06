@@ -1,3 +1,5 @@
+import { MaterialExpressiveScheme } from "../util/material"
+
 export class LocalDb {
     KEY_FIXED_TOPBAR = "fixedTopbar"
     KEY_HANDWRITTEN_FONT = "handwrittenFont"
@@ -7,6 +9,7 @@ export class LocalDb {
     KEY_HIDE_STATUS_BAR_BG = "hideStatusBarBg"
     KEY_AUTH = "auth"
     KEY_THEME_EXPRESSIVE = "themeExpressive"
+    KEY_THEME_EXPRESSIVE_SCHEME = "themeExpressiveScheme"
     KEY_THEME_COLORFUL = "themeColorful"
     KEY_DRAWER_SPLIT_ON_LARGE_SCREEN = "drawerSplitOnLargeScreen"
     KEY_DRAWER_OPENED = "drawerOpened"
@@ -103,6 +106,14 @@ export class LocalDb {
 
     getThemeExpressive(): boolean {
         return this.getBoolean(this.KEY_THEME_EXPRESSIVE) ?? false
+    }
+
+    saveThemeExpressiveScheme(current: MaterialExpressiveScheme) {
+        this.saveString(this.KEY_THEME_EXPRESSIVE_SCHEME, current)
+    }
+
+    getThemeExpressiveScheme(): string {
+        return this.getString(this.KEY_THEME_EXPRESSIVE_SCHEME) ?? MaterialExpressiveScheme.TonalSpot
     }
 
     saveThemeColorful(current: boolean) {

@@ -51,17 +51,20 @@
 
             -webkit-backdrop-filter: blur(map.get(base.$fab-bg, "backdrop-filter"));
             backdrop-filter: blur(map.get(base.$fab-bg, "backdrop-filter"));
-            
+
             background-color: color-mix(in srgb, var(--md-sys-color-surface-container) 50%, transparent);
             color: color-mix(in srgb, var(--md-sys-color-on-surface) 90%, transparent);
 
             @include ripple.rippleBackground(var(--md-sys-color-on-surface), 0, 0, 0.05);
 
             .expressive & {
-                // background-color: var(--md-sys-color-primary);
-                background-color: color-mix(in srgb, var(--md-sys-color-primary) 80%, transparent);
-                color: var(--md-sys-color-on-primary);
-                @include ripple.rippleBackground(var(--md-sys-color-primary-container), 0, 0, 0.2);
+                background-color: color-mix(in srgb, var(--md-sys-color-primary-fixed) 80%, transparent);
+                color: var(--md-sys-color-on-primary-fixed-variant);
+                @include ripple.rippleBackground(var(--md-sys-color-on-primary-fixed), 0, 0, 0.02);
+            }
+
+            .dark.expressive & {
+                @include ripple.rippleBackground(var(--md-sys-color-on-primary-fixed), 0, 0, 0.06);
             }
 
             &:first-child {

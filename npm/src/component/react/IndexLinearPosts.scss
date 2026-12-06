@@ -85,7 +85,7 @@
                 justify-content: center;
                 border-radius: 50%;
                 font-size: 0.9rem;
-                color: var(--md-sys-color-compatible-on-surface-light);
+                color: var(--md-sys-color-on-surface-variant);
 
                 i {
                     margin: auto;
@@ -111,7 +111,7 @@
 
             /* 索引署名 */
             .index-author {
-                color: var(--md-sys-color-compatible-on-surface-light);
+                color: var(--md-custom-color-on-surface-light);
                 font-size: var(--mdm-typography-body3-font-size);
                 line-height: 1.9;
                 text-align: right;
@@ -121,7 +121,7 @@
 
             /* 索引日期 */
             .index-date {
-                color: var(--md-sys-color-compatible-on-surface-light);
+                color: var(--md-custom-color-on-surface-light);
                 font-size: var(--mdm-typography-body3-font-size);
                 line-height: 1.9;
                 text-align: right;
