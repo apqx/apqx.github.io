@@ -14,7 +14,7 @@ searchEngine: false
         <li class="grid-index-li grid-index-li--description">
             <!-- card 中的内容将被动态插入到 react 中，不包括本 card 元素 -->
             <section class="mdm-card grid-index-card fade-in">
-                <div class="grid-index-text-container grid-index-text-container__no-cover">
+                <div class="grid-index__text-container grid-index__text-container__no-cover">
                     <p>2021 年 08 月 08 日，我在博客里开辟这个分区来承载曾经在剧场看过的剧和拍过的剧照，以昆曲为主，使用<a
                         href="{% link _posts/original/2021-09-01-基于Jekyll实现博客文章「标签化」.md %}">标签</a>把每一场演出按剧种、剧团、剧目、演员、剧场分类归档。这里每一篇文章既是记录也是分享，亲手按下快门捕捉到的舞台瞬间，如此美丽的戏妆油彩，不应该只我一人看到。
                     </p>
@@ -23,15 +23,15 @@ searchEngine: false
                             id="chip_tag_看剧&碎念" class="tag-dialog-trigger clickable-empty-link">碎念</a>。</p>
                     <p>只是时常偷懒，日渐事繁，更新剧目不多，我会慢慢整理上传的。</p>
                     <div>
-                        <a id="chip_tag_看剧&杭州" class="tag-dialog-trigger clickable-empty-link tag-link grid-index-description-tag">@杭州</a>
-                        <a id="chip_tag_看剧&南京" class="tag-dialog-trigger clickable-empty-link tag-link grid-index-description-tag">@南京</a>
-                        <a id="chip_tag_看剧&上海" class="tag-dialog-trigger clickable-empty-link tag-link grid-index-description-tag">@上海</a>
-                        <a class="tag-link grid-index-description-tag" href="/section/lens.html" target="_self">@透镜</a>
-                        <a class="tag-link grid-index-description-tag" href="https://space.bilibili.com/11037907" target="_blank">@哔哩</a>
+                        <a id="chip_tag_看剧&杭州" class="tag-dialog-trigger clickable-empty-link tag-link grid-index__description-tag">@杭州</a>
+                        <a id="chip_tag_看剧&南京" class="tag-dialog-trigger clickable-empty-link tag-link grid-index__description-tag">@南京</a>
+                        <a id="chip_tag_看剧&上海" class="tag-dialog-trigger clickable-empty-link tag-link grid-index__description-tag">@上海</a>
+                        <a class="tag-link grid-index__description-tag" href="/section/lens.html" target="_self">@透镜</a>
+                        <a class="tag-link grid-index__description-tag" href="https://space.bilibili.com/11037907" target="_blank">@哔哩</a>
                     </div>
                 </div>
             </section>
-            <hr class="index-li-divider" />
+            <hr class="index__li-divider" />
         </li>
         {%- assign count = 0 -%}
         {% for post in site.posts %}
@@ -40,28 +40,28 @@ searchEngine: false
         {% endif -%}
         {%- if post.categories contains "opera" %}
         <li class="grid-index-li">
-            <a class="index-a mdm-card grid-index-card grid-index-card__ripple" href="{{ post.url }}">
+            <a class="index-a mdm-card grid-index-card grid-index-card--ripple" href="{{ post.url }}">
                 <section>
                     {%- if post.imageForIndex != null %}
-                    <img class="grid-index-cover" loading="lazy" imageSize="{{ post.imageSize }}" src="{{ post.imageForIndex }}"
+                    <img class="grid-index__cover" loading="lazy" imageSize="{{ post.imageSize }}" src="{{ post.imageForIndex }}"
                         alt="{{ post.imageAlt }}" />
                     {% elsif post.image != null %}
-                    <img class="grid-index-cover" loading="lazy" imageSize="{{ post.imageSize }}" src="{{ post.image }}"
+                    <img class="grid-index__cover" loading="lazy" imageSize="{{ post.imageSize }}" src="{{ post.image }}"
                         alt="{{ post.imageAlt }}" />
                     {% else %}
                     <div style="height: 0.5rem;"></div>
                     {%- endif %}
-                    <div class="grid-index-text-container">
-                        <h1 class="grid-index-title">{{ post.title }}</h1>
+                    <div class="grid-index__text-container">
+                        <h1 class="grid-index__title">{{ post.title }}</h1>
                         <div>
-                            <span class="grid-index-date">{{ post.date | date: "%Y年%m月%d日" }} </span>
-                            <span class="grid-index-author">{{ post.actor }}</span>
+                            <span class="grid-index__date">{{ post.date | date: "%Y年%m月%d日" }} </span>
+                            <span class="grid-index__author">{{ post.actor }}</span>
                         </div>
-                        <p class="grid-index-description">{{ post.description }}</p>
+                        <p class="grid-index__description">{{ post.description }}</p>
                     </div>
                 </section>
             </a>
-            <hr class="index-li-divider" />
+            <hr class="index__li-divider" />
         </li>
         {%- assign count = count | plus: 1 %}
         {% endif -%}

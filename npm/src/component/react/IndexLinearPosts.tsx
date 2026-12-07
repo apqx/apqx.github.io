@@ -172,12 +172,12 @@ function PageCover(props: PageCoverProps) {
 
     return (
         <section ref={containerRef} className="mdm-card index-top-card slide-in-farer slide-in-chained">
-            <div className="index-top-cover-wrapper">
+            <div className="index-top-cover__wrapper">
                 <img src={pageCover.url}
                     className="index-top-cover" alt={pageCover.description} id={pageCover.mainIndex ? "main-index" : ""} draggable="false" />
             </div>
-            <div className="index-top-card-container">
-                <p className="index-top-card-text font-handwritten">{pageCover.title}</p>
+            <div className="index-top-card__container">
+                <p className="index-top-card__text font-handwritten">{pageCover.title}</p>
             </div>
         </section>
     )
@@ -264,22 +264,22 @@ function IndexItem(props: IndexItemProps) {
         <li ref={containerRef} className="index-li">
             <a className={"index-a mdm-card index-card" + animationClass} href={props.path}>
                 <section>
-                    <h1 className="index-title">{props.title}</h1>
-                    <span className="index-author">{author}</span>
-                    <span className="index-date">
+                    <h1 className="index__title">{props.title}</h1>
+                    <span className="index__author">{author}</span>
+                    <span className="index__date">
                         {date.year}<span className="year">年</span>
                         {date.month}<span className="month">月</span>
                         {date.day}<span className="day">日</span>
                     </span>
                     {props.pinned &&
-                        <span className="index-pinned-icon-container"><i className="material-symbols-rounded-variable">keep</i></span>
+                        <span className="index__pinned-icon-container"><i className="material-symbols-rounded-variable">keep</i></span>
                     }
                     {!props.pinned && props.featured &&
-                        <span className="index-featured-icon-container"><i className="material-symbols-rounded-variable">editor_choice</i></span>
+                        <span className="index__featured-icon-container"><i className="material-symbols-rounded-variable">editor_choice</i></span>
                     }
                 </section>
             </a>
-            {!props.last && <hr className="index-li-divider" />}
+            {!props.last && <hr className="index__li-divider" />}
         </li>
     )
 }

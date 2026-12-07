@@ -162,12 +162,12 @@ export function Topbar() {
             <header ref={headerRef} className="mdm-topbar fade fade--opening">
                 <div ref={containerRef} className="mdm-topbar__container">
                     <div className="mdm-topbar__left">
-                        <ToggleIconButton iconOff="menu" iconOn="menu_open" on={menuOpened} onClick={onClickMenu} classes={["mdm-topbar-icon"]} />
+                        <ToggleIconButton iconOff="menu" iconOn="menu_open" on={menuOpened} onClick={onClickMenu} classes={["mdm-topbar__icon"]} />
                         <a className={titleMeta.titleClasses} href={titleMeta.url}>{titleMeta.title}</a>
                     </div>
                     <div className="mdm-topbar__right">
-                        <ToggleIconButton iconOff="dark_mode" iconOn="light_mode" on={darkThemeOn} onClick={onClickTheme} classes={["mdm-topbar-icon"]} />
-                        <IconButton icon="face" onClick={onClickAboutMe} classes={["mdm-topbar-icon"]} />
+                        <ToggleIconButton iconOff="dark_mode" iconOn="light_mode" on={darkThemeOn} onClick={onClickTheme} classes={["mdm-topbar__icon"]} />
+                        <IconButton icon="face" onClick={onClickAboutMe} classes={["mdm-topbar__icon"]} />
                     </div>
                 </div>
             </header>

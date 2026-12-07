@@ -20,22 +20,22 @@ function AboutMeDialog(props: BaseDialogOpenProps) {
 
     return (
         <BaseDialog dialogControllerRef={props.dialogControllerRef}>
-            <div className="about-me-dialog-container">
+            <div className="about-me-dialog__container">
                 <picture>
                     <source srcSet="https://apqx.oss-cn-hangzhou.aliyuncs.com/blog/site/me_emoji.webp"
                         type="image/webp" />
                     <img className="circle-avatar" alt="avatar" ref={avatarRef}
                         src="https://apqx.oss-cn-hangzhou.aliyuncs.com/blog/site/me_emoji.png" />
                 </picture>
-                <p className="about-me-name">立泉</p>
-                <section className="mdm-chip-container about-me-tag-wrapper">
+                <p className="about-me-dialog__name">立泉</p>
+                <section className="mdm-chip-container about-me-dialog__tag-wrapper">
                     <Tag text="C++" />
                     <Tag text="Java" />
                     <Tag text="Kotlin" />
                     <Tag text="Android" />
                     <Tag text="Web" />
                 </section>
-                <p className="about-me-description">居杭州，常在西湖，野生<a
+                <p className="about-me-dialog__description">居杭州，常在西湖，野生<a
                     href={kunQvLink} tabIndex={-1}>昆虫</a> & 攻城狮，“十分”“业余”摄影 Fans。联系我可以通过<a href="mailto:safari@mudan.me" tabIndex={-1}>电子邮件</a>，如果有必要亦可用<a
                         href="https://apqx.oss-cn-hangzhou.aliyuncs.com/blog/site/wechat.jpg" target="_blank" rel="noopener" tabIndex={-1}>微信</a>。</p>
                 <List oneLine={true} noHover={false} items={[

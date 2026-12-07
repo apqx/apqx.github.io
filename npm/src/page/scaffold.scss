@@ -118,7 +118,7 @@ body {
 }
 
 // drawer 并列开启时，insect left 由 drawer 承担，center 组件归零
-body.mdm-drawer-split.drawer-scroll-lock {
+body.mdm-drawer--split.drawer-scroll-lock {
     --safe-area-inset-center-left: 0;
 }
 
@@ -163,7 +163,7 @@ img.inline-for-center {
 
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
-    body.mdm-drawer-split.drawer-scroll-lock {
+    body.mdm-drawer--split.drawer-scroll-lock {
         --safe-area-inset-center-left: var(--safe-area-inset-left);
     }
 }

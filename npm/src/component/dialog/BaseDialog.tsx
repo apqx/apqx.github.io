@@ -174,14 +174,14 @@ export function BaseDialog({ dialogControllerRef = undefined, fixedWidth = false
     return (
         <>
             <div ref={dialogRef} className="mdm-dialog dialog-slide">
-                <div ref={dialogContainerFoFlexRef} className="mdm-dialog-container-for-flex" onClick={onScrimClick}>
+                <div ref={dialogContainerFoFlexRef} className="mdm-dialog__container-for-flex" onClick={onScrimClick}>
                     {/* 空元素获取焦点 */}
                     <div tabIndex={0}></div>
                     <div ref={dialogSurfaceRef} className={fixedWidth ? "mdm-dialog__surface mdm-floating-surface mdm-dialog-fixed-width" : "mdm-dialog__surface mdm-floating-surface"}>
                         <ScrollContext.Provider value={calcHeightContainerRef}>
                             <div ref={calcHeightContainerRef} className="mdm-dialog__content"
                                 id="basic-dialog-content">
-                                <div ref={smoothCollapseWrapperRef} className="smooth-collapse-wrapper">
+                                <div ref={smoothCollapseWrapperRef} className="smooth-collapse__wrapper">
                                     {children}
                                 </div>
                             </div>
@@ -264,21 +264,21 @@ export function getDialogController(dialogWrapperId: string): DialogControllerRe
     }
 }
 
-export function showDialog(_contentElement: React.JSX.Element, _dialogWrapperId: string) {
+export function showDialog(contentElement: React.JSX.Element, dialogWrapperId: string) {
     // 如果此时 html 还未加载完成，确实可能出现为 null 的情况
     if (document.readyState === "loading") return
     dialogContainerE = document.querySelector("#dialog_container")
     let root: Root | undefined
-    if (rootDialogMap.has(_dialogWrapperId)) {
-        root = rootDialogMap.get(_dialogWrapperId)
+    if (rootDialogMap.has(dialogWrapperId)) {
+        root = rootDialogMap.get(dialogWrapperId)
     } else {
         // 创建 wrapper 节点
         const rootE = document.createElement("div")
-        rootE.setAttribute("id", _dialogWrapperId)
+        rootE.setAttribute("id", dialogWrapperId)
         dialogContainerE!!.appendChild(rootE)
         root = createRoot(rootE)
         // root 对应的 dialog 会在之后创建时添加
-        rootDialogMap.set(_dialogWrapperId, root)
+        rootDialogMap.set(dialogWrapperId, root)
     }
-    root?.render(_contentElement)
+    root?.render(contentElement)
 }

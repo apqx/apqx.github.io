@@ -2,8 +2,8 @@
 <section class="mdm-card index-top-card" style="display: none">
     <img src="{{ page.indexCover }}" class="index-top-cover"
         alt="{{ page.indexCoverDescription }}" draggable="false" />
-    <div class="index-top-card-container">
-        <p class="index-top-card-text font-handwritten">{{ page.indexCoverTitle }}</p>
+    <div class="index-top-card__container">
+        <p class="index-top-card__text font-handwritten">{{ page.indexCoverTitle }}</p>
     </div>
 </section>
 <ul class="index-ul" style="display: none;">
@@ -12,13 +12,13 @@
     <li class="index-li">
         <a class="index-a mdm-card index-card" href="{{ post.url }}">
             <section>
-                <h1 class="index-title">{{ post.title }}</h1>
-                <span class="index-author">{% if post.moreDate != null %}{{ post.moreDate }}{% endif %} {{ post.author }}</span>
-                <span class="index-date">{{ post.date | date: "%Y年%m月%d日" }}</span>
-                <span class="index-pinned-icon-container"><i class="material-symbols-rounded-variable">keep</i></span>
+                <h1 class="index__title">{{ post.title }}</h1>
+                <span class="index__author">{% if post.moreDate != null %}{{ post.moreDate }}{% endif %} {{ post.author }}</span>
+                <span class="index__date">{{ post.date | date: "%Y年%m月%d日" }}</span>
+                <span class="index__pinned-icon-container"><i class="material-symbols-rounded-variable">keep</i></span>
             </section>
         </a>
-        <hr class="index-li-divider" />
+        <hr class="index__li-divider" />
     </li>
     {% endif -%}
     {% endfor -%}
@@ -31,16 +31,16 @@
     <li class="index-li">
         <a class="index-a mdm-card index-card" href="{{ post.url }}">
             <section>
-                <h1 class="index-title">{{ post.title }}</h1>
-                <span class="index-author">{% if post.moreDate != null %}{{ post.moreDate }}{% endif %} {{ post.author }}</span>
-                <span class="index-date">{{ post.date | date: "%Y年%m月%d日" }}</span>
+                <h1 class="index__title">{{ post.title }}</h1>
+                <span class="index__author">{% if post.moreDate != null %}{{ post.moreDate }}{% endif %} {{ post.author }}</span>
+                <span class="index__date">{{ post.date | date: "%Y年%m月%d日" }}</span>
                 {%- if post.featured == true %}
-                <span class="index-featured-icon-container"><i
+                <span class="index__featured-icon-container"><i
                         class="material-symbols-rounded-variable">editor_choice</i></span>
                 {%- endif %}
             </section>
         </a>
-        <hr class="index-li-divider" />
+        <hr class="index__li-divider" />
     </li>
     {%- assign count = count | plus: 1 %}
     {% endif -%}

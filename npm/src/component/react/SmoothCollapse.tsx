@@ -17,7 +17,7 @@ export function SmoothCollapse({ children }: SmoothCollapseProps) {
 
     return (
         <div ref={parentRef} className="smooth-collapse">
-            <div ref={wrapperRef} className="smooth-collapse-wrapper">
+            <div ref={wrapperRef} className="smooth-collapse__wrapper">
                 {children}
             </div>
         </div>

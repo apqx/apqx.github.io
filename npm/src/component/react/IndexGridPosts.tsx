@@ -231,35 +231,35 @@ function IndexItem(props: IndexItemProps) {
     return (
         <li ref={containerRef} className="grid-index-li">
             <a
-                className={"index-a mdm-card grid-index-card grid-index-card__ripple" + animationClass}
+                className={"index-a mdm-card grid-index-card grid-index-card--ripple" + animationClass}
                 data-animation-index={props.index}
                 href={props.path}
             >
                 <section>
                     {props.cover != null && props.cover.length > 0 &&
-                        <div className="grid-index-cover-wrapper">
-                            <img className="grid-index-cover"
+                        <div className="grid-index__cover-wrapper">
+                            <img className="grid-index__cover"
                                 style={aspectRatio ? { aspectRatio: aspectRatio } : {}}
                                 loading="lazy" src={props.cover} alt={props.coverAlt} />
 
                         </div>}
                     {props.cover == null || props.cover.length == 0 &&
                         <div style={{ height: "0.5rem" }}></div>}
-                    <div className="grid-index-text-container">
-                        <h1 className="grid-index-title">{props.title}</h1>
+                    <div className="grid-index__text-container">
+                        <h1 className="grid-index__title">{props.title}</h1>
                         <div>
-                            <span className="grid-index-date">
+                            <span className="grid-index__date">
                                 {date.year}<span className="year">年</span>
                                 {date.month}<span className="month">月</span>
                                 {date.day}<span className="day">日</span>
                             </span>
-                            <span className="grid-index-author"> {actorStr}</span>
+                            <span className="grid-index__author"> {actorStr}</span>
                         </div>
-                        <p className="grid-index-description">{props.description}</p>
+                        <p className="grid-index__description">{props.description}</p>
                     </div>
                 </section>
             </a>
-            {!props.last && <hr className="grid-index-li-divider" />}
+            {!props.last && <hr className="grid-index__li-divider" />}
         </li>
     )
 }
@@ -306,7 +306,7 @@ function IndexDescriptionItem(props: IndexDescriptionItemProps) {
     return (
         <li ref={containerRef} className="grid-index-li grid-index-li--description">
             <section className="mdm-card grid-index-card slide-in-farer slide-in-chained" dangerouslySetInnerHTML={{ __html: props.innerHtml }} />
-            <hr className="grid-index-li-divider" />
+            <hr className="grid-index__li-divider" />
         </li>
     )
 }

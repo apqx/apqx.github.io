@@ -24,6 +24,6 @@ export function CheckableChip(props: Props) {
     }, [checked, props.onClick])
 
     return (
-        <ButtonVariant text={props.text} description={props.description} onClick={onClick} classes={checked ? ["mdm-chip", "mdm-chip-checkable", "mdm-chip-checked"] : ["mdm-chip", "mdm-chip-checkable"]} />
+        <ButtonVariant text={props.text} description={props.description} onClick={onClick} classes={checked ? ["mdm-chip", "mdm-chip--checkable", "mdm-chip--checked"] : ["mdm-chip", "mdm-chip--checkable"]} />
     )
 }

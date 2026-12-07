@@ -87,10 +87,10 @@ export function LoadingHint(props: Props) {
     }, [props.loading, props.loadHint, props.hide])
 
     return (
-        <div ref={containerRef} className={`loading-hint-wrapper center-inline-items ${hide ? "hide" : ""}`.trim()}>
-            <ProgressCircular loading={props.loading} classes={props.loading ? ["show"] : []} />
+        <div ref={containerRef} className={`loading-hint-wrapper center-inline-items ${hide ? "loading-hint-wrapper--hide" : ""}`.trim()}>
+            <ProgressCircular loading={props.loading} classes={props.loading ? ["loading-hint__progress--show"] : []} />
             <Button text={props.loadHint ?? ""} onClick={props.loading ? undefined : props.onClickHint} tabIndex={-1}
-                classes={!props.loading && props.loadHint != null ? ["btn-no-ripple", "show"] : ["btn-no-ripple"]} />
+                classes={!props.loading && props.loadHint != null ? ["btn-no-ripple", "loading-hint__hint--show"] : ["btn-no-ripple"]} />
         </div>
     )
 }

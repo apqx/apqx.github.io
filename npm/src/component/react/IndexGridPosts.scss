@@ -20,17 +20,17 @@
         .mdm-card.grid-index-card {
             @include card.cardElevation();
 
-            &.grid-index-card__ripple {
+            &.grid-index-card--ripple {
                 @include card.cardRipple();
             }
 
-            .grid-index-cover-wrapper {
+            .grid-index__cover-wrapper {
                 width: 100%;
                 box-sizing: border-box;
                 height: fit-content;
                 padding: var(--grid-index-cover-border-width) var(--grid-index-cover-border-width) 0 var(--grid-index-cover-border-width);
 
-                .grid-index-cover {
+                .grid-index__cover {
                     width: 100%;
                     // object-fit: cover;
                     border-top-left-radius: calc(var(--index-card-top-radius) - var(--grid-index-cover-border-width));
@@ -41,7 +41,7 @@
             }
 
 
-            .grid-index-text-container {
+            .grid-index__text-container {
                 padding: var(--grid-index-card-text-padding-vertical) var(--grid-index-card-text-padding-horizontal);
                 // padding-top: calc(var(--grid-index-card-text-padding-vertical) - 0.2rem);
 
@@ -58,10 +58,10 @@
                     margin: 0.6rem 0;
                 }
 
-                .grid-index-text-container__no-cover {}
+                .grid-index__text-container__no-cover {}
 
 
-                .grid-index-title {
+                .grid-index__title {
                     color: var(--md-sys-color-on-surface);
                     font-weight: var(--mdm-typography-body1-font-weight);
                     font-size: calc(var(--mdm-typography-body1-font-size) + 0.2rem);
@@ -72,7 +72,7 @@
                     text-align: left
                 }
 
-                .grid-index-date {
+                .grid-index__date {
                     color: var(--md-sys-color-on-surface-variant);
                     font-size: calc(var(--mdm-typography-body1-font-size) - 0.25rem);
                     line-height: var(--mdm-typography-body1-line-height);
@@ -80,21 +80,21 @@
                     display: inline;
                 }
 
-                .grid-index-author {
+                .grid-index__author {
                     color: var(--md-sys-color-on-surface-variant);
                     font-size: calc(var(--mdm-typography-body1-font-size) - 0.25rem);
                     line-height: var(--mdm-typography-body1-line-height);
                     display: inline;
                 }
 
-                .grid-index-description {
+                .grid-index__description {
                     margin: 0;
                     text-align: justify;
 
                     // filter: grayscale(100%);
                 }
 
-                .grid-index-description-tag {
+                .grid-index__description-tag {
                     &:not(:first-child) {
                         margin-left: 0.2rem;
                     }
@@ -104,7 +104,7 @@
 
         }
 
-        .grid-index-li-divider {
+        .grid-index__li-divider {
             height: var(--grid-index-card-gap);
             margin: 0;
             border: none;

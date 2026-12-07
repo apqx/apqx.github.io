@@ -5,7 +5,7 @@
 
 $drawerWidth: 17.5rem;
 $drawerWidthInSplitInit: 5.6rem;
-$drawerWidthInSplit: 15rem;
+$drawerWidthInSplit: 14rem;
 $drawerGapWidthViewport: 0.4rem;
 $drawerGapWidthViewportInSplit: 0.8rem;
 
@@ -18,7 +18,7 @@ $iconPaddingLeftInSplit: 0.5rem;
 .mdm-drawer {
     --drawer-width: #{$drawerWidth};
 
-    .mdm-drawer-split & {
+    .mdm-drawer--split & {
         --drawer-width: #{$drawerWidthInSplit};
     }
 
@@ -37,7 +37,7 @@ $header-icon-weight-enhance-gap: 20;
     height: 100%;
 }
 
-body:not(.mdm-drawer-split) .mdm-drawer {
+body:not(.mdm-drawer--split) .mdm-drawer {
     // 从文档流中移除
     // 尺寸相对整个 document，适配 iOS 26 中 safari 对 Viewport 的变化，避免被底部工具栏裁剪
     position: absolute;
@@ -54,7 +54,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 
     padding-left: calc(var(--safe-area-inset-left) + $drawerGapWidthViewport);
 
-    .mdm-drawer-split & {
+    .mdm-drawer--split & {
         padding-left: calc(var(--safe-area-inset-left) + $drawerGapWidthViewportInSplit);
     }
 
@@ -81,7 +81,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         height: calc(100dvh - $drawerGapWidthViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
         border-radius: var(--mdm-shape-small);
 
-        .mdm-drawer-split & {
+        .mdm-drawer--split & {
             top: calc(var(--safe-area-inset-top) + $drawerGapWidthViewportInSplit);
             background-color: var(--md-custom-color-component-surface);
             height: calc(100dvh - $drawerGapWidthViewportInSplit * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
@@ -105,12 +105,12 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             height: var(--topbar-height);
             transition: padding var(--anim-duration-open) var(--anim-timing-function-open);
 
-            .mdm-drawer-split & {
+            .mdm-drawer--split & {
                 padding-left: 0;
                 padding-right: 0.5rem;
             }
 
-            .mdm-drawer-split.drawer-scroll-lock & {
+            .mdm-drawer--split.drawer-scroll-lock & {
                 padding-left: $iconPaddingLeft;
                 padding-right: 0;
             }
@@ -121,11 +121,11 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                 overflow-x: hidden;
                 transition: width var(--anim-duration-open) var(--anim-timing-function-open);
 
-                .mdm-drawer-split & {
+                .mdm-drawer--split & {
                     width: 0;
                 }
 
-                .mdm-drawer-split.drawer-scroll-lock & {
+                .mdm-drawer--split.drawer-scroll-lock & {
                     width: 8rem;
                 }
 
@@ -180,7 +180,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                     &:not(:last-child) {
                         margin-right: -0.5rem;
 
-                        .mdm-drawer-split & {
+                        .mdm-drawer--split & {
                             margin-right: 0rem;
                             display: none;
                         }
@@ -189,7 +189,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                     &:last-child {
                         display: flex;
 
-                        .mdm-drawer-split & {}
+                        .mdm-drawer--split & {}
                     }
                 }
             }
@@ -227,11 +227,11 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             //     display: none;
             // }
 
-            // .mdm-drawer-split &>*:last-child {
+            // .mdm-drawer--split &>*:last-child {
             //     display: inline-flex;
             // }
 
-            .mdm-drawer-split & {
+            .mdm-drawer--split & {
                 display: flex;
             }
 
@@ -243,16 +243,16 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 .mdm-drawer+.mdm-scrim {
     z-index: calc(var(--z-index-drawer) - 1);
 
-    .mdm-drawer-split & {
+    .mdm-drawer--split & {
         width: 0px;
         height: 0px;
     }
 }
 
-.mdm-list.mdm-drawer-list {
+.mdm-list.mdm-drawer--list {
     margin: calc(var(--main-container-padding-vertical) / 2.5) 0 0 0;
 
-    .mdm-list-item.mdm-drawer-list-item {
+    .mdm-list-item.mdm-drawer--list-item {
         height: 2.6rem;
         padding: 0.25rem var(--list-item-padding-horizontal);
         border-radius: 1.3rem;
@@ -269,7 +269,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0.4, 0.4, 0.8);
         }
 
-        &.mdm-drawer-list-item-selected {
+        &.mdm-drawer--list-item-selected {
             background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 5%, transparent);
             color: var(--md-sys-color-on-surface);
 
@@ -322,7 +322,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                 flex: 1;
                 font-size: calc(var(--mdm-typography-body1-font-size) - 0.08rem);
 
-                .mdm-drawer-split & {
+                .mdm-drawer--split & {
                     margin-left: $drawerListItemTextMarginLeftSplit;
                 }
             }
@@ -334,7 +334,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 .drawer-scroll-lock {
     overflow: hidden;
 
-    &.mdm-drawer-split:not(.mdm-dialog-scroll-lock) {
+    &.mdm-drawer--split:not(.mdm-dialog-scroll-lock) {
         overflow: unset;
     }
 }
@@ -345,7 +345,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     --anim-timing-function-open: #{anim.$anim-in};
     --anim-timing-function-close: #{anim.$anim-out};
 
-    .mdm-drawer-split & {
+    .mdm-drawer--split & {
         --anim-timing-function-open: ease-out;
         --anim-timing-function-close: ease-out;
     }
@@ -357,7 +357,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     width: var(--drawer-width-actual);
     display: none;
 
-    .mdm-drawer-split & {
+    .mdm-drawer--split & {
         transform: translateX(0);
         width: $drawerWidthInSplitInit;
         display: block;
@@ -386,7 +386,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         width: var(--drawer-width-actual);
         display: block;
 
-        .mdm-drawer-split & {
+        .mdm-drawer--split & {
             transform: translateX(0);
             width: $drawerWidthInSplitInit;
         }
@@ -429,7 +429,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
     .mdm-drawer {
-        .mdm-drawer-split & {
+        .mdm-drawer--split & {
             --drawer-width: #{$drawerWidth};
             padding-top: $drawerGapWidthViewport;
             padding-left: calc(var(--safe-area-inset-left) + $drawerGapWidthViewport);
@@ -440,28 +440,28 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         left: 0;
 
         .mdm-drawer__wrapper {
-            .mdm-drawer-split & {
+            .mdm-drawer--split & {
                 top: calc(var(--safe-area-inset-top) + $drawerGapWidthViewport);
                 height: calc(100dvh - $drawerGapWidthViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
             }
 
             .mdm-drawer__header {
-                .mdm-drawer-split & {
+                .mdm-drawer--split & {
                     padding-left: $iconPaddingLeft;
                     padding-right: 0;
                 }
 
-                .mdm-drawer-split.drawer-scroll-lock & {
+                .mdm-drawer--split.drawer-scroll-lock & {
                     padding-left: $iconPaddingLeft;
                     padding-right: 0;
                 }
 
                 .mdm-drawer__header-text-container {
-                    .mdm-drawer-split & {
+                    .mdm-drawer--split & {
                         width: 8rem;
                     }
 
-                    .mdm-drawer-split.drawer-scroll-lock & {
+                    .mdm-drawer--split.drawer-scroll-lock & {
                         width: 8rem;
                     }
                 }
@@ -470,7 +470,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                     button {
                         &:not(:last-child) {
 
-                            .mdm-drawer-split & {
+                            .mdm-drawer--split & {
                                 margin-right: -0.5rem;
                                 display: flex;
                             }
@@ -485,7 +485,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             .mdm-drawer__footer {
                 display: none;
 
-                .mdm-drawer-split & {
+                .mdm-drawer--split & {
                     display: none;
                 }
 
@@ -494,7 +494,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                 //     display: none;
                 // }
 
-                // .mdm-drawer-split &>*:last-child {
+                // .mdm-drawer--split &>*:last-child {
                 //     display: none;
                 // }
             }
@@ -502,17 +502,17 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     }
 
     .mdm-drawer+.mdm-scrim {
-        .mdm-drawer-split & {
+        .mdm-drawer--split & {
             width: 100%;
             height: 100%;
         }
     }
 
-    .mdm-list.mdm-drawer-list {
-        .mdm-list-item.mdm-drawer-list-item {
+    .mdm-list.mdm-drawer--list {
+        .mdm-list-item.mdm-drawer--list-item {
             &>div {
                 .mdm-list-item__primary-text {
-                    .mdm-drawer-split & {
+                    .mdm-drawer--split & {
                         margin-left: $drawerListItemTextMarginLeft;
                     }
                 }
@@ -527,7 +527,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         width: var(--drawer-width-actual);
         display: none;
 
-        .mdm-drawer-split & {
+        .mdm-drawer--split & {
             --anim-timing-function-open: #{anim.$anim-in};
             --anim-timing-function-close: #{anim.$anim-out};
 
@@ -537,7 +537,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         }
 
         &.drawer-slide--opening {
-            .mdm-drawer-split & {
+            .mdm-drawer--split & {
                 display: block;
             }
 
@@ -556,7 +556,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             width: var(--drawer-width-actual);
             display: block;
 
-            .mdm-drawer-split & {
+            .mdm-drawer--split & {
                 transform: translateX(calc(0rem - var(--drawer-width-actual)));
                 width: var(--drawer-width-actual);
             }
@@ -566,7 +566,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     }
 
     .drawer-scroll-lock {
-        &.mdm-drawer-split:not(.mdm-dialog-scroll-lock) {
+        &.mdm-drawer--split:not(.mdm-dialog-scroll-lock) {
             overflow: hidden;
         }
     }
@@ -578,7 +578,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         --list-item-padding-horizontal: 1rem;
     }
 
-    .mdm-list.mdm-drawer-list {
+    .mdm-list.mdm-drawer--list {
         margin: calc(var(--main-container-padding-vertical) / 2) 0 0 0;
     }
 }

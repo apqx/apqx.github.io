@@ -46,11 +46,11 @@ $inkColor: rgb(240, 240, 240);
     // border-bottom-right-radius: var(--index-card-radius);
 }
 
-.lens-index-container {
+.lens-index__container {
     position: relative;
 
-    .lens-index-pinned-icon-container,
-    .lens-index-featured-icon-container {
+    .lens-index__pinned-icon-container,
+    .lens-index__featured-icon-container {
         position: absolute;
         left: var(--lens-item-label-margin);
         top: var(--lens-item-label-margin);
@@ -74,7 +74,7 @@ $inkColor: rgb(240, 240, 240);
         }
     }
 
-    .lens-index-text-container {
+    .lens-index__text-container {
         position: absolute;
         left: var(--lens-item-label-margin);
         bottom: var(--lens-item-label-margin);
@@ -88,7 +88,7 @@ $inkColor: rgb(240, 240, 240);
             // transition: opacity var(--index-card-animation-duration) ease;
         }
 
-        .lens-index-date {
+        .lens-index__date {
             @include text.spanBlock();
 
             >span {

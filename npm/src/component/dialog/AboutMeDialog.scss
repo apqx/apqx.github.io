@@ -2,7 +2,7 @@
 
 $avatarWidth: 7rem;
 
-.about-me-dialog-container {
+.about-me-dialog__container {
     picture {
         margin: 1.2rem auto 0 auto;
 
@@ -20,7 +20,7 @@ $avatarWidth: 7rem;
     }
 
 
-    .about-me-name {
+    .about-me-dialog__name {
         line-height: 2.5rem;
         font-size: calc(var(--mdm-typography-body1-font-size) + 0.6rem);
         text-align: center;
@@ -29,12 +29,12 @@ $avatarWidth: 7rem;
         display: block;
     }
 
-    .mdm-chip-container.about-me-tag-wrapper {
+    .mdm-chip-container.about-me-dialog__tag-wrapper {
         justify-content: center;
         margin: 1.2rem 0;
     }
 
-    .about-me-description {
+    .about-me-dialog__description {
         margin: 1.2rem 1rem;
         text-align: justify;
     }

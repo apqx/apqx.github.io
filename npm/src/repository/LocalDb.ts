@@ -129,7 +129,7 @@ export class LocalDb {
     }
 
     getDrawerSplitOnLargeScreen(): boolean {
-        return this.getBoolean(this.KEY_DRAWER_SPLIT_ON_LARGE_SCREEN) ?? false
+        return this.getBoolean(this.KEY_DRAWER_SPLIT_ON_LARGE_SCREEN) ?? true
     }
 
     saveDrawerOpened(current: boolean) {

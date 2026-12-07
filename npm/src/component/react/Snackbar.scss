@@ -23,7 +23,7 @@ $minHeight: 2.8rem;
         --anim-duration-close: var(--common-animation-duration-short);
     }
 
-    .mdm-snackbar-container-for-flex {
+    .mdm-snackbar__container-for-flex {
         width: 100%;
         display: flex;
         flex-direction: column;

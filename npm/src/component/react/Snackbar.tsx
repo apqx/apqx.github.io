@@ -40,7 +40,7 @@ export function Snackbar(props: props) {
 
     return (
         <aside ref={containerRef} className="mdm-snackbar fade">
-            <div className="mdm-snackbar-container-for-flex">
+            <div className="mdm-snackbar__container-for-flex">
                 <div className="mdm-snackbar__surface">
                     <div className="mdm-snackbar__label">
                         <span>{props.text}</span>

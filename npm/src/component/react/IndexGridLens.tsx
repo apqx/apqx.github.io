@@ -277,7 +277,7 @@ function IndexItem(props: IndexItemProps) {
         const rootE = containerRef.current as HTMLElement;
         const cardE = rootE.querySelector(".grid-index-card") as HTMLElement
         setupCardRipple(cardE)
-        const coverE = rootE.querySelector(".grid-index-cover") as HTMLImageElement
+        const coverE = rootE.querySelector(".grid-index__cover") as HTMLImageElement
         if (coverE.complete) {
             cardE.classList.add("image-loaded")
         } else {
@@ -328,38 +328,32 @@ function IndexItem(props: IndexItemProps) {
             {/* 第一个元素使用 fade-in 动画，避免在小尺寸手机上因为 slide 距离在页面初次加载时不触发动画 */}
             {/* 用户滚动之前进入 viewport 的全部使用 slide-in 动画 */}
             <a
-                className={"index-a mdm-card grid-index-card grid-index-card__ripple" + animationClass}
+                className={"index-a mdm-card grid-index-card grid-index-card--ripple" + animationClass}
                 data-animation-index={props.index}
                 href={props.path}
             >
-                <section className="lens-index-container">
-                    <div className="grid-index-cover-wrapper">
-                        <img className="grid-index-cover"
+                <section className="lens-index__container">
+                    <div className="grid-index__cover-wrapper">
+                        <img className="grid-index__cover"
                             style={aspectRatio ? { aspectRatio: aspectRatio } : {}}
                             loading="lazy" src={props.cover} alt={actorStr} />
                     </div>
                     {props.pinned &&
-                        <span className="lens-index-pinned-icon-container"><i className="material-symbols-rounded-variable">keep</i></span>
+                        <span className="lens-index__pinned-icon-container"><i className="material-symbols-rounded-variable">keep</i></span>
                     }
                     {!props.pinned && props.featured &&
-                        <span className="lens-index-featured-icon-container"><i className="material-symbols-rounded-variable">editor_choice</i></span>
+                        <span className="lens-index__featured-icon-container"><i className="material-symbols-rounded-variable">editor_choice</i></span>
                     }
-                    <div className="lens-index-text-container">
-                        <span className="lens-index-date">
+                    <div className="lens-index__text-container">
+                        <span className="lens-index__date">
                             <span>
                                 {date.year}{date.month}｜{actorStr}
                             </span>
                         </span>
-                        {/* <span className="lens-index-date">{actorStr}</span> */}
-                        {/* {
-                            props.actors.length > 0 && props.actors.map((actor, index) =>
-                                <span key={index} className="lens-index-date">{actor}</span>
-                            )
-                        } */}
                     </div>
                 </section>
             </a>
-            {!props.last && <hr className="grid-index-li-divider" />}
+            {!props.last && <hr className="grid-index__li-divider" />}
         </li>
     )
 }

@@ -70,7 +70,7 @@ export function Drawer(props: DrawerProps) {
 
     const toggleByInternalClick = useCallback((open: boolean) => {
         // 大屏下隐藏关闭按钮，drawer 内不存在能触发关闭的组件
-        if (getScreenType() == Screen.Large && document.body.classList.contains("mdm-drawer-split")) return
+        if (getScreenType() == Screen.Large && document.body.classList.contains("mdm-drawer--split")) return
         delayTaskRef.current.delay(() => {
             toggleOpen(open)
         })
@@ -218,7 +218,7 @@ export function Drawer(props: DrawerProps) {
 
     const drawerClasses = useMemo(() => {
         const classes = ["mdm-drawer drawer-slide"]
-        if (getScreenType() == Screen.Large && document.body.classList.contains("mdm-drawer-split") && getLocalRepository().getDrawerOpened()) {
+        if (getScreenType() == Screen.Large && document.body.classList.contains("mdm-drawer--split") && getLocalRepository().getDrawerOpened()) {
             classes.push("drawer-slide--open")
         }
         return classes.join(" ")
@@ -248,7 +248,7 @@ export function Drawer(props: DrawerProps) {
                     </div>
                     <div className="mdm-drawer__footer">
                         <IconButton icon="qr_code" onClick={onCLickQrCodeIcon} />
-                        <ToggleIconButton iconOff="dark_mode" iconOn="light_mode" on={darkThemeOn} onClick={onClickTheme} classes={["mdm-topbar-icon"]} />
+                        <ToggleIconButton iconOff="dark_mode" iconOn="light_mode" on={darkThemeOn} onClick={onClickTheme} classes={["mdm-topbar__icon"]} />
                     </div>
                 </div>
             </aside>
@@ -264,7 +264,7 @@ export interface DrawerListProps {
 
 export function DrawerList(props: DrawerListProps) {
     return (
-        <ul className="mdm-list mdm-drawer-list">
+        <ul className="mdm-list mdm-drawer--list">
             {props.items.map((item, _index) => (
                 <DrawerListItem key={item.text} text={item.text} icon={item.icon} url={item.url} selected={item.selected} onClick={item.onClick} />
             ))
@@ -293,9 +293,9 @@ function DrawerListItem(props: DrawerListItemProps) {
     }, [])
 
     const classes = useMemo(() => {
-        const base = ["mdm-list-item mdm-drawer-list-item"]
+        const base = ["mdm-list-item mdm-drawer--list-item"]
         if (props.selected) {
-            base.push("mdm-drawer-list-item-selected")
+            base.push("mdm-drawer--list-item-selected")
         }
         if (props.url == null || props.url.trim().length == 0) {
             base.push("clickable-empty-link")
@@ -353,7 +353,7 @@ export function toggleDrawer(open?: boolean) {
 
 function checkDrawerSplit(): boolean {
     const localOn = getLocalRepository().getDrawerSplitOnLargeScreen()
-    toggleElementClass(document.body, "mdm-drawer-split", localOn)
+    toggleElementClass(document.body, "mdm-drawer--split", localOn)
     return localOn
 }
 

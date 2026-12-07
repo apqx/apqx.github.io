@@ -56,7 +56,7 @@ $dialog-min-gap-to-vp: 1.5rem;
 
     z-index: var(--z-index-dialog);
 
-    .mdm-dialog-container-for-flex {
+    .mdm-dialog__container-for-flex {
         width: 100%;
         height: 100%;
         // 100% 尺寸为 border + padding + content
@@ -102,7 +102,7 @@ $dialog-min-gap-to-vp: 1.5rem;
                 // 内容滚动
                 overflow-y: scroll;
 
-                .smooth-collapse-wrapper {
+                .smooth-collapse__wrapper {
                     padding: var(--dialog-content-padding-vertical) var(--dialog-content-padding-horizontal);
 
                     &>:first-child {
@@ -193,7 +193,7 @@ $dialog-min-gap-to-vp: 1.5rem;
 }
 
 @media (max-width: ($dialog-max-width + $dialog-min-gap-to-vp)) {
-    .mdm-dialog .mdm-dialog-container-for-flex .mdm-dialog__surface {
+    .mdm-dialog .mdm-dialog__container-for-flex .mdm-dialog__surface {
         max-width: calc(100% - #{$dialog-min-gap-to-vp});
     }
 }

@@ -16,7 +16,7 @@ export function Button(props: ButtonProps) {
 
     useEffect(() => {
         const ele = containerRef.current as HTMLElement
-        if (!ele.classList.contains("mdm-chip-checkable")) {
+        if (!ele.classList.contains("mdm-chip--checkable")) {
             setupButtonRipple(ele)
         }
     }, [])
@@ -42,7 +42,7 @@ export function ButtonVariant(props: ButtonVariantProps) {
 
     useEffect(() => {
         const ele = containerRef.current as HTMLElement
-        if (!ele.classList.contains("mdm-chip-checkable")) {
+        if (!ele.classList.contains("mdm-chip--checkable")) {
             setupButtonRipple(ele)
         }
     }, [])
