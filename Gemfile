@@ -6,6 +6,7 @@ source "https://rubygems.org"
 # source "https://mirrors.aliyun.com/rubygems/"
 
 gem "jekyll"
+gem "bigdecimal"
 # 必要时用rbenv指定工程使用的ruby版本，与系统级版本分离
 # ruby '3.0.0', :patchlevel => '0'
 
