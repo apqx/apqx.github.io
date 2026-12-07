@@ -54,8 +54,8 @@ export function Snackbar(props: props) {
 
 let root: Root | null = null
 
-export function showSnackbar(_text: string, _length: Length = Length.SHORT) {
-    // 如果此时html还未加载完成，确实可能出现为null的情况
+export function showSnackbar(text: string, length: Length = Length.SHORT) {
+    // 如果此时 html 还未加载完成，可能出现为 null 的情况
     if (document.readyState === "loading") return
     if (root == null) {
         const snackbarContainerE = document.querySelector("#snackbar_container")
@@ -66,6 +66,6 @@ export function showSnackbar(_text: string, _length: Length = Length.SHORT) {
         root = createRoot(snackbarContainerE)
     }
     root.render(
-        <Snackbar text={_text} length={_length} />
+        <Snackbar text={text} length={length} />
     )
 }

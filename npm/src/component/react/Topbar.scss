@@ -5,7 +5,7 @@
 #header_container {
     z-index: var(--z-index-topbar);
 
-    &.mdm-topbar-fixed {
+    &.mdm-topbar-fixed:not(.mdm-drawer-split &) {
         // 吸附 viewport 顶部，要求 body 是其上级中唯一的可滚动元素
         position: sticky;
         top: 0;
@@ -42,7 +42,7 @@
     //     }
     // }
 
-    &.mdm-topbar-blur:not(.colorful &) {
+    &.mdm-topbar-blur:not(.colorful &, .mdm-drawer-split &) {
         -webkit-backdrop-filter: blur(map.get(base.$topbar, "backdrop-filter"));
         backdrop-filter: blur(map.get(base.$topbar, "backdrop-filter"));
         background-color: color-mix(in srgb, var(--md-custom-color-overall-background) 80%, transparent);
@@ -68,6 +68,10 @@
         display: flex;
         flex-direction: row;
 
+        .mdm-drawer-split & {
+            height: calc(1.8rem + var(--safe-area-inset-top));
+        }
+
         a {
             text-decoration: none;
         }
@@ -81,7 +85,7 @@
             align-items: center;
 
             // 大屏 drawer 平行模式且展开时，隐藏
-            .mdm-drawer-split.drawer-scroll-lock & {
+            .mdm-drawer-split & {
                 display: none;
             }
         }
@@ -93,6 +97,10 @@
             display: flex;
             flex-direction: row;
             align-items: center;
+
+            .mdm-drawer-split & {
+                display: none;
+            }
         }
 
         // 标题栏图标和字体的字重以 title 字体为准，图标适应字体
@@ -178,9 +186,45 @@
 
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
-    .mdm-topbar .mdm-topbar__container .mdm-topbar__left {
-        .mdm-drawer-split.drawer-scroll-lock & {
-            display: flex;
+    #header_container {
+
+        &.mdm-topbar-fixed,
+        &.mdm-topbar-fixed:not(.mdm-drawer-split &) {
+            position: sticky;
+            top: 0;
+            left: 0;
+        }
+    }
+
+    .mdm-topbar {
+
+        &.mdm-topbar-blur,
+        &.mdm-topbar-blur:not(.mdm-drawer-split &) {
+            -webkit-backdrop-filter: blur(map.get(base.$topbar, "backdrop-filter"));
+            backdrop-filter: blur(map.get(base.$topbar, "backdrop-filter"));
+            background-color: color-mix(in srgb, var(--md-custom-color-overall-background) 80%, transparent);
+
+            .expressive & {
+                background-color: color-mix(in srgb, var(--md-custom-color-overall-background) 80%, transparent);
+            }
+        }
+
+        .mdm-topbar__container {
+            .mdm-drawer-split & {
+                height: calc(var(--topbar-height) + var(--safe-area-inset-top));
+            }
+
+            .mdm-topbar__left {
+                .mdm-drawer-split & {
+                    display: flex;
+                }
+            }
+
+            .mdm-topbar__right {
+                .mdm-drawer-split & {
+                    display: flex;
+                }
+            }
         }
     }
 }

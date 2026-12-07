@@ -13,15 +13,13 @@
 @use "../component/table";
 @use "../component/tag";
 @use "../component/text";
-@use "../component/animation/BaseAnimation.scss";
 @use "../component/animation/ImageLoadAnimator.scss";
 // @use "../component/animation/SmoothCollapse.scss";
-// @use "../component/dialog/BasicDialog";
-// @use "../component/dialog/AboutMeDialog";
-// @use "../component/dialog/PreferenceDialog";
-// @use "../component/dialog/SearchDialog";
-// @use "../component/dialog/TagDialog";
-// @use "../component/react/Snackbar";
+// 导入同时被动态加载和静态加载的公共组件样式，避免 Vite 拆包导致样式仅在动态组件加载时自动向 <head> 插入样式 link
+// 结果是样式缺失
+@use "../component/animation/BaseAnimation.scss";
+@use "../component/dialog/BaseDialog.scss";
+@use "../component/react/Snackbar";
 @use "sass:map";
 @use "sass:color";
 

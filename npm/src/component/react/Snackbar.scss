@@ -15,6 +15,9 @@ $minHeight: 2.8rem;
     padding-right: calc(var(--safe-area-inset-right) + 1rem);
     padding-bottom: calc(var(--fab-marin-to-edge) + (var(--fab-size) - #{$minHeight}) / 2);
 
+    // 空白区域不拦截点击事件
+    pointer-events: none;
+
     &.fade {
         --anim-duration-open: var(--common-animation-duration-short);
         --anim-duration-close: var(--common-animation-duration-short);
@@ -26,7 +29,7 @@ $minHeight: 2.8rem;
         flex-direction: column;
         align-items: center;
 
-
+        
         .mdm-snackbar__surface {
             width: fit-content;
             // 位置与 fab 中心对齐
@@ -40,6 +43,9 @@ $minHeight: 2.8rem;
             background-color: color-mix(in srgb, var(--md-sys-color-inverse-surface) 75%, transparent);
             -webkit-backdrop-filter: blur(map.get(base.$snackbar-bg, "backdrop-filter"));
             backdrop-filter: blur(map.get(base.$snackbar-bg, "backdrop-filter"));
+
+            // 内容区域拦截点击事件
+            pointer-events: auto;
 
             .mdm-snackbar__label {
                 @include text.spanBlock();

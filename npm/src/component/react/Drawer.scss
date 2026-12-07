@@ -4,19 +4,28 @@
 @use "../ripple.scss" as ripple;
 
 $drawerWidth: 17.5rem;
-$drawerWidthSplit: 16rem;
+$drawerWidthInSplitInit: 5.6rem;
+$drawerWidthInSplit: 15rem;
+$drawerGapWidthViewport: 0.4rem;
+$drawerGapWidthViewportInSplit: 0.8rem;
+
+$drawerListItemTextMarginLeft: 1.6rem;
+$drawerListItemTextMarginLeftSplit: 1.2rem;
+
+$iconPaddingLeft: calc(var(--drawer-content-padding-left) + var(--list-item-padding-horizontal) * 4 / 5);
+$iconPaddingLeftInSplit: 0.5rem;
 
 .mdm-drawer {
     --drawer-width: #{$drawerWidth};
 
     .mdm-drawer-split & {
-        --drawer-width: #{$drawerWidthSplit};
+        --drawer-width: #{$drawerWidthInSplit};
     }
 
     --drawer-width-actual: calc(var(--drawer-width) + var(--safe-area-inset-left));
     --drawer-padding-horizontal: 0.8rem;
     --drawer-content-padding-left: 0.2rem;
-    --drawer-content-padding-right: 0.4rem;
+    --drawer-content-padding-right: var(--drawer-content-padding-left);
     --list-item-padding-horizontal: 1rem;
 }
 
@@ -30,59 +39,58 @@ $header-icon-weight-enhance-gap: 20;
 
 body:not(.mdm-drawer-split) .mdm-drawer {
     // 从文档流中移除
-    // 尺寸相对整个 document，适配 iOS 26 中 safari 对 viewport 的变化，避免被底部工具栏裁剪
+    // 尺寸相对整个 document，适配 iOS 26 中 safari 对 Viewport 的变化，避免被底部工具栏裁剪
     position: absolute;
     top: 0;
     left: 0;
 }
 
 .mdm-drawer {
+    box-sizing: content-box;
     width: var(--drawer-width-actual);
     z-index: var(--z-index-drawer);
 
-    // background-color: var(--md-custom-color-component-surface);
-    background-color: var(--md-custom-color-overall-background);
+    background-color: transparent;
+
+    padding-left: calc(var(--safe-area-inset-left) + $drawerGapWidthViewport);
 
     .mdm-drawer-split & {
-        background-color: var(--md-custom-color-component-surface);
-    }
-
-    .expressive & {
-        // background-color: var(--md-custom-color-component-surface);
-        background-color: var(--md-custom-color-overall-background);
-    }
-
-    .dark.expressive & {
-        // background-color: var(--md-custom-color-component-surface);
-        background-color: var(--md-custom-color-overall-background);
-    }
-
-    .mdm-drawer-split.expressive &,
-    .dark.mdm-drawer-split.expressive & {
-        background-color: var(--md-custom-color-component-surface);
-        // background-color: var(--md-custom-color-overall-background);
+        padding-left: calc(var(--safe-area-inset-left) + $drawerGapWidthViewportInSplit);
     }
 
     // 高度铺满 document，scaffold-left 的高度已经与 document 一致
     height: 100%;
-    // sticky 定位的锚点是拥有 overflow 的最近祖先元素
+    // sticky 定位的锚点是拥有 overflow 的最近祖先元素，没有则锚定浏览器 viewport
     overflow: unset;
 
+    // 相对视口粘滞
     .mdm-drawer__wrapper {
         box-sizing: border-box;
         position: sticky;
-        top: 0;
         overflow-x: clip;
         overflow-y: scroll;
-        width: 100%;
-        // 高度铺满 viewport
-        height: 100dvh;
         scroll-behavior: smooth;
-        // 边到边模式下为 insets 预留 padding，内容避开系统状态栏、导航栏，避免被遮挡
-        padding-top: var(--safe-area-inset-top);
-        padding-bottom: var(--safe-area-inset-bottom);
-        padding-left: calc(var(--safe-area-inset-left) + var(--drawer-padding-horizontal));
+        // 注意边到边模式下为 insets 预留 padding，内容避开系统状态栏、导航栏，避免被遮挡
+        padding-top: 0.4rem;
+        padding-bottom: 1rem;
+        padding-left: var(--drawer-padding-horizontal);
         padding-right: var(--drawer-padding-horizontal);
+
+        top: calc(var(--safe-area-inset-top) + $drawerGapWidthViewport);
+        background-color: var(--md-custom-color-component-surface);
+        height: calc(100dvh - $drawerGapWidthViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
+        border-radius: var(--mdm-shape-small);
+
+        .mdm-drawer-split & {
+            top: calc(var(--safe-area-inset-top) + $drawerGapWidthViewportInSplit);
+            background-color: var(--md-custom-color-component-surface);
+            height: calc(100dvh - $drawerGapWidthViewportInSplit * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
+            border-radius: var(--mdm-shape-small);
+        }
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
 
         * {
             white-space: nowrap;
@@ -90,14 +98,36 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 
         .mdm-drawer__header {
             display: flex;
+            flex-direction: row;
             align-items: center;
-            padding: 0 0 0 calc(var(--drawer-content-padding-left) + var(--list-item-padding-horizontal) * 4 / 5);
+            justify-content: space-between;
+            padding: 0 0 0 $iconPaddingLeft;
             height: var(--topbar-height);
+            transition: padding var(--anim-duration-open) var(--anim-timing-function-open);
+
+            .mdm-drawer-split & {
+                padding-left: 0;
+                padding-right: 0.5rem;
+            }
+
+            .mdm-drawer-split.drawer-scroll-lock & {
+                padding-left: $iconPaddingLeft;
+                padding-right: 0;
+            }
 
             .mdm-drawer__header-text-container {
                 line-height: normal;
-                flex: 1;
-                margin-top: 0.3rem;
+                width: 8rem;
+                overflow-x: hidden;
+                transition: width var(--anim-duration-open) var(--anim-timing-function-open);
+
+                .mdm-drawer-split & {
+                    width: 0;
+                }
+
+                .mdm-drawer-split.drawer-scroll-lock & {
+                    width: 8rem;
+                }
 
                 .mdm-drawer__title {
                     font-weight: calc(var(--font-weight-normal) + #{$header-font-weight-enhance-gap});
@@ -128,32 +158,50 @@ body:not(.mdm-drawer-split) .mdm-drawer {
                 }
             }
 
-            button {
-                i {
-                    font-size: calc(var(--mdm-typography-body1-font-size) + 0.5rem);
-                    font-weight: base.$font-weight-normal-icons-noto-sans + $header-icon-weight-enhance-gap;
 
-                    .font-noto-serif-sc & {
-                        font-weight: base.$font-weight-normal-icons-noto-serif + $header-icon-weight-enhance-gap;
+
+            .mdm-drawer__header-icon-container {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                height: 100%;
+                width: fit-content;
+
+                button {
+                    i {
+                        font-size: calc(var(--mdm-typography-body1-font-size) + 0.5rem);
+                        font-weight: base.$font-weight-normal-icons-noto-sans + $header-icon-weight-enhance-gap;
+
+                        .font-noto-serif-sc & {
+                            font-weight: base.$font-weight-normal-icons-noto-serif + $header-icon-weight-enhance-gap;
+                        }
+                    }
+
+                    &:not(:last-child) {
+                        margin-right: -0.5rem;
+
+                        .mdm-drawer-split & {
+                            margin-right: 0rem;
+                            display: none;
+                        }
+                    }
+
+                    &:last-child {
+                        display: flex;
+
+                        .mdm-drawer-split & {}
                     }
                 }
-
-                &:not(:last-child) {
-                    margin-right: -0.5rem;
-
-                    // .mdm-drawer-split & {
-                    //     margin-right: 0rem;
-                    // }
-                }
-
-                &:last-child {
-                    display: flex;
-
-                    // .mdm-drawer-split & {
-                    //     display: none;
-                    // }
-                }
             }
+
+
+        }
+
+        .mdm-drawer__divider {
+            border-top: var(--md-sys-color-secondary) 1px solid;
+            width: 100%;
+            background-color: transparent;
+            display: none;
         }
 
         .mdm-drawer__content {
@@ -161,6 +209,33 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             flex-direction: column;
             height: fit-content;
             padding: 0 var(--drawer-content-padding-right) 0 var(--drawer-content-padding-left);
+
+            flex: 1;
+            min-height: 0;
+            overflow-y: scroll;
+        }
+
+        .mdm-drawer__footer {
+            display: none;
+            flex-direction: column;
+            align-items: start;
+            justify-content: center;
+
+            // display: flex;
+
+            // >*:last-child {
+            //     display: none;
+            // }
+
+            // .mdm-drawer-split &>*:last-child {
+            //     display: inline-flex;
+            // }
+
+            .mdm-drawer-split & {
+                display: flex;
+            }
+
+            padding-left: $iconPaddingLeftInSplit;
         }
     }
 }
@@ -197,7 +272,7 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         &.mdm-drawer-list-item-selected {
             background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 5%, transparent);
             color: var(--md-sys-color-on-surface);
-            
+
             .dark & {
                 background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent);
                 color: var(--md-sys-color-on-surface);
@@ -243,9 +318,13 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             }
 
             .mdm-list-item__primary-text {
-                margin-left: 1.6rem;
+                margin-left: $drawerListItemTextMarginLeft;
                 flex: 1;
                 font-size: calc(var(--mdm-typography-body1-font-size) - 0.08rem);
+
+                .mdm-drawer-split & {
+                    margin-left: $drawerListItemTextMarginLeftSplit;
+                }
             }
         }
 
@@ -271,16 +350,18 @@ body:not(.mdm-drawer-split) .mdm-drawer {
         --anim-timing-function-close: ease-out;
     }
 
-    transform: translateX(calc(0rem - var(--drawer-width-actual)));
-    width: var(--drawer-width-actual);
-
-    .mdm-drawer-split & {
-        width: 0rem;
-    }
-
     will-change: width,
     transform;
+
+    transform: translateX(calc(0rem - var(--drawer-width-actual)));
+    width: var(--drawer-width-actual);
     display: none;
+
+    .mdm-drawer-split & {
+        transform: translateX(0);
+        width: $drawerWidthInSplitInit;
+        display: block;
+    }
 
     // 启动时，先加 opening，再加 open，动画结束后删除 opening
     &.drawer-slide--opening {
@@ -303,12 +384,13 @@ body:not(.mdm-drawer-split) .mdm-drawer {
             transform var(--anim-duration-close) var(--anim-timing-function-close);
         transform: translateX(calc(0rem - var(--drawer-width-actual)));
         width: var(--drawer-width-actual);
+        display: block;
 
         .mdm-drawer-split & {
-            width: 0rem;
+            transform: translateX(0);
+            width: $drawerWidthInSplitInit;
         }
 
-        display: block;
     }
 }
 
@@ -347,56 +429,144 @@ body:not(.mdm-drawer-split) .mdm-drawer {
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
     .mdm-drawer {
+        .mdm-drawer-split & {
+            --drawer-width: #{$drawerWidth};
+            padding-top: $drawerGapWidthViewport;
+            padding-left: calc(var(--safe-area-inset-left) + $drawerGapWidthViewport);
+        }
 
         position: absolute;
         top: 0;
         left: 0;
 
-        .mdm-drawer__wrapper .mdm-drawer__header {
-            .mdm-drawer__header-text-container {
-                margin-top: 0.2rem;
+        .mdm-drawer__wrapper {
+            .mdm-drawer-split & {
+                top: calc(var(--safe-area-inset-top) + $drawerGapWidthViewport);
+                height: calc(100dvh - $drawerGapWidthViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
             }
 
-            // .mdm-drawer-split & {
-            //     button {
-            //         &:not(:last-child) {
-            //             margin-right: -0.5rem;
-            //         }
+            .mdm-drawer__header {
+                .mdm-drawer-split & {
+                    padding-left: $iconPaddingLeft;
+                    padding-right: 0;
+                }
 
-            //         &:last-child {
-            //             display: flex;
-            //         }
-            //     }
-            // }
+                .mdm-drawer-split.drawer-scroll-lock & {
+                    padding-left: $iconPaddingLeft;
+                    padding-right: 0;
+                }
+
+                .mdm-drawer__header-text-container {
+                    .mdm-drawer-split & {
+                        width: 8rem;
+                    }
+
+                    .mdm-drawer-split.drawer-scroll-lock & {
+                        width: 8rem;
+                    }
+                }
+
+                .mdm-drawer__header-icon-container {
+                    button {
+                        &:not(:last-child) {
+
+                            .mdm-drawer-split & {
+                                margin-right: -0.5rem;
+                                display: flex;
+                            }
+                        }
+
+                        &:last-child {}
+                    }
+                }
+
+            }
+
+            .mdm-drawer__footer {
+                display: none;
+
+                .mdm-drawer-split & {
+                    display: none;
+                }
+
+
+                // >*:last-child {
+                //     display: none;
+                // }
+
+                // .mdm-drawer-split &>*:last-child {
+                //     display: none;
+                // }
+            }
         }
     }
 
-    .expressive.mdm-drawer-split .mdm-drawer {
-        background-color: var(--md-custom-color-overall-background);
-    }
-
-    .mdm-drawer-split {
-        .mdm-drawer {
-            --drawer-width: #{$drawerWidth};
-        }
-
-        .mdm-drawer+.mdm-scrim {
+    .mdm-drawer+.mdm-scrim {
+        .mdm-drawer-split & {
             width: 100%;
             height: 100%;
         }
+    }
 
-        .drawer-slide {
+    .mdm-list.mdm-drawer-list {
+        .mdm-list-item.mdm-drawer-list-item {
+            &>div {
+                .mdm-list-item__primary-text {
+                    .mdm-drawer-split & {
+                        margin-left: $drawerListItemTextMarginLeft;
+                    }
+                }
+            }
+        }
+    }
+
+
+    .drawer-slide {
+
+        transform: translateX(calc(0rem - var(--drawer-width-actual)));
+        width: var(--drawer-width-actual);
+        display: none;
+
+        .mdm-drawer-split & {
             --anim-timing-function-open: #{anim.$anim-in};
             --anim-timing-function-close: #{anim.$anim-out};
-            width: var(--drawer-width-actual);
 
-            &.drawer-slide--open.drawer-slide--closing,
-            &.drawer-slide--closing {
+            transform: translateX(calc(0rem - var(--drawer-width-actual)));
+            width: var(--drawer-width-actual);
+            display: none;
+        }
+
+        &.drawer-slide--opening {
+            .mdm-drawer-split & {
+                display: block;
+            }
+
+        }
+
+        &.drawer-slide--opening.drawer-slide--open,
+        &.drawer-slide--open {
+            transform: translateX(0);
+            width: var(--drawer-width-actual);
+            display: block;
+        }
+
+        &.drawer-slide--open.drawer-slide--closing,
+        &.drawer-slide--closing {
+            transform: translateX(calc(0rem - var(--drawer-width-actual)));
+            width: var(--drawer-width-actual);
+            display: block;
+
+            .mdm-drawer-split & {
+                transform: translateX(calc(0rem - var(--drawer-width-actual)));
                 width: var(--drawer-width-actual);
             }
         }
 
-        &.drawer-scroll-lock:not(.mdm-dialog-scroll-lock) {
+
+    }
+
+    .drawer-scroll-lock {
+        &.mdm-drawer-split:not(.mdm-dialog-scroll-lock) {
             overflow: hidden;
         }
     }
@@ -406,12 +576,6 @@ body:not(.mdm-drawer-split) .mdm-drawer {
     .mdm-drawer {
         --drawer-padding-horizontal: 0.6rem;
         --list-item-padding-horizontal: 1rem;
-
-        .mdm-drawer__wrapper .mdm-drawer__header {
-            .mdm-drawer__header-text-container {
-                margin-top: 0.15rem;
-            }
-        }
     }
 
     .mdm-list.mdm-drawer-list {

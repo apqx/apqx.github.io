@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef } from "react"
-import { IconButton } from "./Button"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { IconButton, ToggleIconButton } from "./Button"
 import "./Drawer.scss"
 import { Scrim, type ScrimController } from "./Scrim"
 import type { IAnimationController } from "../animation/IAnimationController"
@@ -17,8 +17,10 @@ import { consoleInfo } from "../../util/log"
 import { getScreenType, Screen } from "../base/Screen"
 import { getEventEmitter, type Events } from "../base/EventBus"
 import { getLocalRepository } from "../../repository/LocalDb"
+import { isDarkThemeFromDocument, isDarkThemeFromSysAndUserSettings, toggleTheme } from "../theme"
 
 export interface DrawerProps {
+    open: boolean
     drawerControllerRef: React.RefObject<DrawerController | null>
     toggleListener?: (open: boolean) => void
 }
@@ -41,6 +43,8 @@ export function Drawer(props: DrawerProps) {
     // const delayTask = useRef<DelayToNextFrame>(new DelayToNextFrame())
     const delayTaskRef = useRef<DelayToTimeGap>(new DelayToTimeGap(50))
     const toggleListenerRef = useRef<(open: boolean) => void>(props.toggleListener)
+
+    const [darkThemeOn, setDarkThemeOn] = useState<boolean>(isDarkThemeFromDocument())
 
     useEffect(() => {
         toggleListenerRef.current = props.toggleListener
@@ -75,7 +79,7 @@ export function Drawer(props: DrawerProps) {
     useEffect(() => {
         animationControllerRef.current = new AnimationController(containerRef.current, "drawer-slide")
         // 挂载时打开 drawer，之后由外部通过 controller 控制
-        toggleOpen(true)
+        toggleOpen(props.open)
         const onDoubleClickListener = (_event: any) => {
             showInfoDialogAsync(() => {
                 toggleByInternalClick(false)
@@ -83,12 +87,19 @@ export function Drawer(props: DrawerProps) {
         }
         headerRef.current?.addEventListener("dblclick", onDoubleClickListener)
 
+        const themeChangeHandler = (_data: Events["themeChanged"]) => {
+            const isThemeDark = isDarkThemeFromSysAndUserSettings()
+            setDarkThemeOn(isThemeDark)
+        }
+        getEventEmitter().on("themeChanged", themeChangeHandler)
+
         return () => {
             delayTaskRef.current.cancelPendingAction()
             animationControllerRef.current?.destroy()
             headerRef.current?.removeEventListener("dblclick", onDoubleClickListener)
+            getEventEmitter().off("themeChanged", themeChangeHandler)
         }
-    }, [toggleOpen, toggleByInternalClick])
+    }, [props.open, toggleOpen, toggleByInternalClick])
 
     useEffect(() => {
         props.drawerControllerRef.current = {
@@ -201,7 +212,7 @@ export function Drawer(props: DrawerProps) {
 
     const onClickNavigationIcon = useCallback(() => {
         delayTaskRef.current.delay(() => {
-            toggleOpen(false)
+            toggleOpen(!(animationControllerRef.current?.isOpened() ?? false))
         })
     }, [toggleOpen])
 
@@ -213,6 +224,10 @@ export function Drawer(props: DrawerProps) {
         return classes.join(" ")
     }, [])
 
+    const onClickTheme = useCallback(() => {
+        toggleTheme()
+    }, [])
+
     return (
         <>
             <aside ref={containerRef} className={drawerClasses}>
@@ -222,12 +237,18 @@ export function Drawer(props: DrawerProps) {
                             <span className="mdm-drawer__title">立泉的写字板</span>
                             <span className="mdm-drawer__subtitle">https://mudan.me</span>
                         </div>
-
-                        <IconButton icon="qr_code" onClick={onCLickQrCodeIcon} />
-                        <IconButton icon="side_navigation" onClick={onClickNavigationIcon} />
+                        <div className="mdm-drawer__header-icon-container">
+                            <IconButton icon="qr_code" onClick={onCLickQrCodeIcon} />
+                            <IconButton icon="side_navigation" onClick={onClickNavigationIcon} />
+                        </div>
                     </div>
+                    <hr className="mdm-drawer__divider" />
                     <div className="mdm-drawer__content">
                         <DrawerList items={sectionList} />
+                    </div>
+                    <div className="mdm-drawer__footer">
+                        <IconButton icon="qr_code" onClick={onCLickQrCodeIcon} />
+                        <ToggleIconButton iconOff="dark_mode" iconOn="light_mode" on={darkThemeOn} onClick={onClickTheme} classes={["mdm-topbar-icon"]} />
                     </div>
                 </div>
             </aside>
@@ -312,8 +333,31 @@ export function removeDrawerToggleListener(listener: DrawerToggleListener) {
 }
 
 
-export function toggleDrawer() {
+export function toggleDrawer(open?: boolean) {
     // 如果此时 html 还未加载完成，确实可能出现为 null 的情况
+    if (document.readyState === "loading") return
+    if (drawerControllerRef == null || drawerControllerRef.current == null) {
+        initDrawerComponent(true)
+        return
+    }
+    let targetOpen = open
+    if (open == null) {
+        targetOpen = !drawerControllerRef.current.opened()
+    }
+    if (targetOpen) {
+        drawerControllerRef.current.open()
+    } else {
+        drawerControllerRef.current.close()
+    }
+}
+
+function checkDrawerSplit(): boolean {
+    const localOn = getLocalRepository().getDrawerSplitOnLargeScreen()
+    toggleElementClass(document.body, "mdm-drawer-split", localOn)
+    return localOn
+}
+
+function initDrawerComponent(open: boolean) {
     if (document.readyState === "loading") return
     if (drawerContainerE == null) {
         drawerContainerE = document.querySelector("#drawer_container")
@@ -322,30 +366,18 @@ export function toggleDrawer() {
     if (drawerControllerRef == null) {
         drawerControllerRef = { current: null } as DrawerControllerRef
         const root = createRoot(drawerContainerE!)
-        root.render(<Drawer drawerControllerRef={drawerControllerRef} toggleListener={(open) => {
+        root.render(<Drawer open={open} drawerControllerRef={drawerControllerRef} toggleListener={(open) => {
             toggleListeners.forEach(listener => {
                 listener.toggle(open)
             })
         }} />)
-    } else {
-        if (drawerControllerRef.current?.opened()) {
-            drawerControllerRef.current.close()
-        } else {
-            drawerControllerRef.current?.open()
-        }
-    }
-}
-
-function checkDrawerSplit() {
-    const localOn = getLocalRepository().getDrawerSplitOnLargeScreen()
-    toggleElementClass(document.body, "mdm-drawer-split", localOn)
-    if (localOn && getScreenType() == Screen.Large && getLocalRepository().getDrawerOpened()) {
-        toggleDrawer()
     }
 }
 
 export function initDrawer() {
-    checkDrawerSplit()
+    const localDrawerSplitOn = checkDrawerSplit()
+    const open = localDrawerSplitOn && getScreenType() == Screen.Large && getLocalRepository().getDrawerOpened()
+    initDrawerComponent(open)
     const drawerSplitOnLargeScreenHandler = (_data: Events["applyDrawerSplitOnLargeScreenChange"]) => {
         checkDrawerSplit()
     }
