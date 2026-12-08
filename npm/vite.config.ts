@@ -16,9 +16,10 @@ export default defineConfig({
 	// 设置为相对于当前路径可以保证拆出的包托管到其它位置也能找到所需资源
 	base: './',
 	build: {
+		manifest: true,
 		// 输出的目标版本，默认是兼容当前大部分浏览器的 es2015
 		// target: 'esnext', 
-		outDir: 'dist',
+		outDir: '../assets/frontend',
 		emptyOutDir: true,
 		cssCodeSplit: true,
 		rollupOptions: {
@@ -47,4 +48,8 @@ export default defineConfig({
 		}
 	},
 	plugins: [react()],
+	server: {
+		cors: true, // 允许来自 Jekyll 端口的跨域模块请求
+		origin: 'http://localhost:5173', // 确保 CSS/TS 中引用的静态资源指向 Vite 服务
+	},
 })

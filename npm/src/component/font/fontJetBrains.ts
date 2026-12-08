@@ -1,1 +1,1 @@
-import "./fontJetbrains.scss"
+import "./fontJetBrains.scss"

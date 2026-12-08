@@ -2,36 +2,44 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "jekyll: serve in development",
+            "label": "jekyll: serve in development assets local",
             "type": "shell",
             "command": "bundle exec jekyll serve -l -o --trace --draft",
             "group": "test",
             "problemMatcher": []
         },
         {
-            "label": "jekyll: serve in production",
+            "label": "jekyll: serve in development assets vite",
             "type": "shell",
-            "command": "JEKYLL_ENV=production bundle exec jekyll serve -l -o --trace --draft",
-            "windows": {
-                "command": "set JEKYLL_ENV=production && bundle exec jekyll serve -l -o --trace --draft"
-            },
+            "command": "bundle exec jekyll serve --config _config.yml,_configAssetsVite.yml -l -o --trace --draft",
             "group": "test",
             "problemMatcher": []
         },
         {
-            "label": "jekyll: build in development",
+            "label": "jekyll: serve in development assets remote",
             "type": "shell",
-            "command": "bundle exec jekyll build --trace --draft",
+            "command": "bundle exec jekyll serve --config _config.yml,_configAssetsRemote.yml -l -o --trace --draft",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "jekyll: serve in production assets local",
+            "type": "shell",
+            "command": "JEKYLL_ENV=production bundle exec jekyll serve -l -o --trace --draft",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "jekyll: build in production assets local",
+            "type": "shell",
+            "command": "JEKYLL_ENV=production bundle exec jekyll build --config _config.yml --trace --draft",
             "group": "build",
             "problemMatcher": []
         },
         {
-            "label": "jekyll: build in production",
+            "label": "jekyll: build in production assets remote",
             "type": "shell",
-            "command": "JEKYLL_ENV=production bundle exec jekyll build --trace",
-            "windows": {
-                "command": "set JEKYLL_ENV=production && bundle exec jekyll build --trace"
-            },
+            "command": "JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_configAssetsRemote.yml --trace",
             "group": "build",
             "problemMatcher": []
         },

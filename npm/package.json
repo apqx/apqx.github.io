@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev:serve": "vite",
     "build": "npm run lint && tsc -b && vite build",
     "build:watch": "tsc -b --watch & vite build --watch --mode development --sourcemap",
     "lint": "biome lint .",

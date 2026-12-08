@@ -157,10 +157,11 @@ export function getChromeVersionFromUA(): string | null {
 
 let debugMode: boolean | undefined
 let writingMode: boolean | undefined
+let assetsPathPrefix: string | undefined
 
 export function isDebug(): boolean {
     if (debugMode != undefined) return debugMode
-    // 读取head里的debug标志
+    // 读取 head 里的 debug 标志
     const debugStr: string = document.querySelector("meta[name=debug]")!!.getAttribute("content")!!
     debugMode = JSON.parse(debugStr) as boolean
     return debugMode
@@ -168,18 +169,22 @@ export function isDebug(): boolean {
 
 export function isWriting(): boolean {
     if (writingMode != undefined) return writingMode
-    // 读取head里的writing标志
+    // 读取 head 里的 writing 标志
     const writingStr: string = document.querySelector("meta[name=writing]")!!.getAttribute("content")!!
     writingMode = JSON.parse(writingStr) as boolean
     return writingMode
 }
 
-export function getHostWithHttp(): string {
-    if (isDebug()) {
-        return "http://localhost:4000"
-    } else {
-        return "https://mudan.me"
+// 
+export function getAssetsHost(): string {
+    if (!emptyString(assetsPathPrefix)) return assetsPathPrefix!!
+    // 读取 head 里的 assetsPathPrefix 标志
+    assetsPathPrefix = document.querySelector("meta[name=assetsPathPrefix]")!!.getAttribute("content")!!
+    if (!assetsPathPrefix.startsWith("http")) {
+        // URL 后缀不加 /，前缀加 /
+        assetsPathPrefix = window.location.origin + assetsPathPrefix
     }
+    return assetsPathPrefix
 }
 
 export function getElementComputeSize(e: HTMLElement, property: string): number {
@@ -381,7 +386,7 @@ export function convertPinedToFeatured(pinnedListSize: number, posts: Array<Post
     return posts
 }
 
-export function emptyString(str?: string) {
+export function emptyString(str?: string): boolean {
     if (str == null) return true
     return str.length == 0
 }

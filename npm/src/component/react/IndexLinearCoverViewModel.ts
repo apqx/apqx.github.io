@@ -1,5 +1,5 @@
 import type { ApiCover } from "../../repository/bean/service/ApiCover"
-import { getServiceInstance, SERVICE_DEBUG_MODE_AUTO } from "../../repository/Service"
+import { getServiceInstance } from "../../repository/Service"
 import { consoleInfo, consoleInfoObj } from "../../util/log"
 import { BaseExternalStore } from "../base/paginate/BaseExternalStore"
 import { LOADING_HINT_ERROR } from "./LoadingHint"
@@ -38,7 +38,7 @@ export class IndexLinearCoverViewModel extends BaseExternalStore {
             }
             this.emitChange()
 
-            const serviceConfig = { debugMode: SERVICE_DEBUG_MODE_AUTO, abortSignal: this.abortController.signal }
+            const serviceConfig = { abortSignal: this.abortController.signal }
             const response = await getServiceInstance().getCoverByCategory(serviceConfig, this.category)
             if (response.status != 200) {
                 throw new Error("Something went wrong on api server!")

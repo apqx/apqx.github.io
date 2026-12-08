@@ -1,7 +1,7 @@
 import type { ApiPagefindFilter } from "../../repository/bean/pagefind/ApiPagefindFilter"
 import type { ApiLensFilterTemplate } from "../../repository/bean/service/ApiLensFilterTemplate"
 import { PagefindFactory } from "../../repository/Pagefind"
-import { getServiceInstance, SERVICE_DEBUG_MODE_AUTO } from "../../repository/Service"
+import { getServiceInstance } from "../../repository/Service"
 import { consoleInfoObj, consoleErrorObj, consoleInfo } from "../../util/log"
 import { sleepUntilMinimalTime } from "../../util/tools"
 import { BaseExternalStore } from "../base/paginate/BaseExternalStore"
@@ -63,7 +63,7 @@ export class LensFilterDialogViewModel extends BaseExternalStore {
     }
 
     async loadTags(delay: boolean, startTime: number, signal: AbortSignal) {
-        const filterTemplate: ApiLensFilterTemplate = await getServiceInstance().getLensSearchFilters({ debugMode: SERVICE_DEBUG_MODE_AUTO, abortSignal: signal })
+        const filterTemplate: ApiLensFilterTemplate = await getServiceInstance().getLensSearchFilters({ abortSignal: signal })
             .then(response => {
                 if (response.status === 200) {
                     return response.json()

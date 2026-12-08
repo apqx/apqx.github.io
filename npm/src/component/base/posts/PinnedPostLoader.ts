@@ -1,10 +1,10 @@
 import type { ApiPinnedPosts } from "../../../repository/bean/service/ApiPinnedPosts";
-import { getServiceInstance, SERVICE_DEBUG_MODE_AUTO } from "../../../repository/Service";
+import { getServiceInstance } from "../../../repository/Service";
 
 export class PinnedPostLoader<H> {
 
     async load(category: string, abortSignal?: AbortSignal): Promise<H[]> {
-        const serviceConfig = { debugMode: SERVICE_DEBUG_MODE_AUTO, abortSignal: abortSignal }
+        const serviceConfig = { abortSignal: abortSignal }
         const response = await getServiceInstance().getPinnedPostsByCategory(serviceConfig, category)
         abortSignal?.throwIfAborted()
         if (response.status != 200) {

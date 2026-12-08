@@ -13,9 +13,7 @@ url: "https://mudan.me" # the base hostname & protocol for your site
 baseurl: "" # the subpath of your site, e.g. /blog
 github_username:  apqx
 
-exclude: [.idea/, npm/node_modules/, npm/src/,
-  npm/package-lock.json, npm/package.json, npm/README.md, npm/webpack.config.js,
-  npm/babel.config.json, docs/, README.md, README_CN.md]
+exclude: [.idea/, npm/, docs/, README.md, README_CN.md]
 
 # _post 目录下 markdown 转换后的 url 结构
 permalink: /post/:categories/:year/:month/:day/:title:output_ext
@@ -69,7 +67,7 @@ autopages:
     enabled: true
     layouts:
       - posts-paginate-json.html
-    permalink: "/api/paginate/categories/:cat"
+    permalink: "/assets/api/paginate/categories/:cat"
     slugify:
       mode: "default"
       case: false
@@ -77,10 +75,12 @@ autopages:
     enabled: true
     layouts:
       - posts-paginate-json.html
-    permalink: "/api/paginate/tags/:tag"
+    permalink: "/assets/api/paginate/tags/:tag"
     slugify:
       mode: "default"
       case: false
 
 # 允许内网设备通过 ip 访问，设置为 localhost 无效🙄
 host: 0.0.0.0
+
+assetsMode: "local"

@@ -1,7 +1,7 @@
 import { consoleInfo, consoleError } from "../../util/log"
 import { runAfterMinimalTime } from "../../util/tools"
 import type { ApiUrlMap } from "../../repository/bean/service/ApiUrlMap"
-import { getServiceInstance, SERVICE_DEBUG_MODE_AUTO } from "../../repository/Service"
+import { getServiceInstance } from "../../repository/Service"
 import { BaseExternalStore } from "../base/paginate/BaseExternalStore"
 
 interface State {
@@ -28,7 +28,7 @@ export class ShortLinkJumpDialogViewModel extends BaseExternalStore {
      */
     findPage(pid: string) {
         const startTimeMs = Date.now()
-        getServiceInstance().getUrlMap({ debugMode: SERVICE_DEBUG_MODE_AUTO })
+        getServiceInstance().getUrlMap({ })
             .then(response => {
                 if (response.status === 200) {
                     return response.json()

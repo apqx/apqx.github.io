@@ -1,6 +1,6 @@
 import { isPinnedAvailable } from "../../../base/constant";
 import type { ApiPaginatePage } from "../../../repository/bean/service/ApiPaginatePage";
-import { getServiceInstance, SERVICE_DEBUG_MODE_AUTO, SERVICE_DEBUG_MODE_OFF } from "../../../repository/Service";
+import { getServiceInstance } from "../../../repository/Service";
 import { consoleInfo, consoleInfoObj } from "../../../util/log";
 import { sleepUntilMinimalTime } from "../../../util/tools";
 import type { IHttpPaginator } from "./interface/IHttpPaginator";
@@ -73,11 +73,7 @@ export abstract class BaseHttpPaginator<H, T> implements IHttpPaginator<H, T> {
     * 使用页码或直接 URL 获取分页数据
     */
     getRequest(abortSignal?: AbortSignal, page?: number, url?: string): Promise<Response> {
-        let serviceConfig = { debugMode: SERVICE_DEBUG_MODE_AUTO, abortSignal: abortSignal }
-        // share 资源是由另一个工程输出到云端，本地没有，所以对它不能用调试链接
-        if (this.options.category == "share") {
-            serviceConfig = { debugMode: SERVICE_DEBUG_MODE_OFF, abortSignal: abortSignal }
-        }
+        const serviceConfig = { abortSignal: abortSignal }
         // 使用给定的 URL，如果没有则根据 tag 或 category 分页加载
         if (url == null || url.length == 0) {
             if (this.options.tag.length > 0) {

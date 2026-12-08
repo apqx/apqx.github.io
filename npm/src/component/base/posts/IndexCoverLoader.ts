@@ -1,10 +1,10 @@
 import type { ApiCover } from "../../../repository/bean/service/ApiCover";
-import { getServiceInstance, SERVICE_DEBUG_MODE_AUTO } from "../../../repository/Service";
+import { getServiceInstance } from "../../../repository/Service";
 
 export class IndexCoverLoader {
 
     async load(category: string, abortSignal?: AbortSignal): Promise<ApiCover> {
-        const serviceConfig = { debugMode: SERVICE_DEBUG_MODE_AUTO, abortSignal: abortSignal }
+        const serviceConfig = { abortSignal: abortSignal }
         const response = await getServiceInstance().getCoverByCategory(serviceConfig, category)
         abortSignal?.throwIfAborted()
         if (response.status != 200) {

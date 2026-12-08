@@ -4,10 +4,11 @@
 {% endif -%}
 {% assign writing = true -%}
 {% assign version = "2.0.0" -%}
-{% if debug == true -%}
-{% assign resUrlPrefix = "/npm/dist/" -%}
-{% assign pagefindUrlPrefix = "/npm/" -%}
-{% else -%}
-{% assign resUrlPrefix = "https://apqx-host.oss-cn-hangzhou.aliyuncs.com/blog/assets/" -%}
-{% assign pagefindUrlPrefix = "https://apqx-host.oss-cn-hangzhou.aliyuncs.com/blog/" -%}
+{% comment %} 根据环境配置确定 assets 目录前缀，内部包括 api、vite 构建产物、pagefind 索引文件 {% endcomment -%}
+{% if site.assetsMode == "vite" -%}
+{% assign assetsPathPrefix = "" -%}
+{% elsif site.assetsMode == "local" -%}
+{% assign assetsPathPrefix = "" -%}
+{% elsif site.assetsMode == "remote" -%}
+{% assign assetsPathPrefix = "https://apqx-host.oss-cn-hangzhou.aliyuncs.com/blog" -%}
 {% endif -%}

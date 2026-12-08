@@ -1,5 +1,5 @@
 import { consoleInfo } from "../util/log";
-import { isDebug } from "../util/tools";
+import { getAssetsHost } from "../util/tools";
 
 let service: Service | null = null;
 
@@ -8,13 +8,12 @@ export const SERVICE_DEBUG_MODE_AUTO = 0
 export const SERVICE_DEBUG_MODE_ON = 1
 export const SERVICE_DEBUG_MODE_OFF = 2
 
-export const SERVICE_BASE_URL = "https://apqx-host.oss-cn-hangzhou.aliyuncs.com/blog";
+// 分享数据由另一个私有工程生成，只保存在 OSS 中
+const BASE_URL_OSS = "https://apqx-host.oss-cn-hangzhou.aliyuncs.com/blog/assets/api"
 
 export interface ServiceConfig {
-    debugMode: number,
     abortSignal?: AbortSignal
 }
-
 
 class Service {
     /**
@@ -24,7 +23,7 @@ class Service {
      * @returns Response 成功 body 的数据类型是 ApiPost 对应的 JSON
      */
     getPostsByTag(config: ServiceConfig, tag: string, page: number): Promise<Response> {
-        const url = getBaseUrl(config) + "/api/paginate/tags/" + getFormattedUrlFragment(tag) + "/page-" + page + ".json"
+        const url = getBaseUrl() + "/paginate/tags/" + getFormattedUrlFragment(tag) + "/page-" + page + ".json"
         const request = new Request(url, {
             method: "GET"
         })
@@ -39,7 +38,11 @@ class Service {
     * @returns Response 成功 body 的数据类型是 ApiPost 对应的 JSON
     */
     getPostsByCategory(config: ServiceConfig, category: string, page: number): Promise<Response> {
-        const url = getBaseUrl(config) + "/api/paginate/categories/" + getFormattedUrlFragment(category) + "/page-" + page + ".json"
+        let baseUrl = getBaseUrl()
+        if (category == "share") {
+            baseUrl = BASE_URL_OSS
+        }
+        const url = baseUrl + "/paginate/categories/" + getFormattedUrlFragment(category) + "/page-" + page + ".json"
         const request = new Request(url, {
             method: "GET",
         })
@@ -52,7 +55,7 @@ class Service {
     * @returns Response 成功 body 的数据类型是 ApiPost 对应的 JSON
     */
     getPostsByUrl(config: ServiceConfig, url: string): Promise<Response> {
-        url = url.startsWith("http") ? url : getBaseUrl(config) + url
+        url = url.startsWith("http") ? url : getAssetsHost() + url
         const request = new Request(url, {
             method: "GET",
         })
@@ -66,7 +69,7 @@ class Service {
     * @returns Response 成功 body 的数据类型是 ApiPost 对应的 JSON
     */
     getPinnedPostsByCategory(config: ServiceConfig, category: string): Promise<Response> {
-        const url = getBaseUrl(config) + "/api/pinned/" + category + ".json"
+        const url = getBaseUrl() + "/pinned/" + category + ".json"
         const request = new Request(url, {
             method: "GET",
         })
@@ -80,7 +83,7 @@ class Service {
     * @returns Response 成功 body 的数据类型是 ApiCover 对应的 JSON
     */
     getCoverByCategory(config: ServiceConfig, category: string): Promise<Response> {
-        const url = getBaseUrl(config) + "/api/cover/" + category + ".json"
+        const url = getBaseUrl() + "/cover/" + category + ".json"
         const request = new Request(url, {
             method: "GET",
         })
@@ -93,7 +96,7 @@ class Service {
      * @returns Response 成功 body 的数据类型是 ApiUrlMap 对应的 JSON
      */
     getUrlMap(config: ServiceConfig): Promise<Response> {
-        const url = getBaseUrl(config) + "/api/url-map.json"
+        const url = getBaseUrl() + "/url-map.json"
         const request = new Request(url, {
             method: "GET"
         })
@@ -106,7 +109,7 @@ class Service {
      * @returns Response 成功 body 的数据类型是 ApiLensFilterTemplate 对应的 JSON
      */
     getLensSearchFilters(config: ServiceConfig): Promise<Response> {
-        const url = getBaseUrl(config) + "/api/lens-search-filter.json"
+        const url = getBaseUrl() + "/lens-search-filter.json"
         const request = new Request(url, {
             method: "GET"
         })
@@ -115,11 +118,8 @@ class Service {
     }
 }
 
-function getBaseUrl(config: ServiceConfig): string {
-    let baseUrl = SERVICE_BASE_URL
-    if (config.debugMode == SERVICE_DEBUG_MODE_ON || (config.debugMode == SERVICE_DEBUG_MODE_AUTO && isDebug())) {
-        baseUrl = window.location.origin
-    }
+function getBaseUrl(): string {
+    const baseUrl = getAssetsHost() + "/assets/api"
     return baseUrl
 }
 

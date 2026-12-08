@@ -4,7 +4,7 @@
 @use "../ripple.scss" as ripple;
 
 $drawerWidth: 17.5rem;
-$drawerWidthInSplitInit: 5.6rem;
+$drawerWidthInSplitInit: 5.4rem;
 $drawerWidthInSplit: 14rem;
 $drawerGapWidthViewport: 0.4rem;
 $drawerGapWidthViewportInSplit: 0.8rem;
@@ -13,7 +13,7 @@ $drawerListItemTextMarginLeft: 1.6rem;
 $drawerListItemTextMarginLeftSplit: 1.2rem;
 
 $iconPaddingLeft: calc(var(--drawer-content-padding-left) + var(--list-item-padding-horizontal) * 4 / 5);
-$iconPaddingLeftInSplit: 0.5rem;
+$iconPaddingLeftInSplit: 0.45rem;
 
 .mdm-drawer {
     --drawer-width: #{$drawerWidth};
@@ -107,7 +107,7 @@ body:not(.mdm-drawer--split) .mdm-drawer {
 
             .mdm-drawer--split & {
                 padding-left: 0;
-                padding-right: 0.5rem;
+                padding-right: 0.35rem;
             }
 
             .mdm-drawer--split.drawer-scroll-lock & {
@@ -346,8 +346,10 @@ body:not(.mdm-drawer--split) .mdm-drawer {
     --anim-timing-function-close: #{anim.$anim-out};
 
     .mdm-drawer--split & {
-        --anim-timing-function-open: ease-out;
-        --anim-timing-function-close: ease-out;
+        // --anim-timing-function-open: ease-out;
+        // --anim-timing-function-close: ease-out;
+        --anim-timing-function-open: #{anim.$anim-in};
+        --anim-timing-function-close: #{anim.$anim-in};
     }
 
     will-change: width,

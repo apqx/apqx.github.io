@@ -7,9 +7,11 @@
 name: Deploy Jekyll site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # Runs on pushes targeting branches main and dev
   push:
-    branches: ["main"]
+    branches:
+      - main
+      - dev
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -33,6 +35,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: "npm"
+          cache-dependency-path: "npm/package-lock.json"
+      - name: Install dependencies
+        working-directory: npm
+        run: npm ci
+      - name: Build with Vite
+        working-directory: npm
+        run: npm run build
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -44,9 +58,11 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        run: JEKYLL_ENV=production bundle exec jekyll build --config _config.yml,_configAssetsRemote.yml --trace --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Build Pagefind index
+        run: rm -rf _site/assets/pagefind && npx --yes pagefind --site _site --output-path _site/assets/pagefind
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5
@@ -58,6 +74,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    # Deploy is limited to main branch only
+    if: github.ref == 'refs/heads/main'
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
