@@ -4,10 +4,14 @@
 @use "../ripple.scss" as ripple;
 
 $drawerWidth: 17.5rem;
-$drawerDockedWidthCollapse: 5.4rem;
+$drawerDockedWidthCollapse: 4.82rem;
 $drawerDockedWidth: 14rem;
-$drawerGapWidthViewport: 0.4rem;
-$drawerDockedGapWidthViewport: 0.8rem;
+$drawerPaddingHorizontal: 0.8rem;
+$drawerDockedPaddingHorizontal: 0.5rem;
+$drawerGapHorizontalToViewport: 0.4rem;
+$drawerGapVerticalToViewport: 0.4rem;
+$drawerDockedGapHorizontalToViewport: 1rem;
+$drawerDockedGapVerticalToViewport: 1.8rem;
 
 $drawerListItemTextMarginLeft: 1.6rem;
 $drawerListItemTextMarginLeftSplit: 1.2rem;
@@ -19,26 +23,30 @@ body {
     --drawer-docked-width-actual: 0;
 
     &.mdm-drawer--docked {
-        --drawer-docked-width-actual: #{$drawerDockedWidthCollapse + $drawerDockedGapWidthViewport};
+        --drawer-docked-width-actual: #{$drawerDockedWidthCollapse + $drawerDockedGapHorizontalToViewport};
     }
 
     &.mdm-drawer--docked.drawer-scroll-lock {
-        --drawer-docked-width-actual: #{$drawerDockedWidth + $drawerDockedGapWidthViewport};
+        --drawer-docked-width-actual: #{$drawerDockedWidth + $drawerDockedGapHorizontalToViewport};
     }
 }
 
 .mdm-drawer {
     --drawer-width: #{$drawerWidth};
-
-    .mdm-drawer--docked & {
-        --drawer-width: #{$drawerDockedWidth};
-    }
-
     --drawer-width-actual: calc(var(--drawer-width) + var(--safe-area-inset-left));
-    --drawer-padding-horizontal: 0.8rem;
+    --drawer-padding-horizontal: #{$drawerPaddingHorizontal};
     --drawer-content-padding-left: 0.2rem;
     --drawer-content-padding-right: var(--drawer-content-padding-left);
     --list-item-padding-horizontal: 1rem;
+
+    .mdm-drawer--docked & {
+        --drawer-width: #{$drawerDockedWidth};
+        --drawer-padding-horizontal: #{$drawerDockedPaddingHorizontal};
+    }
+
+    .mdm-drawer--docked.drawer-scroll-lock & {
+        --drawer-padding-horizontal: #{$drawerPaddingHorizontal};
+    }
 }
 
 $header-font-weight-enhance-gap: 40;
@@ -65,10 +73,10 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
 
     background-color: transparent;
 
-    padding-left: calc(var(--safe-area-inset-left) + $drawerGapWidthViewport);
+    padding-left: calc(var(--safe-area-inset-left) + $drawerGapHorizontalToViewport);
 
     .mdm-drawer--docked & {
-        padding-left: calc(var(--safe-area-inset-left) + $drawerDockedGapWidthViewport);
+        padding-left: calc(var(--safe-area-inset-left) + $drawerDockedGapHorizontalToViewport);
     }
 
     // 高度铺满 document，scaffold-left 的高度已经与 document 一致
@@ -89,15 +97,17 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
         padding-left: var(--drawer-padding-horizontal);
         padding-right: var(--drawer-padding-horizontal);
 
-        top: calc(var(--safe-area-inset-top) + $drawerGapWidthViewport);
+        top: calc(var(--safe-area-inset-top) + $drawerGapVerticalToViewport);
         background-color: var(--md-custom-color-component-surface);
-        height: calc(100dvh - $drawerGapWidthViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
+        height: calc(100dvh - $drawerGapVerticalToViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
         border-radius: var(--mdm-shape-small);
 
+        transition: padding var(--anim-duration-open) var(--anim-timing-function-open);
+
         .mdm-drawer--docked & {
-            top: calc(var(--safe-area-inset-top) + $drawerDockedGapWidthViewport);
+            top: calc(var(--safe-area-inset-top) + $drawerDockedGapVerticalToViewport);
             background-color: var(--md-custom-color-component-surface);
-            height: calc(100dvh - $drawerDockedGapWidthViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
+            height: calc(100dvh - $drawerDockedGapVerticalToViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
             border-radius: var(--mdm-shape-small);
         }
 
@@ -132,14 +142,17 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
                 line-height: normal;
                 width: 8rem;
                 overflow-x: hidden;
-                transition: width var(--anim-duration-open) var(--anim-timing-function-open);
+                transition: width var(--anim-duration-open) var(--anim-timing-function-open),
+                opacity var(--anim-duration-open) var(--anim-timing-function-open);
 
                 .mdm-drawer--docked & {
                     width: 0;
+                    opacity: 0;
                 }
 
                 .mdm-drawer--docked.drawer-scroll-lock & {
                     width: 8rem;
+                    opacity: 100;
                 }
 
                 .mdm-drawer__title {
@@ -458,8 +471,9 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
     .mdm-drawer {
         .mdm-drawer--docked & {
             --drawer-width: #{$drawerWidth};
-            padding-top: $drawerGapWidthViewport;
-            padding-left: calc(var(--safe-area-inset-left) + $drawerGapWidthViewport);
+            --drawer-padding-horizontal: #{$drawerPaddingHorizontal};
+            padding-top: $drawerGapHorizontalToViewport;
+            padding-left: calc(var(--safe-area-inset-left) + $drawerGapHorizontalToViewport);
         }
 
         position: absolute;
@@ -468,8 +482,8 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
 
         .mdm-drawer__wrapper {
             .mdm-drawer--docked & {
-                top: calc(var(--safe-area-inset-top) + $drawerGapWidthViewport);
-                height: calc(100dvh - $drawerGapWidthViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
+                top: calc(var(--safe-area-inset-top) + $drawerGapHorizontalToViewport);
+                height: calc(100dvh - $drawerGapHorizontalToViewport * 2 - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
             }
 
             .mdm-drawer__header {

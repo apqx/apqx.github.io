@@ -256,7 +256,7 @@ audio {
 
 // 引用段落
 blockquote {
-    margin: 0.65rem 0;
+    margin: var(--mdm-typography-body1-p-margin-vertical) 0;
     padding: 0 1.3rem 0 1rem;
     border-left: 0.3rem solid color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
     border-radius: 0.2rem;
