@@ -70,7 +70,7 @@ export function Drawer(props: DrawerProps) {
 
     const toggleByInternalClick = useCallback((open: boolean) => {
         // 大屏下隐藏关闭按钮，drawer 内不存在能触发关闭的组件
-        if (getScreenType() == Screen.Large && document.body.classList.contains("mdm-drawer--split")) return
+        if (getScreenType() == Screen.Large && document.body.classList.contains("mdm-drawer--docked")) return
         delayTaskRef.current.delay(() => {
             toggleOpen(open)
         })
@@ -204,7 +204,7 @@ export function Drawer(props: DrawerProps) {
         toggleByInternalClick(false)
     }, [toggleByInternalClick])
 
-    const onCLickQrCodeIcon = useCallback(() => {
+    const onClickQrCodeIcon = useCallback(() => {
         showShareDialogAsync(() => {
             toggleByInternalClick(false)
         })
@@ -218,7 +218,7 @@ export function Drawer(props: DrawerProps) {
 
     const drawerClasses = useMemo(() => {
         const classes = ["mdm-drawer drawer-slide"]
-        if (getScreenType() == Screen.Large && document.body.classList.contains("mdm-drawer--split") && getLocalRepository().getDrawerOpened()) {
+        if (getScreenType() == Screen.Large && document.body.classList.contains("mdm-drawer--docked") && getLocalRepository().getDrawerOpened()) {
             classes.push("drawer-slide--open")
         }
         return classes.join(" ")
@@ -238,7 +238,7 @@ export function Drawer(props: DrawerProps) {
                             <span className="mdm-drawer__subtitle">https://mudan.me</span>
                         </div>
                         <div className="mdm-drawer__header-icon-container">
-                            <IconButton icon="qr_code" onClick={onCLickQrCodeIcon} />
+                            <IconButton icon="qr_code" onClick={onClickQrCodeIcon} />
                             <IconButton icon="side_navigation" onClick={onClickNavigationIcon} />
                         </div>
                     </div>
@@ -247,7 +247,7 @@ export function Drawer(props: DrawerProps) {
                         <DrawerList items={sectionList} />
                     </div>
                     <div className="mdm-drawer__footer">
-                        <IconButton icon="qr_code" onClick={onCLickQrCodeIcon} />
+                        <IconButton icon="qr_code" onClick={onClickQrCodeIcon} />
                         <ToggleIconButton iconOff="dark_mode" iconOn="light_mode" on={darkThemeOn} onClick={onClickTheme} classes={["mdm-topbar__icon"]} />
                     </div>
                 </div>
@@ -353,7 +353,7 @@ export function toggleDrawer(open?: boolean) {
 
 function checkDrawerSplit(): boolean {
     const localOn = getLocalRepository().getDrawerSplitOnLargeScreen()
-    toggleElementClass(document.body, "mdm-drawer--split", localOn)
+    toggleElementClass(document.body, "mdm-drawer--docked", localOn)
     return localOn
 }
 

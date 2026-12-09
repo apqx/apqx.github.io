@@ -38,6 +38,10 @@ function InfoDialog(props: BaseDialogOpenProps) {
 
     const setExpressiveScheme = useCallback((scheme: MaterialExpressiveScheme) => {
         getLocalRepository().saveThemeExpressiveScheme(scheme)
+        getEventEmitter().emit("applyNewTheme", {
+            theme: null,
+            showToast: false
+        })
     }, [])
 
     return (
@@ -89,6 +93,17 @@ function InfoDialog(props: BaseDialogOpenProps) {
                     {
                         title: "Font", description: document.location.origin + "/page/font.html",
                         link: "/page/font.html", newPage: false
+                    },
+                ]} />
+                <h2 className="as-p-head">Chrome dev</h2>
+                <List oneLine={false} items={[
+                    {
+                        title: "DevTools", description: "chrome://inspect/#devices",
+                        link: "chrome://inspect/#devices", newPage: false
+                    },
+                    {
+                        title: "NetInternals", description: "chrome://net-internals/#dns",
+                        link: "chrome://net-internals/#dns", newPage: false
                     },
                 ]} />
             </div>

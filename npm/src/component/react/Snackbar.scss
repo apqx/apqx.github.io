@@ -1,6 +1,7 @@
 @use "../../style/global" as base;
 @use "../typography.scss" as typography;
 @use "../text.scss" as text;
+@use "../animation/BaseAnimation.scss" as anim;
 @use "sass:map";
 
 $minHeight: 2.8rem;
@@ -29,7 +30,7 @@ $minHeight: 2.8rem;
         flex-direction: column;
         align-items: center;
 
-        
+
         .mdm-snackbar__surface {
             width: fit-content;
             // 位置与 fab 中心对齐
@@ -39,6 +40,10 @@ $minHeight: 2.8rem;
             align-items: center;
             justify-content: center;
             padding: 0rem 1rem;
+
+            transition: transform var(--common-animation-duration) anim.$anim-in;
+            // 大屏时 drawer 占据左侧水平空间，移动 snackbar 使其于右侧内容区居中
+            transform: translateX(calc(var(--drawer-docked-width-actual) / 2));
 
             background-color: color-mix(in srgb, var(--md-sys-color-inverse-surface) 75%, transparent);
             -webkit-backdrop-filter: blur(map.get(base.$snackbar-bg, "backdrop-filter"));
