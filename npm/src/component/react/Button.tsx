@@ -92,6 +92,7 @@ export interface ToggleIconButtonProps {
     onClick?: () => void
     classes?: string[]
     tabIndex?: number
+    bounded?: boolean
 }
 
 export function ToggleIconButton(props: ToggleIconButtonProps) {
@@ -103,14 +104,18 @@ export function ToggleIconButton(props: ToggleIconButtonProps) {
 
     useEffect(() => {
         const ele = containerRef.current as HTMLElement
-        setupIconButtonRipple(ele)
+        if (props.bounded) {
+            setupButtonRipple(ele)
+        } else {
+            setupIconButtonRipple(ele)
+        }
         iconOffAnimationControllerRef.current = new AnimationController(iconOffRef.current, "fade")
         iconOnAnimationControllerRef.current = new AnimationController(iconOnRef.current, "fade")
         return () => {
             iconOffAnimationControllerRef.current?.destroy()
             iconOnAnimationControllerRef.current?.destroy()
         }
-    }, [])
+    }, [props.bounded])
 
     useEffect(() => {
         iconOffAnimationControllerRef.current?.toggleOpen(!props.on)

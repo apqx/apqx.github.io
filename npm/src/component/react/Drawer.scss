@@ -125,7 +125,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
             align-items: center;
             justify-content: space-between;
             padding: 0 0 0 $iconPaddingLeft;
-            height: var(--topbar-height);
+            height: 3.6rem;
             transition: padding var(--anim-duration-open) var(--anim-timing-function-open);
 
             .mdm-drawer--docked & {

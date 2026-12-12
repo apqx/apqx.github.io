@@ -1,4 +1,5 @@
 @use "../../style/global" as base;
+@use "../ripple.scss" as ripple;
 @use "sass:map";
 @use "sass:color";
 
@@ -33,14 +34,6 @@
     .expressive & {
         background-color: var(--md-custom-color-overall-background);
     }
-
-    // .colorful & {
-    //     background-color: var(--md-sys-color-primary);
-
-    //     * {
-    //         color: var(--md-sys-color-on-primary);
-    //     }
-    // }
 
     &.mdm-topbar-blur:not(.colorful &, .mdm-drawer--docked &) {
         -webkit-backdrop-filter: blur(map.get(base.$topbar, "backdrop-filter"));
@@ -88,6 +81,14 @@
             .mdm-drawer--docked & {
                 display: none;
             }
+
+            button {
+                background-color: var(--md-custom-color-component-surface);
+                width: 3.4rem;
+                height: 3.4rem;
+                border-radius: 50%;
+            }
+
         }
 
         .mdm-topbar__right {
@@ -101,13 +102,52 @@
             .mdm-drawer--docked & {
                 display: none;
             }
+
+            gap: var(--list-divider-height);
+
+            button {
+                background-color: var(--md-custom-color-component-surface);
+                width: 3.4rem;
+                height: 3.4rem;
+                border-radius: var(--mdm-shape-very-small);
+
+                &:first-child {
+                    border-top-left-radius: 45%;
+                    border-bottom-left-radius: 45%;
+
+                    i {
+                        left: 56%
+                    }
+                }
+
+                &:last-child {
+                    border-top-right-radius: 45%;
+                    border-bottom-right-radius: 45%;
+
+                    i {
+                        left: 44%;
+                    }
+                }
+            }
+        }
+
+        button {
+            @include ripple.rippleForeground(var(--md-sys-color-secondary-container), 0, 0, 0.15);
+
+            .expressive & {
+                @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 1);
+            }
+
+            .dark.expressive & {
+                @include ripple.rippleBackground(var(--md-sys-color-secondary-container), 0, 0, 0.6);
+            }
         }
 
         // 标题栏图标和字体的字重以 title 字体为准，图标适应字体
         // 默认思源黑体，可切换为稍细的思源宋体
         // 标题栏字体字重默认为正文字重
         .mdm-topbar__title {
-            margin-left: 0.3rem;
+            margin-left: 0.5rem;
             font-size: var(--mdm-typography-headline6-font-size);
             // 与思源黑体搭配的西文字体比较细，这里加粗一点，保持视觉平衡
             font-weight: calc(var(--font-weight-normal) + 50);

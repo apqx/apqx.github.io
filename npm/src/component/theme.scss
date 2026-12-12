@@ -231,10 +231,9 @@ body {
 	--safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
 	--safe-area-inset-left: env(safe-area-inset-left, 0px);
 	--safe-area-inset-right: env(safe-area-inset-right, 0px);
-	// Android 设备中横屏左右安全区宽度不一致，取较大的值，保证对称性
-	// --safe-area-inset-left: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-	// --safe-area-inset-right: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
 
+	// icon-button 非边缘常规圆角
+	--mdm-shape-smallest: 0.2rem;
 	// img、video
 	--mdm-shape-very-small: 0.4rem;
 	// textfield、table、code block、 surface block、list、snackbar
@@ -246,7 +245,7 @@ body {
 
 	--list-divider-height: 0.17rem;
 
-	--topbar-height: 3.6rem;
+	--topbar-height: 4.8rem;
 	--topbar-padding-horizontal: 0.8rem;
 
 	--surface-block-padding-vertical: var(--mdm-typography-body1-p-margin-vertical);
@@ -371,6 +370,7 @@ body {
 		// 平板中屏时，削减 --main-container-padding-vertical 导致 card 与边框水平间隔变小，这里重新增大
 		// 原本此变量取值于 --main-container-padding-vertical
 		--center-card-to-container-border-horizontal: calc(var(--main-container-padding-vertical) + 1rem);
+		--topbar-padding-horizontal: var(--center-card-to-container-border-horizontal);
 
 		--image-height-animation-duration: 0.6s;
 		// --fab-marin-to-edge: 1.6rem;
@@ -384,8 +384,8 @@ body {
 		--main-container-padding-vertical: 0.1rem;
 		--center-card-to-container-border-horizontal: 0.45rem;
 
-		--topbar-height: 3.6rem;
-		--topbar-padding-horizontal: 0.2rem;
+		--topbar-height: 4.8rem;
+		--topbar-padding-horizontal: 0.8rem;
 
 		--list-divider-height: 0.15rem;
 
