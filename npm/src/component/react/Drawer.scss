@@ -68,7 +68,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
 
 .mdm-drawer {
     box-sizing: content-box;
-    width: var(--drawer-width-actual);
+    width: var(--drawer-width);
     z-index: var(--z-index-drawer);
 
     background-color: transparent;
@@ -382,7 +382,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
     transform;
 
     transform: translateX(calc(0rem - var(--drawer-width-actual)));
-    width: var(--drawer-width-actual);
+    width: var(--drawer-width);
     display: none;
 
     .mdm-drawer--docked & {
@@ -401,7 +401,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
     &.drawer-slide--opening.drawer-slide--open,
     &.drawer-slide--open {
         transform: translateX(0);
-        width: var(--drawer-width-actual);
+        width: var(--drawer-width);
         display: block;
     }
 
@@ -411,7 +411,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
         transition: width var(--anim-duration-close) var(--anim-timing-function-close),
             transform var(--anim-duration-close) var(--anim-timing-function-close);
         transform: translateX(calc(0rem - var(--drawer-width-actual)));
-        width: var(--drawer-width-actual);
+        width: var(--drawer-width);
         display: block;
 
         .mdm-drawer--docked & {
@@ -565,7 +565,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
     .drawer-slide {
 
         transform: translateX(calc(0rem - var(--drawer-width-actual)));
-        width: var(--drawer-width-actual);
+        width: var(--drawer-width);
         display: none;
 
         .mdm-drawer--docked & {
@@ -573,7 +573,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
             --anim-timing-function-close: #{anim.$anim-out};
 
             transform: translateX(calc(0rem - var(--drawer-width-actual)));
-            width: var(--drawer-width-actual);
+            width: var(--drawer-width);
             display: none;
         }
 
@@ -587,19 +587,19 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
         &.drawer-slide--opening.drawer-slide--open,
         &.drawer-slide--open {
             transform: translateX(0);
-            width: var(--drawer-width-actual);
+            width: var(--drawer-width);
             display: block;
         }
 
         &.drawer-slide--open.drawer-slide--closing,
         &.drawer-slide--closing {
             transform: translateX(calc(0rem - var(--drawer-width-actual)));
-            width: var(--drawer-width-actual);
+            width: var(--drawer-width);
             display: block;
 
             .mdm-drawer--docked & {
                 transform: translateX(calc(0rem - var(--drawer-width-actual)));
-                width: var(--drawer-width-actual);
+                width: var(--drawer-width);
             }
         }
 
