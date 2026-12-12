@@ -14,6 +14,15 @@
     }
 }
 
+@mixin topbarIcon {
+    background-color: var(--md-custom-color-component-surface);
+    width: 3.2rem;
+    height: 3.2rem;
+    i {
+        font-size: calc(var(--mdm-typography-body1-font-size) + 0.5rem);
+    }
+}
+
 // 另一种思路是从 document 中移除，默认相对 document 顶部，随之滚动
 // fixed 时相对 viewport 顶部，不随 document 滚动，即吸附在浏览器窗口顶部
 .mdm-topbar {
@@ -83,9 +92,7 @@
             }
 
             button {
-                background-color: var(--md-custom-color-component-surface);
-                width: 3.4rem;
-                height: 3.4rem;
+                @include topbarIcon();
                 border-radius: 50%;
             }
 
@@ -106,9 +113,7 @@
             gap: var(--list-divider-height);
 
             button {
-                background-color: var(--md-custom-color-component-surface);
-                width: 3.4rem;
-                height: 3.4rem;
+                @include topbarIcon();
                 border-radius: var(--mdm-shape-very-small);
 
                 &:first-child {
@@ -116,7 +121,7 @@
                     border-bottom-left-radius: 45%;
 
                     i {
-                        left: 56%
+                        left: 55%
                     }
                 }
 
@@ -125,13 +130,15 @@
                     border-bottom-right-radius: 45%;
 
                     i {
-                        left: 44%;
+                        left: 45%;
                     }
                 }
             }
         }
 
         button {
+
+
             @include ripple.rippleForeground(var(--md-sys-color-secondary-container), 0, 0, 0.15);
 
             .expressive & {

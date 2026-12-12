@@ -118,7 +118,7 @@ body {
 }
 
 // drawer 并列开启时，insect left 由 drawer 承担，center 组件归零
-body.mdm-drawer--docked.drawer-scroll-lock {
+body.mdm-drawer--docked {
     --safe-area-inset-center-left: 0;
 }
 
