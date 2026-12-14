@@ -36,6 +36,9 @@
 
             .tag-list-item__block-container {
                 @include text.spanBlockContainer();
+                // TODO: 不知为什么 safari 实际高度小于 container 高度，导致裁切，添加一个小 padding 可解决 
+                padding-top:0.02rem;
+                padding-bottom:0.02rem;
 
                 .tag-list-item__post-type {
                     @include text.spanBlock();
