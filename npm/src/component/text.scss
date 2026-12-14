@@ -139,12 +139,12 @@ body {
     --span-block-ink: var(--md-sys-color-on-primary-container);
     --span-block-font-size: var(--mdm-typography-body3-font-size);
     --span-block-height: 1.4rem;
-    --span-block-radius: 0.2rem;
+    --span-block-radius: var(--mdm-shape-smallest);
     --span-block-padding-horizontal: 0.45rem;
     --span-block-inner-translateY: 0.03em;
     --span-block-inner-translateY-noto-serif-sc: 0.01em;
     // container 使用的边缘变量
-    --span-block-radius-side: calc(var(--mdm-typography-body1-font-size) - 0.42rem);
+    --span-block-radius-side: calc(var(--mdm-shape-very-small) * 1.5);
     --span-block-padding-horizontal-side: 0.55rem;
     --span-block-divider-width: calc(var(--list-divider-height) - 0.05rem);
 }

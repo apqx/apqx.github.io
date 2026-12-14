@@ -232,10 +232,12 @@ body {
 	--safe-area-inset-left: env(safe-area-inset-left, 0px);
 	--safe-area-inset-right: env(safe-area-inset-right, 0px);
 
-	// icon-button 非边缘常规圆角
+	// 小 tag 非边缘常规圆角
 	--mdm-shape-smallest: 0.2rem;
-	// img、video
+	// img、video，chip 非边缘常规圆角
 	--mdm-shape-very-small: 0.4rem;
+	// chip 边缘圆角
+	--mdm-shape-middle-small: 0.9rem;
 	// textfield、table、code block、 surface block、list、snackbar
 	--mdm-shape-small: 1.2rem;
 	// 兼容 mdc 组件
@@ -245,8 +247,11 @@ body {
 
 	--list-divider-height: 0.17rem;
 
-	--topbar-height: 4.2rem;
-	--topbar-padding-horizontal: 0.8rem;
+	--topbar-height: 4.4rem;
+	--topbar-padding-horizontal: calc(var(--center-card-to-container-border-horizontal) + 0.6rem);
+
+	--fab-size: 3.5rem;
+	--fab-marin-to-edge: calc(var(--center-card-to-container-border-horizontal) + 0.6rem);
 
 	--surface-block-padding-vertical: var(--mdm-typography-body1-p-margin-vertical);
 	--surface-block-padding-horizontal: calc(var(--surface-block-padding-vertical) + 0.3rem);
@@ -254,7 +259,7 @@ body {
 	// main container 为中央主体容器，设置最大宽度，水平居中，此为其顶部距 topbar 和底部距 footer 的距离
 	// main container 内部，上下边距由 container 控制，必须为统一的距离
 	// 左右边距则由内部元素自行根据情况控制，比如 content card 在小屏中占满宽度
-	--main-container-padding-vertical: 0.2rem;
+	--main-container-padding-vertical: 0rem;
 	// center card 为主体容器中的卡片整体，即文章卡片和列表卡片，居中显示，此为其左右 border 与容器边界的距离
 	// 默认使中心卡片距四周边距相等，向上是与 topbar 的距离，向下是与 footer 的距离
 	// 这里以 index card 为基准，content card 在小屏中需单独处理
@@ -269,9 +274,6 @@ body {
 	--image-height-animation-duration: 0.8s;
 	--index-card-animation-duration: 0.5s;
 	--index-card-animation-translate-y: 2rem;
-
-	--fab-size: 3.5rem;
-	--fab-marin-to-edge: calc(var(--center-card-to-container-border-horizontal) + 0.6rem);
 
 	--z-index-toast: 20;
 	--z-index-dialog: 15;
@@ -370,25 +372,20 @@ body {
 		// 平板中屏时，削减 --main-container-padding-vertical 导致 card 与边框水平间隔变小，这里重新增大
 		// 原本此变量取值于 --main-container-padding-vertical
 		--center-card-to-container-border-horizontal: calc(var(--main-container-padding-vertical) + 1rem);
-		--topbar-padding-horizontal: var(--center-card-to-container-border-horizontal);
-
-		--image-height-animation-duration: 0.6s;
-		// --fab-marin-to-edge: 1.6rem;
 	}
 }
 
 // 小屏
 @media (max-width: base.$screen-small-max-width) {
 	body {
-		--image-height-animation-duration: 0.6s;
-		--main-container-padding-vertical: 0.1rem;
+		--main-container-padding-vertical: 0rem;
 		--center-card-to-container-border-horizontal: 0.45rem;
 
 		--topbar-height: 4.2rem;
 		--topbar-padding-horizontal: 0.8rem;
+		--fab-marin-to-edge: 1.2rem;
 
 		--list-divider-height: 0.15rem;
 
-		--fab-marin-to-edge: 1.2rem;
 	}
 }

@@ -281,7 +281,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
     .mdm-list-item.mdm-drawer--list-item {
         height: 2.6rem;
         padding: 0.25rem var(--list-item-padding-horizontal);
-        border-radius: 1.3rem;
+        border-radius: calc(var(--mdm-shape-small) + 0.1rem);
         background-color: transparent;
         color: var(--md-sys-color-on-surface);
         // hover focus press

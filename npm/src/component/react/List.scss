@@ -1,7 +1,7 @@
 @use "../ripple.scss" as ripple;
 
 $listItemSideRadius: var(--mdm-shape-small);
-$listItemRadius: 0.2rem;
+$listItemRadius: var(--mdm-shape-smallest);
 
 ul.mdm-list,
 .mdm-list {

@@ -12,8 +12,10 @@ body {
     // 列表卡片之间的距离
     --index-card-gap: 0.3rem;
     // 列表卡片圆角，指非边界的内部普通卡片，参照 MD3 较边界卡片缩小
-    --index-card-radius: 0.4rem;
+    // --index-card-radius: 0.4rem;
+    --index-card-radius: var(--mdm-shape-very-small);;
     // 列表顶部卡片圆角，与文章 content-card 圆角一致
+    // gird index 卡片圆角以此为基准
     --index-card-top-radius: var(--mdm-shape-medium);
     // --index-cover-border-width: 0.5rem;
     // --index-cover-border-radius: var(--index-card-radius);
@@ -26,12 +28,11 @@ body {
     --grid-index-cover-border-width: 0rem;
     --grid-index-cover-border-radius: 0rem;
     // 网格列表卡片之间的距离
-    --grid-index-card-gap: 0.7rem;
+    --grid-index-card-gap: 0.58rem;
     --grid-index-card-text-padding-vertical: 1.4rem;
     --grid-index-card-text-padding-horizontal: 1.8rem;
 
     --lens-index-card-gap: 0.2rem;
-    --lens-index-card-radius: 0.18rem;
 }
 
 // 平板中屏
@@ -51,7 +52,6 @@ body {
 
     body {
         --index-card-gap: 0.23rem;
-        --index-card-radius: 0.3rem;
         --index-card-padding-vertical: 1rem;
         --index-card-padding-horizontal: 1.3rem;
         // --index-cover-border-width: 0.4rem;

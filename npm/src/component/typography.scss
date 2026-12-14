@@ -259,7 +259,7 @@ blockquote {
     margin: var(--mdm-typography-body1-p-margin-vertical) 0;
     padding: 0 1.3rem 0 1rem;
     border-left: 0.3rem solid color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
-    border-radius: 0.2rem;
+    border-radius: var(--mdm-shape-smallest);
 
     .expressive & {
         border-color: var(--md-sys-color-surface-container-high);
@@ -365,7 +365,7 @@ code:not(pre code) {
     padding: 0.1rem .3rem .18rem .3rem;
     margin-left: 0.1rem;
     margin-right: 0.1rem;
-    border-radius: 0.3rem;
+    border-radius: var(--mdm-shape-very-small);
 
     // 允许在任意位置换行，防止长单词撑破布局
     // line-break: anywhere;

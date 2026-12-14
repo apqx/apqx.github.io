@@ -21,6 +21,14 @@
     @include textfield.hover-outline-color(var(--md-custom-color-border));
     @include textfield.focused-outline-color(var(--md-custom-color-border));
 
+    .expressive & {
+        $outlineColor: color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent);
+        @include textfield.label-color(var(--md-sys-color-secondary));
+        @include textfield.outline-color($outlineColor);
+        @include textfield.hover-outline-color($outlineColor);
+        @include textfield.focused-outline-color($outlineColor);
+    }
+
     .mdc-floating-label,
     .mdc-text-field__input {
         font-family: var(--mdm-typography-font-family);

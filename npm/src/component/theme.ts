@@ -34,8 +34,8 @@ export function initTheme() {
 function checkDynamicThemeColor(dark: boolean) {
     // 生成 Material You 主题色插入到 CSS 变量中
     // https://material-web.dev/theming/color/
-    const colors = ["#5a5fc1", "#cc9455", "#cc5772", "#469ea7", "#2248c6"]
-    dynamicTheme = materialYouThemeFromSourceColor(colors[1], true);
+    const colors = ["#5a5fc1", "#cc9455", "#ac6166", "#469ea7", "#2248c6"]
+    dynamicTheme = materialYouThemeFromSourceColor(colors[2], true);
     const expressiveEnabled = getLocalRepository().getThemeExpressive()
     toggleElementClass(document.body, "expressive", expressiveEnabled)
     if (expressiveEnabled) {
@@ -74,12 +74,16 @@ function checkMetaThemeColor(dark: boolean, show: boolean) {
     if (show) {
         if (document.querySelector(".expressive") != null) {
             if (document.querySelector(".colorful") != null) {
-                setMetaThemeColor(dark ? dynamicTheme?.dark.get("--md-sys-color-primary") : dynamicTheme?.light.get("--md-sys-color-primary"))
+                setMetaThemeColor(dark ? dynamicTheme?.dark.get("--md-sys-color-primary-container") : dynamicTheme?.light.get("--md-sys-color-primary-container"))
             } else {
                 setMetaThemeColor(dark ? dynamicTheme?.dark.get("--md-sys-color-surface") : dynamicTheme?.light.get("--md-sys-color-surface-container"))
             }
         } else {
-            setMetaThemeColor(dark ? styles.defaultDarkThemeMetaColor : styles.defaultLightThemeMetaColor)
+            if (document.querySelector(".colorful") != null) {
+                setMetaThemeColor(dark ? "#516163" :"#516163")
+            } else {
+                setMetaThemeColor(dark ? styles.defaultDarkThemeMetaColor : styles.defaultLightThemeMetaColor)
+            }
         }
     } else {
         setMetaThemeColor(undefined)

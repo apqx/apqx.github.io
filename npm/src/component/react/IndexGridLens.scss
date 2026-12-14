@@ -5,20 +5,21 @@ $inkColor: rgb(240, 240, 240);
 
 .lens-index-list-wrapper {
     // 紧缩间隙，中屏、小屏使卡片与边界的距离与卡片间的距离相等
-    --grid-index-card-gap: var(--lens-index-card-gap);
+    // --grid-index-card-gap: var(--lens-index-card-gap);
     // 卡片圆角
-    --mdm-shape-medium: var(--lens-index-card-radius);
-    --index-card-top-radius: var(--lens-index-card-radius);
+    // --mdm-shape-medium: 0.18rem;
     --index-cover-border-width: 0rem;
 
-    --lens-item-label-margin: 0.6rem;
+    // --lens-item-label-margin: 0.6rem;
+
+    --lens-item-label-margin: 0.8rem;
 
     --span-block-background: transparent;
     --span-block-ink: #{$inkColor};
     --span-block-height: 1.4rem;
     --span-block-font-size: 0.7rem;
-    --span-block-radius: 0.1rem;
-    --span-block-radius-side: 0.5rem;
+    --span-block-radius: var(--mdm-shape-smallest);
+    --span-block-radius-side: calc(var(--mdm-shape-very-small) * 1.3);
     --span-block-padding-horizontal: 0.3rem;
     --span-block-padding-horizontal-side: 0.5rem;
     --span-block-divider-width: 0.12rem;
@@ -104,7 +105,8 @@ $inkColor: rgb(240, 240, 240);
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
     .lens-index-list-wrapper {
-        --lens-item-label-margin: 0.4rem;
+        // --lens-item-label-margin: 0.4rem;
+        --lens-item-label-margin: 0.7rem;
         --lens-item-label-font-size: 0.65rem;
         --lens-item-label-padding-vertical: 0rem;
         --lens-item-label-padding-horizontal: 0.28rem;
@@ -125,15 +127,16 @@ $inkColor: rgb(240, 240, 240);
             margin: 0 0.1rem;
         }
 
-        --lens-index-card-gap: 0.16rem;
-        --lens-index-card-radius: 0.12rem;
-        --index-card-to-container-border-horizontal: var(--lens-index-card-gap);
+        // --lens-index-card-gap: 0.16rem;
+        // --mdm-shape-medium: 0.12rem;
+        // --index-card-to-container-border-horizontal: var(--lens-index-card-gap);
 
-        --lens-item-label-margin: 0.3rem;
+        // --lens-item-label-margin: 0.3rem;
+
+        --lens-item-label-margin: 0.65rem;
+
         --span-block-height: 1.2rem;
         --span-block-font-size: 0.55rem;
-        --span-block-radius: 0.08rem;
-        --span-block-radius-side: 0.45rem;
         --span-block-padding-horizontal: 0.24rem;
         --span-block-padding-horizontal-side: 0.45rem;
         --span-block-divider-width: 0.08rem;
