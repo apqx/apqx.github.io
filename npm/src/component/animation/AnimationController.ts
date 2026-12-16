@@ -50,21 +50,20 @@ export class AnimationController implements IAnimationController {
         this.transitionEndListener = (event: TransitionEvent) => {
             if (this.element == null) return
             const target = event.target as HTMLElement
-            
+
             consoleInfo("AnimationController transitionEnd before " + target.tagName + " : " + target.classList)
             if (target != this.element || !elementContainsClass(target, this.baseClass)) return
             // 动画结束时，应只有两种状态，删除中间的过渡 class
             // baseClass + openClass
             // baseClass
             if (elementContainsClass(target, this.openingClass)) {
-                toggleElementClass(target, this.openingClass, false)
                 toggleElementClass(target, this.openClass, true)
+                toggleElementClass(target, this.openingClass, false)
+                toggleElementClass(target, this.closingClass, false)
             } else if (elementContainsClass(target, this.closingClass)) {
                 toggleElementClass(target, this.openClass, false)
-                // 具有 preserveDisplayNone 的元素动画结束时保留 closing，避免变成 base 的 display: none
-                if (!elementContainsClass(this.element, this.preserveDisplayNone)) {
-                    toggleElementClass(target, this.closingClass, false)
-                }
+                toggleElementClass(target, this.openingClass, false)
+                toggleElementClass(target, this.closingClass, false)
             }
             consoleInfo("AnimationController transitionEnd after " + target.tagName + " : " + target.classList)
             this.stopListenTransition()
@@ -116,7 +115,6 @@ export class AnimationController implements IAnimationController {
     toggleOpen(open: boolean) {
         if (this.element == null) return
         consoleInfo(`AnimationController toggleOpen ${open}, classList : ${this.element.classList}`)
-        this.delayToNextFrame.cancelPendingAction()
         // transition 动画可以中断，当前可能处于的状态有
         // 开启
         // baseClass + openingClass
@@ -124,20 +122,26 @@ export class AnimationController implements IAnimationController {
         // baseClass + openClass
         // 关闭
         // baseClass + openClass closingClass
-        // baseClass + closingClass
         // baseClass
+        this.delayToNextFrame.cancelPendingAction()
+        // 对于触发状态变化导致动画的行为延迟到下一帧执行，确保当前状态在本帧生效
+        // TODO: scrim 快速点击可能出现 closing 的状态，为什么？
         if (open) {
             if (elementContainsClass(this.element, this.openClass)) {
                 // 可能是 opening open, open, open closing
-                this.delayToNextFrame.cancelPendingAction()
                 if (elementContainsClass(this.element, this.closingClass)) {
-                    this.startListenTransition()
-                    toggleElementClass(this.element, this.closingClass, false)
-                    toggleElementClass(this.element, this.openingClass, true)
-                } 
+                    this.state = State.Opening
+                    this.delayToNextFrame.delay(() => {
+                        this.startListenTransition()
+                        toggleElementClass(this.element, this.closingClass, false)
+                        toggleElementClass(this.element, this.openingClass, true)
+                        this.state = State.Open
+                    })
+                    return
+                }
                 this.state = State.Open
             } else {
-                // 可能是 opening, closing
+                // 可能是 opening
                 this.state = State.Opening
                 toggleElementClass(this.element, this.closingClass, false)
                 toggleElementClass(this.element, this.openingClass, true)
@@ -150,29 +154,22 @@ export class AnimationController implements IAnimationController {
                 })
             }
         } else {
-            if (elementContainsClass(this.element, this.preserveDisplayNone)
-                && elementContainsClass(this.element, this.openingClass)
-                && !elementContainsClass(this.element, this.openClass)
-            ) {
-                consoleInfo("AnimationController preserve display none, do nothing")
-                return
-            }
+            this.delayToNextFrame.cancelPendingAction()
             if (elementContainsClass(this.element, this.openClass)) {
                 // 可能是 opening open, open, open closing
-                this.state = State.Closing
-                this.delayToNextFrame.delay(() => {
-                    this.startListenTransition()
-                    toggleElementClass(this.element, this.openingClass, false)
-                    toggleElementClass(this.element, this.closingClass, true)
-                    toggleElementClass(this.element, this.openClass, false)
-                    this.state = State.Close
-                })
-            } else {
-                // 可能是 opening, closing
-                this.delayToNextFrame.cancelPendingAction()
-                if (elementContainsClass(this.element, this.openingClass)) {
-                    toggleElementClass(this.element, this.openingClass, false)
+                if (!elementContainsClass(this.element, this.closingClass)) {
+                    this.state = State.Closing
+                    this.delayToNextFrame.delay(() => {
+                        this.startListenTransition()
+                        toggleElementClass(this.element, this.openingClass, false)
+                        toggleElementClass(this.element, this.closingClass, true)
+                        this.state = State.Close
+                    })
                 }
+            } else {
+                // 可能是 opening
+                toggleElementClass(this.element, this.openingClass, false)
+                toggleElementClass(this.element, this.closingClass, false)
                 this.state = State.Close
             }
         }

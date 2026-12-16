@@ -97,7 +97,7 @@ export function LottieAnimation(props: LottieProps) {
     return (
         <div className={`lottie-container ${props.classes?.join(" ") ?? ""}`.trimEnd()}>
             <Suspense fallback={<div className="lottie-placeholder"></div>}>
-                <div ref={lottieWrapperRef} className="fade fade--opening fade-preserve-display-none">
+                <div ref={lottieWrapperRef} className="fade fade-preserve-display-none">
                     <LazyLottie
                         loop={props.loop}
                         autoplay={props.autoplay}
