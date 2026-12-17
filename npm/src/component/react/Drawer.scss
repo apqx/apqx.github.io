@@ -33,7 +33,7 @@ body {
 
 .mdm-drawer {
     --drawer-width: #{$drawerWidth};
-    --drawer-width-plus-inset: calc(var(--drawer-width) + var(--safe-area-inset-left));
+    --drawer-width-plus-inset: calc(var(--drawer-width) + var(--safe-area-inset-left) + #{$drawerGapHorizontalToViewport});
     --drawer-padding-horizontal: #{$drawerPaddingHorizontal};
     --drawer-content-padding-left: 0.2rem;
     --drawer-content-padding-right: var(--drawer-content-padding-left);

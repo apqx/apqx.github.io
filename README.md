@@ -2,7 +2,7 @@
 
 [![Deploy Jekyll site to Pages](https://github.com/apqx/apqx.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/apqx/apqx.github.io/actions/workflows/deploy.yml)
 
-由 [Jekyll](https://jekyllrb.com) 驱动的静态博客，参考 [Material Design](https://material.io) 设计风格，已适配 Material Design 3 Expressive。
+基于 [Jekyll](https://jekyllrb.com) 和 [React](https://react.dev) 构建的静态博客，参考 [Material Design](https://material.io) 设计风格，已适配 Material 3 Expressive。
 
 并非通用博客模版，以我的喜好量身定制，由随笔、转载、诗文、看剧、透镜 5 个板块组成，应用平淡、极简风格，在文字、色彩和动画之外不添加多余元素。可作为 Material Design 个人站参考，但不建议直接套用，未进行模版化改造。
 
