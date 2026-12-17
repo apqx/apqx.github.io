@@ -1,4 +1,5 @@
 export class DelayToNextFrame {
+
     private frameId: number | null = null
 
     delay(callback: () => void) {
@@ -6,6 +7,7 @@ export class DelayToNextFrame {
         this.frameId = requestAnimationFrame(() => {
             this.frameId = requestAnimationFrame(() => {
                 callback()
+                this.frameId = null
             })
         })
     }
@@ -13,6 +15,11 @@ export class DelayToNextFrame {
     cancelPendingAction() {
         if (this.frameId) {
             cancelAnimationFrame(this.frameId)
+            this.frameId = null
         }
+    }
+
+    hasPending() {
+        return this.frameId != null
     }
 }

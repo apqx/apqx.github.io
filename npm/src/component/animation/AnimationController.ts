@@ -53,6 +53,8 @@ export class AnimationController implements IAnimationController {
 
             consoleInfo("AnimationController transitionEnd before " + target.tagName + " : " + target.classList)
             if (target != this.element || !elementContainsClass(target, this.baseClass)) return
+            // 动画结束事件派发时 toggle 可能创建了新的 pending 任务，旧事件不应干扰新任务
+            if (this.delayToNextFrame.hasPending()) return
             // 动画结束时，应只有两种状态，删除中间的过渡 class
             // baseClass + openClass
             // baseClass
@@ -154,7 +156,6 @@ export class AnimationController implements IAnimationController {
                 })
             }
         } else {
-            this.delayToNextFrame.cancelPendingAction()
             if (elementContainsClass(this.element, this.openClass)) {
                 // 可能是 opening open, open, open closing
                 if (!elementContainsClass(this.element, this.closingClass)) {
