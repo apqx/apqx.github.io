@@ -138,7 +138,7 @@ function Categories(props: CategoriesProps) {
         <>
             {
                 tagsCount > 0 &&
-                <div className="mdm-chip-container lens-filter-dialog__tag-container">
+                <div className="mdm-chip-group lens-filter-dialog__tag-container">
                     {
                         props.categories.map(category =>
                             category.tags.map(tag =>

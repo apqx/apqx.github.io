@@ -21,6 +21,10 @@
         width: 100%;
         height: fit-content;
         padding: var(--index-cover-border-width) var(--index-cover-border-width) 0 var(--index-cover-border-width);
+        // 内容被 wrapper 圆角裁剪
+        overflow: clip;
+        border-bottom-left-radius: var(--index-card-radius);
+        border-bottom-right-radius: var(--index-card-radius);
 
         .index-top-cover {
             width: 100%;

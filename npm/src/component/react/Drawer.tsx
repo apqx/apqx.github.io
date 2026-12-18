@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { IconButton, ToggleIconButton } from "./Button"
 import "./Drawer.scss"
 import { Scrim, type ScrimController } from "./Scrim"
+import { Tooltip } from "./Tooltip"
 import type { IAnimationController } from "../animation/IAnimationController"
 import { AnimationController } from "../animation/AnimationController"
 import { createRoot } from "react-dom/client"
@@ -37,6 +38,7 @@ export interface DrawerControllerRef {
 
 export function Drawer(props: DrawerProps) {
     const containerRef = useRef<HTMLElement>(null)
+    const wrapperRef = useRef<HTMLDivElement>(null)
     const headerRef = useRef<HTMLDivElement>(null)
     const scrimControllerRef = useRef<ScrimController>(null)
     const animationControllerRef = useRef<IAnimationController>(null)
@@ -231,7 +233,7 @@ export function Drawer(props: DrawerProps) {
     return (
         <>
             <aside ref={containerRef} className={drawerClasses}>
-                <div className="mdm-drawer__wrapper">
+                <div ref={wrapperRef} className="mdm-drawer__wrapper">
                     <div ref={headerRef} className="mdm-drawer__header">
                         <div className="mdm-drawer__header-text-container">
                             <span className="mdm-drawer__title">立泉的写字板</span>
@@ -244,7 +246,7 @@ export function Drawer(props: DrawerProps) {
                     </div>
                     <hr className="mdm-drawer__divider" />
                     <div className="mdm-drawer__content">
-                        <DrawerList items={sectionList} />
+                        <DrawerList items={sectionList} anchorRef={wrapperRef} />
                     </div>
                     <div className="mdm-drawer__footer">
                         <IconButton icon="qr_code" onClick={onClickQrCodeIcon} />
@@ -260,13 +262,14 @@ export function Drawer(props: DrawerProps) {
 
 export interface DrawerListProps {
     items: DrawerListItemProps[]
+    anchorRef?: React.RefObject<HTMLElement | null>
 }
 
 export function DrawerList(props: DrawerListProps) {
     return (
         <ul className="mdm-list mdm-drawer--list">
             {props.items.map((item, _index) => (
-                <DrawerListItem key={item.text} text={item.text} icon={item.icon} url={item.url} selected={item.selected} onClick={item.onClick} />
+                <DrawerListItem key={item.text} text={item.text} icon={item.icon} url={item.url} selected={item.selected} onClick={item.onClick} anchorRef={props.anchorRef} />
             ))
             }
         </ul>
@@ -279,6 +282,15 @@ export interface DrawerListItemProps {
     url?: string,
     selected: boolean,
     onClick?: () => void
+    anchorRef?: React.RefObject<HTMLElement | null>
+}
+
+function isDockedCollapsed(): boolean {
+    return (
+        getScreenType() == Screen.Large &&
+        document.body.classList.contains("mdm-drawer--docked") &&
+        !document.body.classList.contains("drawer-scroll-lock")
+    )
 }
 
 function DrawerListItem(props: DrawerListItemProps) {
@@ -305,12 +317,14 @@ function DrawerListItem(props: DrawerListItemProps) {
 
     return (
         <li>
-            <a ref={linkRef} className={classes} href={props.url} onClick={props.onClick} tabIndex={-1}>
-                <div>
-                    <i className="material-symbols-rounded-variable mdm-list-item__icon">{props.icon}</i>
-                    <span className="mdm-list-item__primary-text">{props.text}</span>
-                </div>
-            </a>
+            <Tooltip text={props.text} placement="right" anchorRef={props.anchorRef} shouldShow={isDockedCollapsed}>
+                <a ref={linkRef} className={classes} href={props.url} onClick={props.onClick} tabIndex={-1}>
+                    <div>
+                        <i className="material-symbols-rounded-variable mdm-list-item__icon">{props.icon}</i>
+                        <span className="mdm-list-item__primary-text">{props.text}</span>
+                    </div>
+                </a>
+            </Tooltip>
         </li>
     )
 }

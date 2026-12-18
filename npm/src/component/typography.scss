@@ -295,6 +295,7 @@ pre {
 
     &:has(code) {
         position: relative;
+        // border: 2px solid var(--md-sys-color-secondary-container);
         border-radius: var(--mdm-shape-small);
         background: var(--mdm-surface-block-color-fill);
 

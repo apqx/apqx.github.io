@@ -1,0 +1,68 @@
+@use "../text.scss" as text;
+@use "../animation/BaseAnimation.scss" as anim;
+
+.mdm-tooltip-trigger {
+    width: 100%;
+    display: block;
+}
+
+.mdm-tooltip {
+    @include text.spanBlock();
+
+    --span-block-background: var(--md-sys-color-inverse-surface);
+    --span-block-ink: var(--md-sys-color-inverse-on-surface);
+    --span-block-font-size: var(--mdm-typography-body2-font-size);
+    --span-block-height: 2.8rem;
+    --span-block-radius: var(--mdm-shape-small);
+    --span-block-padding-horizontal: 1.2rem;
+
+    position: fixed;
+    z-index: var(--z-index-toast);
+    pointer-events: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+
+    opacity: 0;
+    transition: opacity var(--common-animation-duration-short) anim.$anim-in,
+        transform var(--common-animation-duration-short) anim.$anim-in;
+
+    &.mdm-tooltip--right {
+        transform: translate(-0.25rem, -50%);
+
+        &.mdm-tooltip--visible {
+            transform: translate(0, -50%);
+        }
+    }
+
+    &.mdm-tooltip--left {
+        transform: translate(calc(-100% + 0.25rem), -50%);
+
+        &.mdm-tooltip--visible {
+            transform: translate(-100%, -50%);
+        }
+    }
+
+    &.mdm-tooltip--top {
+        transform: translate(-50%, calc(-100% + 0.25rem));
+
+        &.mdm-tooltip--visible {
+            transform: translate(-50%, -100%);
+        }
+    }
+
+    &.mdm-tooltip--bottom {
+        transform: translate(-50%, -0.25rem);
+
+        &.mdm-tooltip--visible {
+            transform: translate(-50%, 0);
+        }
+    }
+
+    &.mdm-tooltip--visible {
+        opacity: 1;
+    }
+
+    .mdm-tooltip__label {
+        @include text.spanBlockInnerSpan();
+    }
+}

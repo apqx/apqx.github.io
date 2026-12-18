@@ -16,8 +16,8 @@
 
 @mixin topbarIcon {
     background-color: var(--md-custom-color-component-surface);
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 3rem;
+    height: 3rem;
     i {
         font-size: calc(var(--mdm-typography-body1-font-size) + 0.5rem);
     }

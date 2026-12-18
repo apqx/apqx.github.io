@@ -74,8 +74,8 @@ export function initFooter() {
                     link: "https://fonts.google.com/icons", newPage: true
                 },
                 {
-                    title: "Noto Animated Color Emoji", description: "https://googlefonts.github.io/noto-emoji-animation",
-                    link: "https://googlefonts.github.io/noto-emoji-animation/", newPage: true
+                    title: "Noto Color Emoji", description: "https://googlefonts.github.io/noto-emoji-files",
+                    link: "https://googlefonts.github.io/noto-emoji-files", newPage: true
                 },
             ])
         })

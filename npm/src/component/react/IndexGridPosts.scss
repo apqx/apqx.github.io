@@ -18,6 +18,7 @@
         margin: 0;
 
         .mdm-card.grid-index-card {
+            border-radius: var(--index-card-top-radius);
             @include card.cardElevation();
 
             &.grid-index-card--ripple {
@@ -29,6 +30,10 @@
                 box-sizing: border-box;
                 height: fit-content;
                 padding: var(--grid-index-cover-border-width) var(--grid-index-cover-border-width) 0 var(--grid-index-cover-border-width);
+                // 内容被 wrapper 圆角裁剪
+                overflow: clip;
+                border-bottom-left-radius: var(--index-card-radius);
+                border-bottom-right-radius: var(--index-card-radius);
 
                 .grid-index__cover {
                     width: 100%;

@@ -57,7 +57,7 @@ function InfoDialog(props: BaseDialogOpenProps) {
                     Insets right: {getComputedStyle(document.body).getPropertyValue('--safe-area-inset-right')}
                 </p>
                 <h2 className="as-p-head">Actions</h2>
-                <div className="mdm-chip-container">
+                <div className="mdm-chip-group">
                     <Tag text="Clear cookies" onClick={clearLocalStorage} />
                     <Tag text="Refresh page" onClick={refreshPage} />
                     <Tag text="Set colorful" onClick={() => { setColorful(true) }} />
