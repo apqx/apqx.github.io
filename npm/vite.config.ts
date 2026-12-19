@@ -16,8 +16,8 @@ function moveManifestToJekyllData(): Plugin {
 		name: 'move-manifest-to-jekyll-data',
 		apply: 'build',
 		closeBundle() {
-			const src = path.resolve(__dirname, '../assets/frontend/.vite/manifest.json');
-			const destDir = path.resolve(__dirname, '../_data');
+			const src = path.resolve(import.meta.dirname, '../assets/frontend/.vite/manifest.json');
+			const destDir = path.resolve(import.meta.dirname, '../_data');
 			const dest = path.join(destDir, 'vite_manifest.json');
 
 			if (!fs.existsSync(src)) return;
