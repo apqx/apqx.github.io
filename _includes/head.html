@@ -63,7 +63,9 @@
 <link rel="stylesheet" href="http://localhost:5173/src/component/font/font.scss" />
 {% else -%}
 {% comment %} 发布时使用内部 Vite 构建产物 {% endcomment -%}
-<script async type="module" crossorigin src="{{ assetsPathPrefix }}/assets/frontend/blog-scaffold-{{ version }}.js"></script>
-<link rel="stylesheet" href="{{ assetsPathPrefix }}/assets/frontend/assets/blog-scaffold-{{ version }}.css" />
-<link rel="stylesheet" href="{{ assetsPathPrefix }}/assets/frontend/assets/blog-font-{{ version }}.css" />
+{% assign scaffoldEntry = site.data.vite_manifest['src/page/scaffold.ts'] %}
+{% assign fontEntry = site.data.vite_manifest['src/component/font/font.scss'] %}
+<script async type="module" crossorigin src="{{ assetsPathPrefix }}/assets/frontend/{{ scaffoldEntry.file }}"></script>
+<link rel="stylesheet" href="{{ assetsPathPrefix }}/assets/frontend/{{ scaffoldEntry.css }}" />
+<link rel="stylesheet" href="{{ assetsPathPrefix }}/assets/frontend/{{ fontEntry.file }}" />
 {% endif -%}

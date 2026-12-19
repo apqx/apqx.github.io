@@ -83,7 +83,7 @@ export function initFooter() {
 
     document.querySelector("footer #link-build")?.addEventListener("click", () => {
         import("./dialog/ListDialog").then(module => {
-            module.showListDialog("构建与依赖", "工程主体使用 Jekyll 将 Markdown 转换为 HTML 静态页面，动态部分由 Vit 构建 TypeScript + SCSS + React 生成浏览器支持的 JavaScript 和 CSS，运行时接管页面组件。", [
+            module.showListDialog("构建与依赖", "工程主体使用 Jekyll 将 Markdown 转换为 HTML 静态页面，动态部分由 Vite 构建 TypeScript + SCSS + React 生成浏览器支持的 JavaScript 和 CSS，运行时接管页面组件。", [
                 {
                     title: "Jekyll", description: "https://jekyllrb.com",
                     link: "https://jekyllrb.com", newPage: true
@@ -134,7 +134,7 @@ export function initFooter() {
 
     document.querySelector("footer #link-open-source")?.addEventListener("click", () => {
         import("./dialog/ListDialog").then(module => {
-            module.showListDialog("开源与版权", "博客代码以 GPL-3.0 协议开源，原创文章以 CC BY-NC-ND 4.0 协议保留著作权，对其中摄影照片与视频保留版权，未经允许不可公开发布或作商业用途。", [
+            module.showListDialog("开源与版权", "博客代码以 GPL-3.0 协议开源，原创文章以 CC BY-NC-ND 4.0 协议保留著作权。另外，对其中摄影照片与视频保留版权，这部分内容未经允许不可公开发布或作商业用途。", [
                 {
                     title: "Github", description: "https://github.com/apqx/apqx.github.io",
                     link: "https://github.com/apqx/apqx.github.io", newPage: true

@@ -23,8 +23,8 @@
     box-sizing: border-box;
 
     opacity: 0;
-    transition: opacity var(--common-animation-duration-short) anim.$anim-in,
-        transform var(--common-animation-duration-short) anim.$anim-in;
+    transition: opacity var(--common-animation-duration) anim.$anim-in,
+        transform var(--common-animation-duration) anim.$anim-in;
 
     &.mdm-tooltip--right {
         transform: translate(-0.25rem, -50%);
