@@ -4,7 +4,7 @@
 @use "../animation/BaseAnimation.scss" as anim;
 @use "sass:map";
 
-$minHeight: 2.8rem;
+$minHeight: 3rem;
 
 .mdm-snackbar {
     z-index: var(--z-index-toast);
@@ -30,16 +30,15 @@ $minHeight: 2.8rem;
         flex-direction: column;
         align-items: center;
 
-
         .mdm-snackbar__surface {
             width: fit-content;
             // 位置与 fab 中心对齐
-            border-radius: 1rem;
+            border-radius: var(--mdm-shape-small);
             display: flex;
             flex-direction: row;
             align-items: center;
             justify-content: center;
-            padding: 0rem 1rem;
+            padding: 0rem 1.2rem;
 
             transition: transform var(--common-animation-duration) anim.$anim-in;
             // 大屏时 drawer 占据左侧水平空间，移动 snackbar 使其于右侧内容区居中
@@ -60,12 +59,14 @@ $minHeight: 2.8rem;
                 --span-block-background: transparent;
                 --span-block-ink: var(--md-sys-color-inverse-on-surface);
                 --span-block-font-size: var(--mdm-typography-body1-font-size);
-                --span-block-height: 1.4rem;
+                --span-block-height: #{$minHeight};
                 --span-block-radius: 0;
-                --span-block-radius-side: 0;
                 --span-block-padding-horizontal: 0;
-                --span-block-padding-horizontal-side: 0;
                 --span-block-divider-width: 0;
+
+                >span {
+                    @include text.spanBlockInnerSpan();
+                }
             }
         }
     }

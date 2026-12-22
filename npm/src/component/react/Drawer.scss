@@ -142,6 +142,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
                 line-height: normal;
                 width: 8rem;
                 overflow-x: hidden;
+                overflow-y: hidden;
                 transition: width var(--anim-duration-open) var(--anim-timing-function-open),
                 opacity var(--anim-duration-open) var(--anim-timing-function-open);
 
@@ -419,38 +420,6 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
             width: $drawerDockedWidthCollapse;
         }
 
-    }
-}
-
-// TODO: 在 scaffold 中为小尺寸单独设置了 font-size 以兼容红米手机
-// 这里针对这种情况单独调整
-@media (max-width: 410px) {
-    .mdm-drawer {
-        .mdm-drawer__wrapper .mdm-drawer__header .mdm-drawer__header-text-container {
-
-            .mdm-drawer__subtitle {
-                margin-top: -0.18rem;
-
-                .font-noto-serif-sc & {
-                    margin-top: -0.3rem;
-                }
-            }
-
-        }
-    }
-}
-
-@media (max-width: 400px) {
-    .mdm-drawer {
-        .mdm-drawer__wrapper .mdm-drawer__header .mdm-drawer__header-text-container {
-            .mdm-drawer__subtitle {
-                margin-top: -0.18rem;
-
-                .font-noto-serif-sc & {
-                    margin-top: -0.3rem;
-                }
-            }
-        }
     }
 }
 

@@ -20,7 +20,7 @@
     &.loading-hint-wrapper--hide {
         // 隐藏元素，不能用 display: none 或 height: 0，否则 intersection observer 无法正确监听元素的进入和离开
         // intersection observer 是通过计算相交面积判断元素是否进入和离开 viewport 的，高度为 0 相交面积永远为 0
-        height: 1px;
+        height: 0.08rem;
         // 视觉隐藏
         visibility: hidden;
         // 避免溢出显示

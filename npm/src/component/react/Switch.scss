@@ -1,4 +1,4 @@
-$handleSize: 1.35rem;
+$handleSize: 1.5rem;
 
 md-switch {
     --md-switch-state-layer-size: 0;
@@ -8,9 +8,14 @@ md-switch {
     --md-switch-handle-height: #{$handleSize};
     --md-switch-selected-handle-width: #{$handleSize};
     --md-switch-selected-handle-height: #{$handleSize};
+    --md-switch-pressed-handle-width: #{$handleSize + 0.2rem};
+    --md-switch-pressed-handle-height: #{$handleSize + 0.2rem};
+    --md-switch-with-icon-handle-width: #{$handleSize};
+    --md-switch-with-icon-handle-height: #{$handleSize};
     --md-switch-track-width: 3.5rem;
     --md-switch-track-height: 2.2rem;
-
+    // 2px
+    --md-switch-track-outline-width: 0.125rem;
 
     --md-switch-track-color: var(--md-custom-color-component-surface);
     --md-switch-hover-track-color: var(--md-custom-color-component-surface);

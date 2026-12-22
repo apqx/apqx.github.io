@@ -146,24 +146,39 @@ img.inline-for-center {
     display: inline;
 }
 
-// 目前只发现Chrome在小米手机中的字体过大，Firefox正常
-// 这种写法会影响所有浏览器，应在js中对Chrome单独处理
-
-@media (max-width: 410px) {
-    html {
-        font-size: 15px;
-    }
-}
-
-@media (max-width: 400px) {
-    html {
-        font-size: 14.8px;
-    }
-}
-
 // 平板中屏
 @media (max-width: base.$screen-middle-max-width) {
     body.mdm-drawer--docked {
         --safe-area-inset-center-left: var(--safe-area-inset-left);
+    }
+}
+
+// 中屏、大屏统一 16px
+// 小屏以 400px 为分界线，尽量实现从 360 开始布局基本一致，在 Chrome 的布局工具中拖动宽度检查。
+
+// iPhone 11 safari 414
+// iPhone 16 Pro Max safari 440
+// Redmi turbo 4 pro chrome 393, firefox 448
+// 部分 Android 小屏设备是 360
+// 398 : 14.85px
+
+// iPhone 等高端机型
+// 400 14.9
+// 440 16.5
+@media (max-width: base.$screen-small-max-width) {
+
+    html {
+        font-size: clamp(0.93rem, -0.069rem + 4vw, 1.025rem);
+    }
+}
+
+// 低端机型
+// 360 13.5
+// 400 14.9
+
+@media (max-width: 400px) {
+
+    html {
+        font-size: clamp(0.84rem, 0.056rem + 3.5vw, 0.93rem);
     }
 }
