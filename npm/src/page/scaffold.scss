@@ -164,11 +164,12 @@ img.inline-for-center {
 
 // iPhone 等高端机型
 // 400 14.9
-// 440 16.5
+// 440 16.2
 @media (max-width: base.$screen-small-max-width) {
 
     html {
-        font-size: clamp(0.93rem, -0.069rem + 4vw, 1.025rem);
+        // font-size: clamp(0.93rem, -0.069rem + 4vw, 1.015rem);
+        font-size: clamp(0.93rem, 0.12rem + 3.25vw, 1.012rem);
     }
 }
 
