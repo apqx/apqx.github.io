@@ -158,6 +158,7 @@ export function getChromeVersionFromUA(): string | null {
 let debugMode: boolean | undefined
 let writingMode: boolean | undefined
 let assetsPathPrefix: string | undefined
+let privateAssetsPathPrefix: string | undefined
 
 export function isDebug(): boolean {
     if (debugMode != undefined) return debugMode
@@ -175,7 +176,9 @@ export function isWriting(): boolean {
     return writingMode
 }
 
-// 
+/**
+ * 获取 assets URL 前缀，调试时指向本地，正式环境指向阿里云 OSS
+ */
 export function getAssetsHost(): string {
     if (!emptyString(assetsPathPrefix)) return assetsPathPrefix!!
     // 读取 head 里的 assetsPathPrefix 标志
@@ -185,6 +188,16 @@ export function getAssetsHost(): string {
         assetsPathPrefix = window.location.origin + assetsPathPrefix
     }
     return assetsPathPrefix
+}
+
+/**
+ * 获取私有 assets URL 前缀，它只指向云端的一个私有目录
+ */
+export function getPrivateAssetsHost(): string {
+    if (!emptyString(privateAssetsPathPrefix)) return privateAssetsPathPrefix!!
+    // 读取 head 里的 privateAssetsPathPrefix 标志
+    privateAssetsPathPrefix = document.querySelector("meta[name=privateAssetsPathPrefix]")!!.getAttribute("content")!!
+    return privateAssetsPathPrefix
 }
 
 export function getElementComputeSize(e: HTMLElement, property: string): number {

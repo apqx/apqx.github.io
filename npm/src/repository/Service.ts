@@ -1,5 +1,5 @@
 import { consoleInfo } from "../util/log";
-import { getAssetsHost } from "../util/tools";
+import { getAssetsHost, getPrivateAssetsHost } from "../util/tools";
 
 let service: Service | null = null;
 
@@ -7,9 +7,6 @@ let service: Service | null = null;
 export const SERVICE_DEBUG_MODE_AUTO = 0
 export const SERVICE_DEBUG_MODE_ON = 1
 export const SERVICE_DEBUG_MODE_OFF = 2
-
-// 分享数据由另一个私有工程生成，只保存在 OSS 中
-const BASE_URL_OSS = "https://apqx-host.oss-cn-hangzhou.aliyuncs.com/blog/assets/api"
 
 export interface ServiceConfig {
     abortSignal?: AbortSignal
@@ -40,7 +37,7 @@ class Service {
     getPostsByCategory(config: ServiceConfig, category: string, page: number): Promise<Response> {
         let baseUrl = getBaseUrl()
         if (category == "share") {
-            baseUrl = BASE_URL_OSS
+            baseUrl = getPrivateBaseUrl()
         }
         const url = baseUrl + "/paginate/categories/" + getFormattedUrlFragment(category) + "/page-" + page + ".json"
         const request = new Request(url, {
@@ -55,7 +52,14 @@ class Service {
     * @returns Response 成功 body 的数据类型是 ApiPost 对应的 JSON
     */
     getPostsByUrl(config: ServiceConfig, url: string): Promise<Response> {
-        url = url.startsWith("http") ? url : getAssetsHost() + url
+        if (!url.startsWith("http")) {
+            if (url.includes("/categories/share/")) {
+                url = getPrivateAssetsHost() + url
+            } else {
+                url = getAssetsHost() + url
+            }
+        }
+
         const request = new Request(url, {
             method: "GET",
         })
@@ -120,6 +124,11 @@ class Service {
 
 function getBaseUrl(): string {
     const baseUrl = getAssetsHost() + "/assets/api"
+    return baseUrl
+}
+
+function getPrivateBaseUrl(): string {
+    const baseUrl = getPrivateAssetsHost() + "/assets/api"
     return baseUrl
 }
 
