@@ -8,6 +8,9 @@
 
     --mdm-typography-body1-font-weight: var(--font-weight-normal);
     --mdm-typography-subtitle2-font-weight: calc(var(--font-weight-normal) + 30);
+
+    --underline-thickness: 0.072rem;
+    // --underline-thickness: 1px;
 }
 
 @mixin notoSerifText {

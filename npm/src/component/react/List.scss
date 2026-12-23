@@ -40,11 +40,9 @@ li {
         }
 
         @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.01);
-        // @include ripple.rippleForeground(var(--md-custom-color-secondary-container), 0, 0, 0.1);
 
         .mdm-list-no-hover & {
             @include ripple.rippleForeground(var(--md-sys-color-on-surface), 0, 0, 0.01);
-            // @include ripple.rippleForeground(var(--md-custom-color-secondary-container), 0, 0, 0.1);
         }
 
         .expressive & {

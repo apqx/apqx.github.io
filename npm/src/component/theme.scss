@@ -49,19 +49,6 @@
 	--md-sys-color-surface-container-high: #{map.get(base.$md-surface-container-high, "light")};
 	--md-sys-color-surface-container-highest: #e4e1e9;
 
-	--md-custom-color-primary: #6d5b49;
-	--md-custom-color-on-primary: #ffffff;
-	--md-custom-color-primary-container: #f7dec7;
-	--md-custom-color-on-primary-container: #544433;
-	--md-custom-color-secondary: #695c50;
-	--md-custom-color-on-secondary: #ffffff;
-	--md-custom-color-secondary-container: #f1dfd0;
-	--md-custom-color-on-secondary-container: #50453a;
-	--md-custom-color-tertiary: #7a5832;
-	--md-custom-color-on-tertiary: #ffffff;
-	--md-custom-color-tertiary-container: #ffdcbb;
-	--md-custom-color-on-tertiary-container: #5f401d;
-
 	--md-custom-color-on-surface-vivid: #{map.get(base.$text-content-vivid, "light")};
 	--md-custom-color-on-surface-vary-heavy: #{map.get(base.$strong, "light")};
 	// 颜色深度 > on-surface，用作正文标题
@@ -127,19 +114,6 @@
 	--md-sys-color-surface-container-high: #{map.get(base.$md-surface-container-high, "dark")};
 	--md-sys-color-surface-container-highest: #35343a;
 
-	--md-custom-color-primary: #dac2ac;
-	--md-custom-color-on-primary: #3c2e1e;
-	--md-custom-color-primary-container: #544433;
-	--md-custom-color-on-primary-container: #f7dec7;
-	--md-custom-color-secondary: #d4c4b5;
-	--md-custom-color-on-secondary: #392f24;
-	--md-custom-color-secondary-container: #50453a;
-	--md-custom-color-on-secondary-container: #f1dfd0;
-	--md-custom-color-tertiary: #ebbe90;
-	--md-custom-color-on-tertiary: #462a08;
-	--md-custom-color-tertiary-container: #5f401d;
-	--md-custom-color-on-tertiary-container: #ffdcbb;
-
 	// 一些 md 主题中缺少的兼容属性
 	--md-custom-color-on-surface-vivid: #{map.get(base.$text-content-vivid, "dark")};
 	// 颜色深度 > 正文标题，用作 strong bold
@@ -162,11 +136,6 @@
 }
 
 @mixin expressive() {
-	--md-custom-color-tertiary: unset;
-	--md-custom-color-on-tertiary: unset;
-	--md-custom-color-tertiary-container: unset;
-	--md-custom-color-on-tertiary-container: unset;
-
 	--md-custom-color-on-surface-vivid: color-mix(in srgb, var(--md-sys-color-error), black 10%);
 	--md-custom-color-on-surface-vary-heavy: var(--md-sys-color-primary);
 	--md-custom-color-on-surface-heavy: var(--md-sys-color-on-surface);
@@ -189,11 +158,6 @@
 	--mdm-scrim-fill: color-mix(in srgb, var(--md-sys-color-scrim) 15%, transparent);
 
 	&.dark {
-		--md-custom-color-tertiary: unset;
-		--md-custom-color-on-tertiary: unset;
-		--md-custom-color-tertiary-container: unset;
-		--md-custom-color-on-tertiary-container: unset;
-
 		--md-custom-color-on-surface-vivid: color-mix(in srgb, var(--md-sys-color-error), black 10%);
 		// --md-custom-color-on-surface-underline: color-mix(in srgb, var(--md-sys-color-secondary-container), black 10%);
 		--md-custom-color-on-surface-underline: var(--md-sys-color-surface-container-highest);
@@ -231,6 +195,9 @@ body {
 	--safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
 	--safe-area-inset-left: env(safe-area-inset-left, 0px);
 	--safe-area-inset-right: env(safe-area-inset-right, 0px);
+
+	--underline-thickness: 0.08rem;
+	// --underline-thickness: 1.2px;
 
 	// 小 tag 非边缘常规圆角
 	--mdm-shape-smallest: 0.2rem;

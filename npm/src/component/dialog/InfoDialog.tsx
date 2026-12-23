@@ -79,6 +79,10 @@ function InfoDialog(props: BaseDialogOpenProps) {
                         title: "Alpha on cloudflare", description: "https://alpha.mudan.me",
                         link: "https://alpha.mudan.me", newPage: false
                     },
+                    {
+                        title: "Alpha dev on cloudflare", description: "https://dev.mudan.pages.dev",
+                        link: "https://dev.mudan.pages.dev", newPage: false
+                    },
                 ]} />
                 <h2 className="as-p-head">Links</h2>
                 <List oneLine={false} items={[

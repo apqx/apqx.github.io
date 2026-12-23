@@ -154,32 +154,35 @@ img.inline-for-center {
 }
 
 // 中屏、大屏统一 16px
-// 小屏以 400px 为分界线，尽量实现从 360 开始布局基本一致，在 Chrome 的布局工具中拖动宽度检查。
+// 小屏以 400px 为分界线，在 Chrome 的布局工具中拖动宽度检查。
 
 // iPhone 11 safari 414
-// iPhone 16 Pro Max safari 440
-// Redmi turbo 4 pro chrome 393, firefox 448
+// iPhone 16 393
+// iPhone 16 Pro 402
+// iPhone 16 Pro Max 440
+
+// 以 iPhone 屏幕尺寸和宽度逻辑像素数为基准，大部分在 400px 以上，设置基准 root font-size
+// 同尺寸 Android 设备普遍逻辑宽度较小，大部分在 400px 一下，设置较小的 root-font-size，虽然不能避免整体放大，但控制在合适的范围内
+
+// Redmi turbo 4 pro 393
 // 部分 Android 小屏设备是 360
-// 398 : 14.85px
 
 // iPhone 等高端机型
-// 400 14.9
-// 440 16.2
+// 400 15.2
+// 440 16.28
 @media (max-width: base.$screen-small-max-width) {
 
     html {
-        // font-size: clamp(0.93rem, -0.069rem + 4vw, 1.015rem);
-        font-size: clamp(0.93rem, 0.12rem + 3.25vw, 1.012rem);
+        font-size: clamp(15.2px, 4.4px + 2.7vw, 16.28px);;
     }
 }
 
 // 低端机型
-// 360 13.5
-// 400 14.9
-
+// 360 14
+// 400 15.2
 @media (max-width: 400px) {
 
     html {
-        font-size: clamp(0.84rem, 0.056rem + 3.5vw, 0.93rem);
+        font-size: clamp(14px, 3.2px + 3vw, 15.2px); 
     }
 }

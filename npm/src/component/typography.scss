@@ -195,14 +195,18 @@ li {
     margin: 0.1rem 0;
 }
 
-a {
-    // 以 ::after 伪元素方式实现下划线
-    position: relative;
+@mixin underline() {
     text-decoration: underline;
     // 下划线与文字的间距
     text-underline-offset: 0.15rem;
     // 下划线粗细
-    text-decoration-thickness: 0.08rem;
+    text-decoration-thickness: var(--underline-thickness);
+}
+
+a {
+    // 以 ::after 伪元素方式实现下划线
+    position: relative;
+    @include underline();
     // 去除移动版 Chrome 点击时默认的蓝色背景
     -webkit-tap-highlight-color: transparent;
     color: inherit;

@@ -84,11 +84,6 @@ $dialog-min-gap-to-vp: 1.5rem;
             // 大屏时 drawer 占据左侧水平空间，移动 dialog 使其于右侧内容区居中
             transform: translateX(calc(var(--drawer-docked-width-actual) / 2));
 
-            // 亮色模式下无需 border
-            // .dark & {
-            //     border: 1px solid var(--md-custom-color-divider);
-            // }
-
             &.mdm-dialog-fixed-width {
                 width: $dialog-max-width;
                 max-width: calc(100% - #{$dialog-min-gap-to-vp});
