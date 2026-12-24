@@ -83,8 +83,7 @@ body {
                 max-width: base.$center-container-max-width;
                 // 设置上下 padding，左右内间距由内部元素自行控制
                 padding: var(--main-container-padding-vertical) 0;
-                // padding-bottom: calc(var(--main-container-padding-vertical) + var(--main-container-padding-bottom-additional));
-                padding-bottom: calc(0.2rem + var(--main-container-padding-bottom-additional));
+                padding-bottom: 0.2rem;
 
             }
 
@@ -94,8 +93,7 @@ body {
                 max-width: base.$center-container-larger-max-width;
                 // 横向居中
                 padding: var(--main-container-padding-vertical) 0;
-                // padding-bottom: calc(var(--main-container-padding-vertical) + var(--main-container-padding-bottom-additional));
-                padding-bottom: calc(0.2rem + var(--main-container-padding-bottom-additional));
+                padding-bottom: 0.2rem;
 
             }
         }
@@ -169,11 +167,11 @@ img.inline-for-center {
 
 // iPhone 等高端机型
 // 400 15.2
-// 440 16.28
+// 448 16.4
 @media (max-width: base.$screen-small-max-width) {
 
     html {
-        font-size: clamp(15.2px, 4.4px + 2.7vw, 16.28px);;
+        font-size: clamp(15.2px, 5.2px + 2.5vw, 16.4px);
     }
 }
 

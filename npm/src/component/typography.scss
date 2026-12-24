@@ -300,9 +300,8 @@ pre {
 
     &:has(code) {
         position: relative;
-        // border: 2px solid var(--md-sys-color-secondary-container);
         border-radius: var(--mdm-shape-small);
-        background: var(--mdm-surface-block-color-fill);
+        background: var(--mdm-code-block-color-fill);
 
         // 代码块两侧渐变遮罩，提示可横向滚动
         // &::before {
@@ -339,7 +338,7 @@ pre {
         font-weight: #{base.$font-weight-normal-default};
 
         padding: var(--surface-block-padding-vertical) var(--surface-block-padding-horizontal);
-        // color: var(--md-sys-color-on-surface-variant);
+        color: var(--mdm-code-block-color-ink);
 
         .font-noto-serif-sc & {
             font-weight: #{base.$font-weight-normal-default - 30};
@@ -356,12 +355,7 @@ pre {
     border-radius: var(--mdm-shape-small);
     padding: var(--surface-block-padding-vertical) var(--surface-block-padding-horizontal);
     background: var(--mdm-surface-block-color-fill);
-    color: var(--md-sys-color-on-surface);
-
-    .expressive & {
-        background-color: var(--md-sys-color-tertiary-container);
-        color: var(--md-sys-color-on-tertiary-container);
-    }
+    color: var(--mdm-surface-block-color-ink);
 }
 
 /* 段落中单词高亮 */

@@ -156,7 +156,7 @@ $btnTagPaddingHorizontal: 0.8rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: start;
-    gap: calc(var(--list-divider-height) - 0.01rem);
+    gap: var(--list-divider-height);
     margin: 1.5rem 0rem;
 
     .mdm-chip:first-child {

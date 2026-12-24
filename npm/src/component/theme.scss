@@ -68,7 +68,10 @@
 	--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 	--mdm-list-color-fill: color-mix(in srgb, var(--md-sys-color-surface), white 20%);
 	--mdm-surface-block-color-fill: color-mix(in srgb, var(--md-sys-color-surface), white 30%);
-	--mdm-code-in-p-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 38%);
+	--mdm-surface-block-color-ink: var(--md-sys-color-on-surface);
+	--mdm-code-block-color-fill: color-mix(in srgb, var(--md-sys-color-inverse-surface), black 40%);
+	--mdm-code-block-color-ink: var(--md-sys-color-inverse-on-surface);
+	--mdm-code-in-p-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 40%);
 
 	--mdm-scrim-fill: color-mix(in srgb, var(--md-sys-color-scrim) 15%, transparent);
 }
@@ -130,6 +133,9 @@
 	--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 	--mdm-list-color-fill: var(--md-sys-color-surface);
 	--mdm-surface-block-color-fill: var(--md-sys-color-surface);
+	--mdm-surface-block-color-ink: var(--md-sys-color-on-surface);
+	--mdm-code-block-color-fill: var(--md-sys-color-surface);
+	--mdm-code-block-color-ink: var(--md-sys-color-on-surface);
 	--mdm-code-in-p-color-fill: var(--md-sys-color-surface-container-high);
 
 	--mdm-scrim-fill: color-mix(in srgb, var(--md-sys-color-scrim) 30%, transparent);
@@ -152,8 +158,12 @@
 	--mdm-chip-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container), white 15%);
 	--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
 	--mdm-list-color-fill: var(--md-sys-color-surface-container-low);
-	--mdm-surface-block-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 10%);
-	--mdm-code-in-p-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container), white 20%);
+	// --mdm-surface-block-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container-low), white 10%);
+	--mdm-surface-block-color-fill: var(--md-sys-color-tertiary-container);
+	--mdm-surface-block-color-ink: var(--md-sys-color-on-tertiary-container);
+	--mdm-code-block-color-fill: color-mix(in srgb, var(--md-sys-color-inverse-surface), black 40%);
+	--mdm-code-block-color-ink: var(--md-sys-color-inverse-on-surface);
+	--mdm-code-in-p-color-fill: color-mix(in srgb, var(--md-sys-color-surface-container), white 15%);
 
 	--mdm-scrim-fill: color-mix(in srgb, var(--md-sys-color-scrim) 15%, transparent);
 
@@ -169,7 +179,10 @@
 		--mdm-list-color-fill: var(--md-sys-color-surface);
 		--mdm-chip-color-fill: var(--md-sys-color-surface);
 		--mdm-chip-color-ink: var(--md-sys-color-on-surface-variant);
-		--mdm-surface-block-color-fill: var(--md-sys-color-surface);
+		--mdm-surface-block-color-fill: var(--md-sys-color-tertiary-container);
+		--mdm-surface-block-color-ink: var(--md-sys-color-on-tertiary-container);
+		--mdm-code-block-color-fill: var(--md-sys-color-surface);
+		--mdm-code-block-color-ink: var(--md-sys-color-on-surface);
 		--mdm-code-in-p-color-fill: var(--md-sys-color-surface-container-high);
 
 		// 反色
@@ -201,7 +214,7 @@ body {
 
 	// 小 tag 非边缘常规圆角
 	--mdm-shape-smallest: 0.2rem;
-	// img、video，chip 非边缘常规圆角
+	// img、video、chip 非边缘常规圆角
 	--mdm-shape-very-small: 0.4rem;
 	// chip 边缘圆角
 	--mdm-shape-middle-small: 0.9rem;
@@ -212,7 +225,7 @@ body {
 	// card、dialog
 	--mdm-shape-medium: 1.5rem;
 
-	--list-divider-height: 0.17rem;
+	--list-divider-height: 0.165rem;
 
 	--topbar-height: 4.2rem;
 	--topbar-padding-horizontal: calc(var(--center-card-to-container-border-horizontal) + 0.6rem);
@@ -224,15 +237,11 @@ body {
 	--surface-block-padding-horizontal: calc(var(--surface-block-padding-vertical) + 0.3rem);
 
 	// main container 为中央主体容器，设置最大宽度，水平居中，此为其顶部距 topbar 和底部距 footer 的距离
-	// main container 内部，上下边距由 container 控制，必须为统一的距离
-	// 左右边距则由内部元素自行根据情况控制，比如 content card 在小屏中占满宽度
+	// 上下内边距由此变量控制，必须统一
+	// 左右内边距则由内部元素自行根据情况控制，比如 content card 在小屏中占满宽度
 	--main-container-padding-vertical: 0rem;
-	// center card 为主体容器中的卡片整体，即文章卡片和列表卡片，居中显示，此为其左右 border 与容器边界的距离
-	// 默认使中心卡片距四周边距相等，向上是与 topbar 的距离，向下是与 footer 的距离
-	// 这里以 index card 为基准，content card 在小屏中需单独处理
+	// center card 为 main container 中的卡片整体，比如文章卡片和列表卡片整体，居中显示，此为其左右 border 与 main container 边界的距离
 	--center-card-to-container-border-horizontal: 1.2rem;
-	// 额外 padding，在 expressive 中启用
-	--main-container-padding-bottom-additional: 0rem;
 
 	--common-animation-duration: 0.35s;
 	--common-animation-duration-short: 0.2s;
@@ -350,9 +359,8 @@ body {
 
 		--topbar-height: 4rem;
 		--topbar-padding-horizontal: 0.8rem;
-		--fab-marin-to-edge: 1.2rem;
+		--fab-marin-to-edge: 1rem;
 
-		--list-divider-height: 0.15rem;
-
+		--list-divider-height: 0.14rem;
 	}
 }

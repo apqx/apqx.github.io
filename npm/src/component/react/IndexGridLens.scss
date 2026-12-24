@@ -129,9 +129,6 @@ $inkColor: rgb(240, 240, 240);
 // 手机小屏
 @media (max-width: base.$screen-small-max-width) {
     .lens-index-list-wrapper {
-        .grid-index-ul {
-            margin: 0 0.1rem;
-        }
 
         // --lens-index-card-gap: 0.16rem;
         // --mdm-shape-medium: 0.12rem;

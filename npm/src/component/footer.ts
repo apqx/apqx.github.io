@@ -136,7 +136,7 @@ export function initFooter() {
         import("./dialog/ListDialog").then(module => {
             module.showListDialog("开源与版权", "博客代码以 GPL-3.0 协议开源，原创文章以 CC BY-NC-ND 4.0 协议保留著作权。另外，对其中摄影照片与视频保留版权，这部分内容未经允许不可公开发布或作商业用途。", [
                 {
-                    title: "Github", description: "https://github.com/apqx/apqx.github.io",
+                    title: "GitHub", description: "https://github.com/apqx/apqx.github.io",
                     link: "https://github.com/apqx/apqx.github.io", newPage: true
                 },
                 {
