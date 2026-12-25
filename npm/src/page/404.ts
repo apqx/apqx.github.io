@@ -4,6 +4,7 @@ import { consoleInfo } from "../util/log";
 import { runOnHtmlDone, runOnPageDone } from "../util/tools";
 import { initContentCard } from "../component/contentCard";
 import { mountLottieAnimation } from "../component/lottie";
+import { toggleDrawer } from "../component/react/Drawer";
 
 export function init404() {
     runOnHtmlDone(() => {
@@ -53,6 +54,7 @@ function show404() {
     if (eCard) {
         (eCard as HTMLElement).style.display = "block"
     }
+    initDrawerToggle()
     initLottie()
 }
 
@@ -60,5 +62,14 @@ function initLottie() {
     const wrapperE = document.querySelector(".lottie-animation-wrapper.emoji-404")
     if (wrapperE) {
         mountLottieAnimation(wrapperE as HTMLElement)
+    }
+}
+
+function initDrawerToggle() {
+    const toggleE = document.querySelector(".drawer-trigger")
+    if (toggleE) {
+        toggleE.addEventListener("click", () => {
+            toggleDrawer()
+        })
     }
 }

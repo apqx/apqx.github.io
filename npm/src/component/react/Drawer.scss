@@ -141,6 +141,7 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
             .mdm-drawer__header-text-container {
                 line-height: normal;
                 width: 8rem;
+                opacity: 100;
                 overflow-x: hidden;
                 overflow-y: hidden;
                 transition: width var(--anim-duration-open) var(--anim-timing-function-open),
@@ -469,10 +470,12 @@ body:not(.mdm-drawer--docked) .mdm-drawer {
                 .mdm-drawer__header-text-container {
                     .mdm-drawer--docked & {
                         width: 8rem;
+                        opacity: 100;
                     }
 
                     .mdm-drawer--docked.drawer-scroll-lock & {
                         width: 8rem;
+                        opacity: 100;
                     }
                 }
 
