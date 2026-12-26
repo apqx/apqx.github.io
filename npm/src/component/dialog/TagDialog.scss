@@ -17,7 +17,7 @@
     margin-bottom: 0;
 
     .mdm-list-item.tag-list-item {
-        padding-right: 0.8rem;
+        padding-right: 0.9rem;
 
         .mdm-list-item__secondary-text {
             position: relative;
@@ -28,10 +28,10 @@
                 position: absolute;
                 top: 0;
                 right: 0;
-                width: 1.5rem;
+                width: 1rem;
                 height: 100%;
                 pointer-events: none;
-                background: linear-gradient(to right, transparent, var(--mdm-list-color-fill));
+                background: linear-gradient(to left, var(--mdm-list-color-fill) 0%, transparent 100%);
             }
 
             .tag-list-item__block-container {
@@ -39,6 +39,8 @@
                 // TODO: 不知为什么 safari 实际高度小于 container 高度，导致裁切，添加一个小 padding 可解决 
                 padding-top:0.02rem;
                 padding-bottom:0.02rem;
+                box-sizing: border-box;
+                padding-right: 0.3rem;
 
                 .tag-list-item__post-type {
                     @include text.spanBlock();
